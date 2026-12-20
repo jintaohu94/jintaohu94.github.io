@@ -40,7 +40,7 @@ for (const file of [...legacy, '404.html', 'photos/index.html', 'search.json','r
 }
 for (const file of files) {
   assert(!/(^|\/)(?:_drafts|node_modules|\.git|\.env|\.deploy_git)(?:$|\/)|\.(?:bundle|md|map|pem|key)$/i.test(file), 'Private file in output: '+file);
-  if (file!=='.nojekyll') assert(fs.statSync(path.join(root,file)).size>0, 'Empty output: '+file);
+  assert(fs.statSync(path.join(root,file)).size>0, 'Empty output: '+file);
   if (!/\.(?:html|json|js|css|xml|txt|svg)$/i.test(file)) continue;
   const text = read(file);
   assert(!secret.test(text), 'Credential pattern found in '+file);

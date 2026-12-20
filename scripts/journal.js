@@ -9,7 +9,8 @@ const xml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
 })[c]);
 const clean = url => '/' + String(url || '').replace(/^\/+/, '').replace(/index\.html$/, '');
 const siteURL = hexo.config.url.replace(/\/$/, '');
-const absolute = url => siteURL + clean(url);
+// Canonical, feed and sitemap URLs should match the browser's encoded path.
+const absolute = url => new URL(clean(url), siteURL).href;
 const label = (kind, key) => hexo.theme.config[kind]?.[key] || key;
 const category = p => p.categories?.toArray?.()[0];
 const tagNames = p => p.tags.toArray().map(tag => label('tags', tag.name));
@@ -108,8 +109,7 @@ hexo.extend.generator.register('reading-tools', locals => {
     { path: 'search.json', data: JSON.stringify(entries) },
     { path: 'atom.xml', data: atom },
     { path: 'sitemap.xml', data: sitemap },
-    { path: 'robots.txt', data: 'User-agent: *\nAllow: /\nSitemap: ' + siteURL + '/sitemap.xml\n' },
-    { path: '.nojekyll', data: '' }
+    { path: 'robots.txt', data: 'User-agent: *\nAllow: /\nSitemap: ' + siteURL + '/sitemap.xml\n' }
   ];
 });
 

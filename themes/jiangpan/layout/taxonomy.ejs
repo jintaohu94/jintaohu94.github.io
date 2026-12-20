@@ -1,9 +1,11 @@
-<% const cats=page.kind==='categories'; const group=cats?site.categories:site.tags; %>
+<% const cats = page.kind==='categories';
+   const group = (cats ? site.categories : site.tags).toArray()
+     .sort((a,b) => b.length-a.length || (a.name<b.name ? -1 : a.name>b.name ? 1 : 0)); %>
 <div class="directory narrow">
   <%- partial('parts/directory-nav') %>
   <div class="page-heading"><h1><%= page.title %></h1><p>共 <%= group.length %> 个<%= cats?'分类':'标签' %></p></div>
   <div class="taxonomy">
-    <% for(const t of group.sort('-length').toArray()){ %>
+    <% for(const t of group){ %>
     <a href="<%= local_url(t.path) %>"><%- cats?icon('folder',20):'<span class="hash">#</span>' %><span><%= cats?cat_label(t.name):tag_label(t.name) %></span><small><%= t.length %> 篇</small><%- icon('next',15) %></a>
     <% } %>
   </div>

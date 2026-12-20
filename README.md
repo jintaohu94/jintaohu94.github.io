@@ -16,7 +16,7 @@ npm start
 
 ## 写一篇文章
 
-1. 运行 `npm run draft -- shanghai-walk`，编辑 `source/_drafts/shanghai-walk.md`。把英文短名换成这篇文章独有的文件名，标题可以写中文。
+1. 运行 `npm run draft -- shanghai-walk`，编辑 `source/_drafts/shanghai-walk.md`。请把示例短名换成这篇文章独有的文件名。标题、文件名、分类和标签都支持中文。
 2. 完成后运行 `npm run publish -- shanghai-walk`，将稿件移到本地 `source/_posts/`。检查文件头的发布日期和分类。已发布文章尽量保留日期与文件名，两者决定访问地址。
 3. 图片放在 `source/images/shanghai-walk/`，正文中使用 `![黄浦江畔的晚霞](/images/shanghai-walk/river.jpg)`。文件名区分大小写。
 4. 用 `npm start` 检查排版。草稿默认不显示。如需预览草稿，可在本机运行 `npm start -- --draft`。结束预览后按 Ctrl+C。
