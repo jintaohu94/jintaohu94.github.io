@@ -68,7 +68,7 @@ git push origin main
 | [主题配置](themes/jiangpan/_config.yml) | 头像、座右铭、分类、标签与系列 |
 | [主题](themes/jiangpan/) | 页面模板、样式、图标和本地字体 |
 | [渲染与索引](scripts/) | Markdown、KaTeX、站内搜索、Atom 与站点地图 |
-| [发布检查](tools/verify.cjs) | 包括对迁移时保留的 [48 个原有路径](tools/legacy-paths.json) 的检查 |
+| [发布检查](tools/verify.cjs) | 保护 [48 个原有路径](tools/legacy-paths.json) 以及 [94 个页内书签](tools/legacy-anchors.json) |
 
 站内搜索按需读取本站生成的索引。文末讨论链接通往 [GitHub Issues](https://github.com/jintaohu94-star/jintaohu94-star.github.io/issues)。浏览博客无需登录。
 

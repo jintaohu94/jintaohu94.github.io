@@ -29,6 +29,7 @@
     "hexo-generator-tag": "2.0.0",
     "hexo-renderer-ejs": "2.0.0",
     "hexo-server": "3.0.0",
+    "hexo-util": "4.0.0",
     "highlight.js": "11.13.0",
     "image-size": "2.4.0",
     "katex": "0.19.1",

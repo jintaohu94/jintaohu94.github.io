@@ -1,5 +1,6 @@
 ---
 title: TeX技巧系列（一）
+title_id: TeX技巧系列（一）
 date: 2020-05-14 09:00:00
 updated: 2020-06-09 20:04:11
 description: 在 WinEdt 中指定 TeX Live 的编译路径，再设置 SumatraPDF，方便在文档与源码之间来回查找。

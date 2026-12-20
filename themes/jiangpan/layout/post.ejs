@@ -10,7 +10,7 @@
         <% if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
         <% if(group){ %><%- icon('next',13) %><a href="/notes/#<%= encodeURIComponent(group.id) %>"><%= group.name %></a><% } %>
       </nav>
-      <h1><%= page.title %></h1>
+      <h1<% if(page.title_id){ %> id="<%= page.title_id %>"<% } %>><%= page.title %></h1>
       <div class="meta">
         <time datetime="<%= date_stamp(page) %>"><%- icon('calendar',15) %> <%= date_stamp(page) %></time>
         <i></i><span><%- icon('clock',15) %> 约 <%= estimated_time(page) %> 分钟</span>

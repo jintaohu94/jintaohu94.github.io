@@ -1,0 +1,132 @@
+{
+  "2020/05/12/Markdown-basic/index.html": [
+    "more",
+    "快捷键",
+    "Markdown及扩展",
+    "表格",
+    "定义列表",
+    "代码块",
+    "自定义字体颜色-github中看不到颜色",
+    "删除线",
+    "目录",
+    "数学公式",
+    "UML-图"
+  ],
+  "2020/05/13/Resources/index.html": [
+    "more",
+    "考试类",
+    "学习类",
+    "技能类"
+  ],
+  "2020/05/14/SH-Xinchang-Ancient-Town/index.html": [
+    "上海新场古镇",
+    "Shanghai-Xinchang-Ancient-Town",
+    "更新封面",
+    "古桥、古楼",
+    "more",
+    "心愿",
+    "九成",
+    "回忆"
+  ],
+  "2020/05/14/TeX-skill-0/index.html": [
+    "TeX技巧系列（零）",
+    "TeXLive-2020-下载与安装",
+    "more",
+    "下载",
+    "安装",
+    "不同编辑器测试"
+  ],
+  "2020/05/14/TeX-skill-1/index.html": [
+    "TeX技巧系列（一）",
+    "TeXLive-2020-WinEdt10-3-SumatraPDF配置",
+    "more"
+  ],
+  "2020/05/15/SH-Jiangpu-Park/index.html": [
+    "上海江浦公园",
+    "Shanghai-Jiangpu-Park",
+    "more",
+    "睡莲",
+    "杜鹃",
+    "海棠",
+    "生命",
+    "春意"
+  ],
+  "2020/05/15/Skill/index.html": [
+    "more"
+  ],
+  "2020/05/16/software0/index.html": [
+    "迅捷PDF免安装版",
+    "more"
+  ],
+  "2020/05/17/software1/index.html": [
+    "图片查看编辑软件",
+    "more"
+  ],
+  "2020/05/18/software2/index.html": [
+    "社交礼仪",
+    "more"
+  ],
+  "2020/05/18/software3/index.html": [
+    "百度文库下载",
+    "more"
+  ],
+  "2020/05/19/ODE01/index.html": [
+    "常微分方程初值问题",
+    "线性-ODE-例子",
+    "Euler-方法",
+    "Euler-方法数值求解",
+    "MATLAB-程序",
+    "输出结果",
+    "后退-Euler-方法",
+    "梯形公式",
+    "梯形公式数值求解",
+    "MATLAB-程序-1",
+    "输出结果-1",
+    "改进的-Euler-方法",
+    "预估校正",
+    "MATLAB-程序-2",
+    "输出结果-2",
+    "参考书籍"
+  ],
+  "2020/05/28/SH-BUND/index.html": [
+    "Shanghai-Bund",
+    "more",
+    "路上",
+    "外白渡桥",
+    "外滩",
+    "南京东路",
+    "终"
+  ],
+  "2023/10/18/SlM_1/index.html": [
+    "more",
+    "使用最小二乘法拟和曲线",
+    "M-0",
+    "M-1",
+    "M-3",
+    "M-9",
+    "正则化",
+    "问：过拟合这一现象是否在任意的模型中都存在？"
+  ],
+  "2023/10/18/SLM_plot/index.html": [
+    "more"
+  ],
+  "2023/10/19/SLM_2/index.html": [
+    "more",
+    "二分类模型",
+    "算法",
+    "Perceptron",
+    "scikit-learn实例"
+  ],
+  "about/index.html": [
+    "爱好",
+    "Motto",
+    "Statement",
+    "About-this-blog"
+  ],
+  "notes/index.html": [
+    "统计学习方法",
+    "常微分方程数值解",
+    "软件推荐系列",
+    "tex系列"
+  ]
+}

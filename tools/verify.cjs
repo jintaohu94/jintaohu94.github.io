@@ -5,6 +5,7 @@ const path = require('node:path');
 const { parse } = require('parse5');
 const { XMLValidator, XMLParser } = require('fast-xml-parser');
 const legacy = require('./legacy-paths.json');
+const legacyAnchors = require('./legacy-anchors.json');
 const base = 'https://jintaohu94-star.github.io';
 const root = path.join(__dirname, '..', 'public');
 const files = new Set(fs.readdirSync(root, { recursive:true, withFileTypes:true })
@@ -82,6 +83,9 @@ for (const file of files) {
   assert(!text.includes('katex-error') && !text.includes('undefined/'), 'Rendering error: '+file);
   if(anchors.has('article-body')) posts.add(file);
 }
+for (const [file, anchors] of Object.entries(legacyAnchors)) {
+  for (const id of anchors) assert(ids.get(file)?.has(id), 'Missing legacy bookmark: '+file+'#'+id);
+}
 const graph = new Map();
 for(const {file,dest,hash} of references){
   assert(files.has(dest), 'Missing local target: '+file+' -> '+dest);
@@ -113,5 +117,6 @@ if(errors.length){
   process.exitCode=1;
 } else {
   console.log('Checked '+html.length+' pages, '+legacy.length+' legacy URLs, '+posts.size+' published articles, '+references.length+' local references.');
+  console.log('Verified '+Object.values(legacyAnchors).flat().length+' legacy bookmarks.');
   console.log('Found '+imageCount+' article images, '+mathCount+' formulas, '+codeCount+' code blocks. Search, sitemap and Atom feed agree.');
 }

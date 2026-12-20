@@ -4,6 +4,7 @@ const MarkdownIt = require('markdown-it');
 const { katex } = require('@mdit/plugin-katex');
 const hljs = require('highlight.js');
 const { imageSize } = require('image-size');
+const { slugize, stripHTML } = require('hexo-util');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -26,7 +27,8 @@ md.renderer.rules.fence = (tokens, i) => {
 
 md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
   const token = tokens[i];
-  const base = tokens[i + 1].content.replace(/[\s=]+/g, '-').replace(/[^\p{L}\p{N}_（）\-？：]/gu, '') || 'section';
+  // Match the original Hexo fragment names, including punctuation and repeated headings.
+  const base = slugize(stripHTML(tokens[i + 1].content)) || 'section';
   env.headings ??= new Set();
   let slug = base;
   for (let n = 1; env.headings.has(slug); n++) slug = base + '-' + n;

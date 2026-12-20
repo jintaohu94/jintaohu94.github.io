@@ -1,5 +1,6 @@
 ---
 title: TeX技巧系列（零）
+title_id: TeX技巧系列（零）
 date: 2020-05-14 08:00:00
 updated: 2020-06-09 20:03:36
 description: 从下载 TeX Live 2020 的安装镜像开始，在 Windows 上安装并测试四款编辑器。
