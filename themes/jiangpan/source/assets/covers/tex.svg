@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248">
+ <rect width="390" height="248" fill="#e4e7de"/>
+ <g transform="rotate(-8 190 124)"><path d="M86 15H286V258H86Z" fill="#9eb4ac"/><path d="M99 22H302V250H99Z" fill="#fffcf1"/>
+ <g stroke="#a9b7b1" stroke-width="3"><path d="M126 60H270M126 74H229M126 170H268M126 184H241M126 198H270"/></g>
+ <text x="127" y="137" font-family="Georgia,serif" font-size="63" fill="#2b5556">T<tspan dy="14" dx="-12">E</tspan><tspan dy="-14" dx="-9">X</tspan></text></g>
+ <path d="m290 204 13-34 49-120 13 6-52 121Z" fill="#be6540"/>
+</svg>

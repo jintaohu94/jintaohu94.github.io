@@ -1,0 +1,42 @@
+github: https://github.com/jintaohu94-star
+repo: https://github.com/jintaohu94-star/jintaohu94-star.github.io
+avatar: /images/avatar.jpg
+since: 2020
+motto: 行之不得，反求诸己。
+categories:
+  Note: 数学笔记
+  personal: 摄影随记
+  skill: 写作与排版
+  Share: 实用分享
+  life: 生活随笔
+tags:
+  statistical: 统计学习
+  python: Python
+  ODE: 常微分方程
+  Travel: 旅行
+  picture: 图片处理
+  Suggest: 社交礼仪
+  Resources: 资源分享
+  download: 文档下载
+  motto: 座右铭
+series:
+  统计学习方法:
+    id: 统计学习方法
+    icon: chart
+    summary: 从多项式拟合到感知机，用 Python 画出模型和数据之间的关系。
+  常微分方程数值解:
+    id: 常微分方程数值解
+    icon: function
+    summary: 对照精确解，看看不同的数值方法如何逼近一条曲线。
+  TeX 技巧:
+    id: tex系列
+    icon: type
+    summary: 在 Windows 上搭建 TeX 排版环境，配置编辑器和预览器。
+  软件推荐:
+    id: 软件推荐系列
+    icon: desktop
+    summary: 2020 年使用软件和网络工具时留下的记录。
+  上海随记:
+    id: 上海随记
+    icon: camera
+    summary: 从古镇的河道到黄浦江，沿途拍下的上海。

@@ -1,0 +1,20 @@
+<% const tax=page.category || page.tag; let previousYear = null; %>
+<div class="directory narrow">
+  <%- partial('parts/directory-nav') %>
+  <div class="page-heading"><h1><%= page_heading(page) %></h1>
+    <% if (!tax && !page.year) { %><p>共 <%= site.posts.length %> 篇文章</p><% }else{ %>
+    <p><a class="muted-link" href="<%= page.category?'/categories/':page.tag?'/tags/':'/archives/' %>"><%- icon('left',15) %> <%= page.category?'全部分类':page.tag?'所有标签':'全部年份' %></a></p>
+    <% } %>
+  </div>
+  <div class="timeline">
+  <% for(const p of page.posts.toArray()){ const yr=p.date.format('YYYY'); const cat=cat_of(p); %>
+    <% if(yr!==previousYear){previousYear=yr; %><h2><a href="/archives/<%= yr %>/"><%= yr %></a></h2><% } %>
+    <div class="archive-item">
+      <a class="date-link" href="/archives/<%= yr %>/<%= p.date.format('MM') %>/"><time datetime="<%= date_stamp(p) %>"><%= p.date.format('MM-DD') %></time></a>
+      <a href="<%= local_url(p.path) %>" class="archive-title"><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></a>
+      <% if(cat){ %><a class="muted-link" href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% } %>
+    </div>
+  <% } %>
+  </div>
+  <%- partial('parts/pager') %>
+</div>

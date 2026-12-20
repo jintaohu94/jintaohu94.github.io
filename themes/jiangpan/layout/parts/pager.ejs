@@ -1,0 +1,11 @@
+<% if(page.total>1){ %>
+<nav class="pager" aria-label="分页">
+  <% if(page.prev){ %><a rel="prev" aria-label="上一页" href="<%= local_url(page.prev_link) %>"><%- icon('left',18) %></a><% } %>
+  <% for(let i=1; i<=page.total; i++){ %>
+  <% if(i===page.current){ %><span aria-current="page"><%= i %></span><% }else{ %>
+    <a aria-label="第 <%= i %> 页" href="<%= local_url(page.base + (i>1?'page/'+i+'/':'')) %>"><%= i %></a>
+  <% } %>
+  <% } %>
+  <% if(page.next){ %><a rel="next" aria-label="下一页" href="<%= local_url(page.next_link) %>"><%- icon('right',18) %></a><% } %>
+</nav>
+<% } %>

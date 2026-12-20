@@ -1,0 +1,117 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { parse } = require('parse5');
+const { XMLValidator, XMLParser } = require('fast-xml-parser');
+const legacy = require('./legacy-paths.json');
+const base = 'https://jintaohu94-star.github.io';
+const root = path.join(__dirname, '..', 'public');
+const files = new Set(fs.readdirSync(root, { recursive:true, withFileTypes:true })
+  .filter(f=>f.isFile()).map(f=>path.relative(root, path.join(f.parentPath, f.name)).replaceAll('\\','/')));
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const errors = [];
+const assert = (ok, message) => { if (!ok) errors.push(message); };
+const ids = new Map();
+const references = [];
+const posts = new Set();
+const html = [...files].filter(f=>f.endsWith('.html'));
+const secret = /(?:client[_-]secret["']?\s*[:=]\s*["']?[a-z0-9-]{12,}|gh[pousr]_[a-z0-9]{30,}|github_pat_[\w]{30,}|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----)/i;
+const unwanted = /(?:yoursite\.com|johnhu94\.github\.io|github\.com\/johnhu94(?:\/|["'])|(?:i|s2)\.loli\.net|_drafts\/|\.deploy_git| - 副本|[A-Z]:\\Users\\)/i;
+const asFile = pathname => decodeURIComponent(pathname).replace(/^\//, '').replace(/\/$/, '/index.html') || 'index.html';
+const asUrl = file => new URL('/'+file.replace(/index\.html$/,''), base).href;
+let imageCount=0, mathCount=0, codeCount=0;
+function checkReference(file, raw, asset = false) {
+  if (!raw || raw.startsWith('data:') || raw.startsWith('mailto:')) return;
+  let address;
+  try { address = new URL(raw, asUrl(file)); }
+  catch { errors.push('Invalid URL in '+file); return; }
+  assert(['https:','http:'].includes(address.protocol), 'Unexpected protocol in '+file);
+  if (address.origin !== base) {
+    assert(!asset, 'External asset in '+file+': '+address.hostname);
+    return;
+  }
+  const dest = asFile(address.pathname);
+  references.push({file, dest, hash:decodeURIComponent(address.hash.slice(1))});
+}
+for (const file of [...legacy, '404.html', 'photos/index.html', 'search.json','robots.txt','sitemap.xml','atom.xml']) {
+  assert(files.has(file), 'Missing route: '+file);
+}
+for (const file of files) {
+  assert(!/(^|\/)(?:_drafts|node_modules|\.git|\.env|\.deploy_git)(?:$|\/)|\.(?:bundle|md|map|pem|key)$/i.test(file), 'Private file in output: '+file);
+  if (file!=='.nojekyll') assert(fs.statSync(path.join(root,file)).size>0, 'Empty output: '+file);
+  if (!/\.(?:html|json|js|css|xml|txt|svg)$/i.test(file)) continue;
+  const text = read(file);
+  assert(!secret.test(text), 'Credential pattern found in '+file);
+  assert(!unwanted.test(text), 'Legacy link or local path in '+file);
+  if(file.endsWith('.css')) {
+    for (const m of text.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/g)) checkReference(file,m[1],true);
+  }
+  if (!file.endsWith('.html')) continue;
+  const nodes = [];
+  const walk = node => {
+    if (node.tagName) nodes.push({tag:node.tagName, a:Object.fromEntries(node.attrs.map(a=>[a.name,a.value])),node});
+    node.childNodes?.forEach(walk);
+  };
+  walk(parse(text));
+  const withTag = tag => nodes.filter(el=>el.tag===tag);
+  const anchors = new Set();
+  for (const {tag,a} of nodes) {
+    if(a.id) {
+      assert(!anchors.has(a.id), 'Duplicate id in '+file+': '+a.id);
+      anchors.add(a.id);
+    }
+    if(a.href) checkReference(file,a.href,tag==='link' && ['stylesheet','icon','preload','apple-touch-icon'].includes(a.rel));
+    if(a.src) checkReference(file,a.src,true);
+    if(a.srcset) for(const src of a.srcset.split(',')) checkReference(file,src.trim().split(/\s+/)[0],true);
+    if(tag==='img' && a.src) {
+      assert(a.alt!==undefined, 'Missing alt on '+file);
+      if(/^\/images\/[^/]+\//.test(a.src) && a.loading==='lazy' && text.includes('id="article-body"')) imageCount++;
+    }
+    if(tag==='math') mathCount++;
+    if(tag==='pre') codeCount++;
+    if(a.class?.split(/\s+/).includes('katex-error')) errors.push('Broken TeX: '+file);
+    if(a.property==='og:image') checkReference(file,a.content,true);
+    if(a.property==='og:url') assert(a.content===asUrl(file),'Wrong sharing URL: '+file);
+  }
+  ids.set(file,anchors);
+  const canonical = withTag('link').find(el=>el.a.rel==='canonical')?.a.href;
+  if(file!=='404.html') assert(canonical===asUrl(file),'Wrong canonical URL: '+file);
+  assert(withTag('h1').length===1 && withTag('main').length===1,'Expected one h1 and main: '+file);
+  assert(withTag('meta').some(el=>el.a.name==='description' && el.a.content), 'Description missing: '+file);
+  assert(!text.includes('katex-error') && !text.includes('undefined/'), 'Rendering error: '+file);
+  if(anchors.has('article-body')) posts.add(file);
+}
+const graph = new Map();
+for(const {file,dest,hash} of references){
+  assert(files.has(dest), 'Missing local target: '+file+' -> '+dest);
+  if (hash && ids.has(dest)) assert(ids.get(dest).has(hash), 'Broken fragment: '+file+' -> '+dest+'#'+hash);
+  if (!graph.has(file)) graph.set(file, new Set());
+  if (ids.has(dest)) graph.get(file).add(dest);
+}
+const reached=new Set(['index.html']);
+for (const file of reached) for(const dest of graph.get(file)||[]) reached.add(dest);
+for (const file of html) if(file!=='404.html') assert(reached.has(file), 'Unreachable page: '+file);
+const search=JSON.parse(read('search.json'));
+assert(search.length===posts.size && new Set(search.map(p=>p.url)).size===posts.size,'Search index post count mismatch');
+for (const entry of search) {
+  assert(posts.has(asFile(entry.url)) && entry.title && entry.content, 'Invalid search item: '+entry.url);
+}
+assert(read('robots.txt').includes(base+'/sitemap.xml'),'Wrong sitemap reference in robots.txt');
+const parser = new XMLParser({ignoreAttributes:false});
+for(const file of ['atom.xml','sitemap.xml']){
+  const raw=read(file);
+  assert(XMLValidator.validate(raw)===true, 'Invalid XML in '+file);
+  const doc=parser.parse(raw);
+  const urls=file==='atom.xml' ? [].concat(doc.feed.entry || []).map(e=>e.link['@_href']) : [].concat(doc.urlset.url || []).map(e=>e.loc);
+  if(file==='atom.xml') assert(urls.length===posts.size,'Feed count mismatch');
+  for(const post of posts) assert(urls.includes(asUrl(post)),'Missing in '+file+': '+post);
+  for(const url of urls) assert(url?.startsWith(base+'/')&&files.has(asFile(new URL(url).pathname)), 'Bad URL in '+file+': '+url);
+}
+if(errors.length){
+  console.error([...new Set(errors)].join('\n'));
+  process.exitCode=1;
+} else {
+  console.log('Checked '+html.length+' pages, '+legacy.length+' legacy URLs, '+posts.size+' published articles, '+references.length+' local references.');
+  console.log('Found '+imageCount+' article images, '+mathCount+' formulas, '+codeCount+' code blocks. Search, sitemap and Atom feed agree.');
+}

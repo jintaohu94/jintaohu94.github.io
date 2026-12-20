@@ -1,0 +1,75 @@
+# 小胡说事
+
+[访问博客](https://jintaohu94-star.github.io/) · [系列笔记](https://jintaohu94-star.github.io/notes/) · [摄影随记](https://jintaohu94-star.github.io/photos/) · [订阅](https://jintaohu94-star.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions)
+
+John Hu 的个人博客。用 Hexo 8 和自制主题「江畔」生成，托管于 GitHub Pages。
+
+## 在本机预览
+
+在仓库根目录打开终端。推荐 Node.js 24 和 Git。第一次使用或依赖清单有变化时，执行 `npm ci --ignore-scripts`。Windows PowerShell 若限制运行脚本，可将命令中的 `npm` 写成 `npm.cmd`。
+
+```sh
+npm start
+```
+
+在浏览器打开 [本机预览](http://127.0.0.1:4000/)。保存文章后刷新页面。用 Ctrl+C 停止服务。修改配置或脚本后重启预览。
+
+## 写一篇文章
+
+1. 运行 `npm run draft -- shanghai-walk`，编辑 `source/_drafts/shanghai-walk.md`。把英文短名换成这篇文章独有的文件名，标题可以写中文。
+2. 完成后运行 `npm run publish -- shanghai-walk`，将稿件移到本地 `source/_posts/`。检查文件头的发布日期和分类。已发布文章尽量保留日期与文件名，两者决定访问地址。
+3. 图片放在 `source/images/shanghai-walk/`，正文中使用 `![黄浦江畔的晚霞](/images/shanghai-walk/river.jpg)`。文件名区分大小写。
+4. 用 `npm start` 检查排版。草稿默认不显示。如需预览草稿，可在本机运行 `npm start -- --draft`。结束预览后按 Ctrl+C。
+
+可直接编辑 [已发表文章](source/_posts)。常用文件头如下，按需删掉可选字段。
+
+```yaml
+---
+title: 上海散步
+date: 2026-01-01 09:00:00
+description: 沿着黄浦江看晚霞。
+categories: personal
+tags: [Travel]
+series: 上海随记
+cover: /images/shanghai-walk/river.jpg
+---
+```
+
+- 分类可用 `Note`（数学笔记）、`personal`（摄影随记）、`skill`（写作与排版）、`Share`（实用分享）、`life`（生活随笔）。
+- `series` 相同的文章会按发表时间排列在系列笔记中。设置 `album: true` 或加入「上海随记」会把文中图片加入摄影页。`topic` 可为系列文章补充小标题。
+- 行内公式写作 `$x^2$`。独立公式用上下各一行 `$$` 包裹。代码块标记语言名称即可高亮。
+- 文章日期使用上海时间。将来日期的文章只会在日期到达后再次构建时出现。
+
+## 发布到线上
+
+先在本机运行 `npm run build`。命令生成并检查页面、链接、图片、搜索索引、订阅和站点地图。用 `npm run preview` 可以预览生成的静态文件。
+
+确认要公开的文件后执行以下命令。请替换示例里的短名和标题。没有图片时跳过添加图片的命令。
+
+```sh
+git status --short
+git add -- source/_posts/shanghai-walk.md
+git add -- source/images/shanghai-walk/
+git diff --cached --stat
+git commit -m "发布《上海散步》"
+git push origin main
+```
+
+推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 会重新构建、检查并部署 `public/`。在 [发布记录](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions) 查看进度。检查失败时，线上继续显示上一次成功的版本。
+
+**这是公开仓库。** `source/_drafts/` 默认不会被 Git 跟踪。未公开的图片也要单独保管。请勿提交令牌、账号配置、个人备份或未发表的材料。
+
+## 维护
+
+| 位置 | 用途 |
+| --- | --- |
+| [站点配置](_config.yml) | 站名、时区、链接与分页 |
+| [关于我](source/about/index.md) | 个人介绍 |
+| [主题配置](themes/jiangpan/_config.yml) | 头像、座右铭、分类、标签与系列 |
+| [主题](themes/jiangpan/) | 页面模板、样式、图标和本地字体 |
+| [渲染与索引](scripts/) | Markdown、KaTeX、站内搜索、Atom 与站点地图 |
+| [发布检查](tools/verify.cjs) | 包括对迁移时保留的 [48 个原有路径](tools/legacy-paths.json) 的检查 |
+
+站内搜索按需读取本站生成的索引。文末讨论链接通往 [GitHub Issues](https://github.com/jintaohu94-star/jintaohu94-star.github.io/issues)。浏览博客无需登录。
+
+字体使用 Ma Shan Zheng、Noto Serif SC 和 Noto Sans SC 的子集，许可文件在 [assets](themes/jiangpan/source/assets/) 下。公式使用 KaTeX，随站点分发相应字体和许可文件。

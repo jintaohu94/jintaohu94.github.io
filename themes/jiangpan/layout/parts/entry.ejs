@@ -1,0 +1,11 @@
+<% const cat=cat_of(p); %>
+<article class="entry">
+  <a class="thumb" href="<%= local_url(p.path) %>" tabindex="-1" aria-hidden="true">
+    <img width="390" height="248" src="<%= cover_small(p.cover) %>" loading="<%= index<2?'eager':'lazy' %>" decoding="async" alt="">
+  </a>
+  <div class="entry-copy">
+    <div class="meta"><% if(cat){ %><a class="subject" href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><i></i><% } %><time datetime="<%= date_stamp(p) %>"><%= date_stamp(p) %></time></div>
+    <h2><a href="<%= local_url(p.path) %>"><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></a></h2>
+    <p><%= intro(p) %></p>
+  </div>
+</article>

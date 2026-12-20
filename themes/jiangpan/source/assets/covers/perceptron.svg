@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248">
+  <defs>
+    <linearGradient id="a" x2="1" y2="1"><stop stop-color="#e2ede9"/><stop offset="1" stop-color="#bfdbd9"/></linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#416f71" stroke-opacity=".23" stroke-width="1"/></pattern>
+    <g id="point" fill="#326d75" stroke="#f2f6ed" stroke-width="1.2"><circle r="6"/></g>
+    <g id="orange" fill="#c55b37" stroke="#fff2dd" stroke-width="1.2"><circle r="6"/></g>
+  </defs>
+  <rect width="390" height="248" fill="url(#a)"/>
+  <path fill="#f4e3cb" d="M100 248 289 0H390V248Z"/>
+  <rect width="390" height="248" fill="url(#grid)"/>
+  <g stroke="#234953" fill="none" stroke-width="1.7"><path d="M43 28v181h310m-315-173 5-9 5 9m296 168 10 5-10 5"/></g>
+  <path d="M100 248 289 0" stroke="#26494c" stroke-width="4.4"/>
+  <path d="M60 248 249 0M140 248 329 0" stroke="#26494c" stroke-opacity=".65" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <use href="#point" x="74" y="108"/><use href="#point" x="96" y="118"/><use href="#point" x="90" y="90"/><use href="#point" x="106" y="61"/><use href="#point" x="111" y="105"/><use href="#point" x="121" y="146"/><use href="#point" x="133" y="80"/><use href="#point" x="134" y="110"/><use href="#point" x="153" y="60"/><use href="#point" x="155" y="97"/><use href="#point" x="168" y="74"/><use href="#point" x="180" y="51"/><use href="#point" x="100" y="155"/><use href="#point" x="141" y="124"/><use href="#point" x="95" y="134"/><use href="#point" x="129" y="48"/>
+  <use href="#orange" x="222" y="159"/><use href="#orange" x="234" y="136"/><use href="#orange" x="243" y="169"/><use href="#orange" x="268" y="186"/><use href="#orange" x="258" y="120"/><use href="#orange" x="265" y="143"/><use href="#orange" x="302" y="156"/><use href="#orange" x="267" y="163"/><use href="#orange" x="275" y="97"/><use href="#orange" x="288" y="116"/><use href="#orange" x="316" y="119"/><use href="#orange" x="299" y="135"/><use href="#orange" x="286" y="174"/><use href="#orange" x="330" y="143"/><use href="#orange" x="211" y="181"/><use href="#orange" x="247" y="150"/>
+</svg>

@@ -1,0 +1,16 @@
+<% const albums=site.posts.sort('-date').toArray().filter(p=>p.series==='上海随记'||p.album).map(p=>({post:p,photos:album(p)})); %>
+<div class="photo-page">
+  <div class="page-heading"><h1><%= page.title %></h1><p><%= albums.length %> 组 · <%= albums.reduce((count,a)=>count+a.photos.length,0) %> 张照片</p></div>
+  <% for(const {post:p, photos} of albums) { %>
+  <section class="album" id="<%= p.slug %>">
+    <header><div><time datetime="<%= date_stamp(p) %>"><%= date_stamp(p) %></time><h2><a href="<%= local_url(p.path) %>"><%= p.title %></a></h2></div>
+      <a class="read-link" href="<%= local_url(p.path) %>">阅读随记 <%- icon('right',16) %></a>
+    </header>
+    <div class="photo-grid">
+      <% for(const [i,img] of photos.entries()){ %>
+      <a class="photo" href="<%= img.src %>" data-view><img src="<%= cover_small(img.src) %>" alt="<%= img.alt %>" width="<%= img.width %>" height="<%= img.height %>" loading="<%= i===0?'eager':'lazy' %>"></a>
+      <% } %>
+    </div>
+  </section>
+  <% } %>
+</div>

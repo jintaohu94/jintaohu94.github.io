@@ -1,0 +1,5 @@
+<nav class="directory-nav" aria-label="浏览文章">
+  <% for (const [key,label] of [['archives','按时间'],['categories','按分类'],['tags','按标签']]) { %>
+  <a href="/<%= key %>/"<%- local_url(page.path).startsWith('/'+key+'/')?' aria-current="page"':'' %>><%= label %></a>
+  <% } %>
+</nav>

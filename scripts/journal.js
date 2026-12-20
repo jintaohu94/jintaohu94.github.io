@@ -1,0 +1,127 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseFragment } = require('parse5');
+
+const xml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+})[c]);
+const clean = url => '/' + String(url || '').replace(/^\/+/, '').replace(/index\.html$/, '');
+const siteURL = hexo.config.url.replace(/\/$/, '');
+const absolute = url => siteURL + clean(url);
+const label = (kind, key) => hexo.theme.config[kind]?.[key] || key;
+const category = p => p.categories?.toArray?.()[0];
+const tagNames = p => p.tags.toArray().map(tag => label('tags', tag.name));
+const plainText = html => {
+  const skip = new Set(['style','script','svg','math','annotation','button','pre','noscript']);
+  const visit = n => n.nodeName === '#text' ? n.value :
+    skip.has(n.tagName) || n.attrs?.some(a => a.name === 'class' && /(^| )(katex|code-tools)( |$)/.test(a.value))
+      ? '' : (n.childNodes || []).map(visit).join(' ');
+  return visit(parseFragment(html || '')).replace(/\s+/g,' ').trim();
+};
+const getSummary = post => post.description || plainText(post.excerpt || post.content).slice(0, 106);
+const dateStamp = post => post.date.format('YYYY-MM-DD');
+const helper = (name, fn) => hexo.extend.helper.register(name, fn);
+helper('local_url', clean);
+helper('site_url', absolute);
+helper('cat_label', value => label('categories', value));
+helper('tag_label', value => label('tags', value));
+helper('cat_of', category);
+helper('intro', getSummary);
+helper('date_stamp', dateStamp);
+helper('cover_small', src => {
+  if (!src) return '/assets/covers/books.svg';
+  const small = src.replace(/\.webp$/, '-sm.webp');
+  return small !== src && fs.existsSync(path.join(hexo.source_dir, small)) ? small : src;
+});
+helper('series_list', posts => {
+  const groups = new Map();
+  for (const entry of posts.sort('date').toArray()) {
+    if (!entry.series) continue;
+    if (!groups.has(entry.series)) groups.set(entry.series, []);
+    groups.get(entry.series).push(entry);
+  }
+  const config = hexo.theme.config.series || {};
+  const names = Array.from(new Set([...Object.keys(config), ...groups.keys()]));
+  return names.filter(s => groups.has(s)).map(name => ({
+    name, id: config[name]?.id || name, icon: config[name]?.icon || 'book',
+    summary: config[name]?.summary || '', entries: groups.get(name)
+  }));
+});
+helper('page_heading', page => {
+  let title = page.title;
+  if (page.category) title = label('categories', page.category);
+  if (page.tag) title = label('tags', page.tag);
+  if (page.archive) title = page.year ? page.year + ' 年' + (page.month ? ' ' + page.month + ' 月' : '') + '归档' : '文章归档';
+  if (page.current > 1) title = (title || '文章') + ' · 第 ' + page.current + ' 页';
+  return title || '';
+});
+helper('estimated_time', post => {
+  const text = (post._content || post.content || '').replace(/!\[.*?\]\(.*?\)/g, '');
+  const words = text.match(/[\p{Script=Han}]|[a-zA-Z0-9_]+/gu) || [];
+  return Math.max(1, Math.ceil(words.length / 320));
+});
+helper('album', post => {
+  const images = [];
+  function inspect(node) {
+    if (node.tagName === 'img') {
+      const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
+      images.push({ src: attrs.src, alt: attrs.alt, width: attrs.width, height: attrs.height });
+    }
+    for (const n of (node.childNodes || [])) inspect(n);
+  }
+  inspect(parseFragment(post.content || ''));
+  return images;
+});
+
+// No third-party requests are needed to read posts or search them.
+hexo.extend.generator.register('reading-tools', locals => {
+  const list = locals.posts.sort('-date').toArray();
+  const entries = list.map(post => ({
+    title: [post.title, post.topic].filter(Boolean).join(' · '), url: clean(post.path), date: dateStamp(post),
+    category: label('categories',category(post)?.name), tags: tagNames(post),
+    series: post.series || '', description: getSummary(post), content: plainText(post.content)
+  }));
+  const latest = list.reduce((time, post) => Math.max(time, post.updated.valueOf()), 0);
+  const items = list.map(post => '<entry><title>' + xml(post.title) + '</title><link href="' +
+    xml(absolute(post.path)) + '"/><id>' + xml(absolute(post.path)) + '</id><published>' +
+    post.date.toISOString() + '</published><updated>' + post.updated.toISOString() +
+    '</updated><summary>' + xml(getSummary(post)) + '</summary></entry>').join('\n');
+  const atom = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">' +
+    '<title>' + xml(hexo.config.title) + '</title><subtitle>' + xml(hexo.config.description) + '</subtitle>' +
+    '<link href="' + siteURL + '/atom.xml" rel="self"/><link href="' + siteURL + '/"/><id>' + siteURL +
+    '/</id><updated>' + new Date(latest).toISOString() + '</updated><author><name>' + xml(hexo.config.author) +
+    '</name></author>\n' + items + '\n</feed>\n';
+  const paths = new Set(['/', ...list.map(post => clean(post.path)), ...locals.pages.toArray()
+    .map(page => clean(page.path)).filter(url => url !== '/404.html')]);
+  for (const tax of [...locals.categories.toArray(), ...locals.tags.toArray()]) paths.add(clean(tax.path));
+  for (const entry of entries) {
+    const [year, month] = entry.date.split('-');
+    paths.add('/archives/' + year + '/');
+    paths.add('/archives/' + year + '/' + month + '/');
+  }
+  paths.add('/archives/');
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    [...paths].sort().map(url => '<url><loc>' + xml(absolute(url)) + '</loc></url>').join('\n') + '\n</urlset>\n';
+  return [
+    { path: 'search.json', data: JSON.stringify(entries) },
+    { path: 'atom.xml', data: atom },
+    { path: 'sitemap.xml', data: sitemap },
+    { path: 'robots.txt', data: 'User-agent: *\nAllow: /\nSitemap: ' + siteURL + '/sitemap.xml\n' },
+    { path: '.nojekyll', data: '' }
+  ];
+});
+
+hexo.extend.generator.register('math-fonts', () => {
+  const dist = path.dirname(require.resolve('katex'));
+  const css = fs.readFileSync(path.join(dist,'katex.min.css'), 'utf8')
+    .replace(/,url\(fonts\/[^)]*\.woff\) format\([^)]+\)/g, '')
+    .replace(/,url\(fonts\/[^)]*\.ttf\) format\([^)]+\)/g, '');
+  const fonts = fs.readdirSync(path.join(dist,'fonts')).filter(f => f.endsWith('.woff2'));
+  return [
+    { path:'assets/katex/katex.min.css', data: css },
+    { path:'assets/katex/LICENSE.txt', data: fs.readFileSync(path.join(dist,'..','LICENSE'),'utf8') },
+    ...fonts.map(file => ({path:'assets/katex/fonts/' + file, data: () => fs.createReadStream(path.join(dist,'fonts',file))}))
+  ];
+});

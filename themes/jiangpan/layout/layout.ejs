@@ -1,0 +1,105 @@
+<%
+const currentPath = local_url(page.path);
+const heading = page_heading(page);
+const title = heading ? heading + ' · ' + config.title : config.title + ' · ' + config.author;
+const description = page.description || (page.__post && intro(page)) || config.description;
+const preview = page.cover && !page.cover.endsWith('.svg') ? page.cover : '/assets/shanghai.webp';
+const post = !!page.__post;
+const math = !!page.content?.includes('class="katex');
+const here = currentPath.split('/')[1];
+const nav = [
+ ['首页', '/', page.__index],
+ ['系列笔记', '/notes/', here==='notes'],
+ ['摄影随记', '/photos/', here==='photos'],
+ ['归档', '/archives/', ['archives','tags','categories'].includes(here)],
+ ['关于', '/about/', here==='about']
+];
+%><!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title><%= title %></title>
+  <meta name="author" content="<%= config.author %>">
+  <meta name="description" content="<%= description %>">
+  <% if (currentPath==='/404.html') { %><meta name="robots" content="noindex"><% } else { %>
+  <link rel="canonical" href="<%= site_url(currentPath) %>">
+  <% } %>
+  <meta property="og:type" content="<%= post?'article':'website' %>">
+  <meta property="og:site_name" content="<%= config.title %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:url" content="<%= site_url(currentPath) %>">
+  <meta property="og:image" content="<%= site_url(preview) %>">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <% if(post){ %>
+  <meta property="article:published_time" content="<%= page.date.toISOString() %>">
+  <meta property="article:modified_time" content="<%= page.updated.toISOString() %>">
+  <% } %>
+  <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="<%= config.title %>">
+  <link rel="preload" as="font" href="/assets/brush.woff2" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.className='js';
+    try {
+      const mode=localStorage.getItem('journal-theme');
+      if(mode==='dark'||mode==='light') document.documentElement.dataset.theme=mode;
+    } catch {}
+  </script>
+  <% if(math){ %><link rel="stylesheet" href="/assets/katex/katex.min.css"><% } %>
+  <link rel="stylesheet" href="/assets/journal.css">
+  <link rel="stylesheet" href="/assets/reading.css">
+  <link rel="stylesheet" href="/assets/responsive.css">
+  <script defer src="/assets/journal.js"></script>
+</head>
+<body class="<%= post?'reading':page.__index?'home':'inside' %>">
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="mast" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="<%= config.author %> · <%= config.title %>首页"><span class="seal" aria-hidden="true"></span><span><%= config.author %></span></a>
+      <nav id="site-nav" class="nav" aria-label="主导航">
+        <% for (const [label, url, active] of nav) { %>
+        <a href="<%= url %>"<%- active?' aria-current="page"':'' %>><%= label %></a>
+        <% } %>
+      </nav>
+      <div class="tools">
+        <button type="button" class="ico only-js" data-search aria-label="搜索文章" title="搜索文章（按 / 键）"><%- icon('search',21) %></button>
+        <button type="button" class="ico only-js" id="mode" aria-label="切换明暗模式"><%- icon('moon',21) %><%- icon('sun',21) %></button>
+        <button type="button" class="ico menu only-js" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航"><%- icon('menu',22) %><%- icon('close',22) %></button>
+      </div>
+    </div>
+  </header>
+  <% if (post) { %><div id="reading-progress" aria-hidden="true"></div><% } %>
+  <main id="main" tabindex="-1" class="wrap"><%- body %></main>
+  <footer class="footer wrap">
+    <p>© <%= theme.since %>–<%= new Date().getFullYear() %> <a href="/about/"><%= config.author %></a> <span>·</span> 小胡说事</p>
+    <nav aria-label="页脚导航">
+      <a href="/categories/">分类</a><a href="/tags/">标签</a>
+      <a href="<%= theme.github %>" target="_blank" rel="noopener me">GitHub</a>
+      <a href="/atom.xml">RSS 订阅</a>
+    </nav>
+  </footer>
+  <a href="#top" aria-label="回到顶部" class="to-top only-js" hidden><%- icon('up',18) %></a>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <div class="dialog-bar"><h2 id="finder-title">搜索文章</h2><button type="button" class="ico" data-close aria-label="关闭搜索"><%- icon('close') %></button></div>
+    <form class="field" role="search">
+      <%- icon('search',22) %>
+      <input id="query" type="search" autocomplete="off" aria-label="搜索标题、标签或正文" placeholder="搜索标题、标签或正文" maxlength="120" autofocus>
+    </form>
+    <p class="find-status" role="status"></p>
+    <div id="results"></div>
+    <div class="find-bottom"><a href="/archives/">查看文章归档 <%- icon('right',15) %></a><small>按 Esc 关闭</small></div>
+  </dialog>
+  <% if (post || here==='photos') { %>
+  <dialog id="viewer" aria-label="查看大图">
+    <button type="button" class="ico" data-close aria-label="关闭大图"><%- icon('close',26) %></button>
+    <button type="button" class="ico" data-step="-1" aria-label="上一张"><%- icon('prev',26) %></button>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <button type="button" class="ico" data-step="1" aria-label="下一张"><%- icon('next',26) %></button>
+  </dialog>
+  <% } %>
+</body>
+</html>

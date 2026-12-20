@@ -1,0 +1,15 @@
+node_modules/
+public/
+db.json
+.deploy_git/
+.cache/
+.env*
+*.log
+*.bundle
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+source/_drafts/
+output/
+.playwright-cli/

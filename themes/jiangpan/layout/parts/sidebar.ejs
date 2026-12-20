@@ -1,0 +1,29 @@
+<aside class="side" aria-label="作者与栏目">
+  <section class="profile">
+    <div class="byline">
+      <a href="/about/" tabindex="-1" aria-hidden="true"><img src="<%= theme.avatar %>" width="64" height="64" alt=""></a>
+      <div><h2><a href="/about/"><%= config.author %></a></h2><p>计算数学 · 摄影爱好者</p></div>
+    </div>
+    <p class="motto"><%= theme.motto %></p>
+    <nav class="stats" aria-label="站点统计">
+      <a href="/archives/"><b><%= site.posts.length %></b>文章</a>
+      <a href="/categories/"><b><%= site.categories.length %></b>分类</a>
+      <a href="/tags/"><b><%= site.tags.length %></b>标签</a>
+    </nav>
+    <div class="social"><a href="<%= theme.github %>" target="_blank" rel="noopener me"><%- icon('github',18) %> GitHub</a><a href="/atom.xml"><%- icon('rss',16) %> RSS 订阅</a></div>
+  </section>
+  <section class="series-side">
+    <div class="section-heading"><h2><a href="/notes/">系列笔记</a></h2></div>
+    <% for (const s of series_list(site.posts)) { %>
+    <a class="series-mini" href="/notes/#<%= encodeURIComponent(s.id) %>"><%- icon(s.icon,18) %> <span><%= s.name %></span><small><%= s.entries.length %> 篇</small></a>
+    <% } %>
+  </section>
+  <section class="side-photos">
+    <div class="section-heading"><h2><a href="/photos/">摄影随记</a></h2></div>
+    <a href="/photos/" class="mini-grid" aria-label="浏览摄影随记">
+    <% for(const p of site.posts.sort('-date').toArray().filter(p=>p.series==='上海随记')){ %>
+      <img src="<%= cover_small(p.cover) %>" width="90" height="90" alt="<%= p.title %>" loading="lazy">
+    <% } %>
+    </a>
+  </section>
+</aside>

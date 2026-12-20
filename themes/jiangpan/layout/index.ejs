@@ -1,0 +1,24 @@
+<% if (page.current===1) { %>
+<section class="panorama" aria-labelledby="blog-name">
+  <img class="landscape" src="/assets/shanghai.webp" srcset="/assets/shanghai-sm.webp 1100w, /assets/shanghai.webp 2172w" sizes="(max-width: 640px) 170vw, (max-width: 1220px) 94vw, 1140px" width="2172" height="724" alt="" fetchpriority="high">
+  <div class="hero-copy">
+    <h1 id="blog-name"><%= config.title %><span class="chop" aria-hidden="true">随笔</span></h1>
+    <p>记录生活<span>·</span>分享技能<span>·</span>交流笔记</p>
+  </div>
+</section>
+<% } %>
+<div class="columns front">
+  <section aria-labelledby="recent">
+    <div class="section-heading">
+      <% if(page.current===1){ %><h2 id="recent">最新文章</h2><% } else { %><h1 id="recent">往期文章</h1><% } %>
+      <a href="/archives/">全部归档 <%- icon('right',16) %></a>
+    </div>
+    <div class="post-list">
+      <% for (const [index, p] of page.posts.toArray().entries()) { %>
+      <%- partial('parts/entry',{p, index}) %>
+      <% } %>
+    </div>
+    <%- partial('parts/pager') %>
+  </section>
+  <%- partial('parts/sidebar') %>
+</div>

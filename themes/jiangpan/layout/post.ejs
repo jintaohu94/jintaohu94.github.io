@@ -1,0 +1,53 @@
+<% const cat = cat_of(page);
+   const tocHTML = toc(page.content, {list_number:false, max_depth:4});
+   const group = page.series && series_list(site.posts).find(s=>s.name===page.series);
+   const discussion = theme.repo + '/issues/new?title=' + encodeURIComponent('讨论 · ' + page.title) + '&body=' + encodeURIComponent(site_url(page.path)+'\n\n');
+%>
+<div class="reader-grid">
+  <article class="post">
+    <header class="article-head">
+      <nav class="crumb" aria-label="当前位置"><a href="/">首页</a><%- icon('next',13) %>
+        <% if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
+        <% if(group){ %><%- icon('next',13) %><a href="/notes/#<%= encodeURIComponent(group.id) %>"><%= group.name %></a><% } %>
+      </nav>
+      <h1><%= page.title %></h1>
+      <div class="meta">
+        <time datetime="<%= date_stamp(page) %>"><%- icon('calendar',15) %> <%= date_stamp(page) %></time>
+        <i></i><span><%- icon('clock',15) %> 约 <%= estimated_time(page) %> 分钟</span>
+        <% for (const tag of page.tags.toArray()) { %>
+        <i></i><a href="<%= local_url(tag.path) %>"># <%= tag_label(tag.name) %></a>
+        <% } %>
+      </div>
+    </header>
+    <% if (tocHTML) { %><details class="compact-toc"><summary>文章目录</summary><nav aria-label="文章内导航"><%- tocHTML %></nav></details><% } %>
+    <% if(page.historical){ %>
+    <aside class="dated">写于 <%= page.date.format('YYYY') %> 年。文中的版本、价格和外部资源可能已变化，旧下载地址仅作记录。安装软件请使用官方渠道。</aside>
+    <% } %>
+    <div class="prose" id="article-body"><%- page.content %></div>
+    <div class="post-end">
+      <a href="<%= discussion %>" target="_blank" rel="noopener noreferrer"><%- icon('github',18) %> 在 GitHub 讨论</a>
+      <button type="button" class="only-js" id="copy-url"><%- icon('link',17) %> <span>复制链接</span></button>
+    </div>
+    <nav class="adjacent" aria-label="相邻文章">
+      <% if(page.next){ %><a href="<%= local_url(page.next.path) %>"><span><%- icon('left',15) %> 较早一篇</span><b><%= page.next.title %></b></a><% } %>
+      <% if(page.prev){ %><a href="<%= local_url(page.prev.path) %>" class="newer"><span>较新一篇 <%- icon('right',15) %></span><b><%= page.prev.title %></b></a><% } %>
+    </nav>
+  </article>
+  <aside class="reader-side">
+    <div class="stick">
+      <% if (tocHTML) { %>
+        <h2>文章目录</h2>
+        <nav aria-label="文章目录" class="outline"><%- tocHTML %></nav>
+      <% } %>
+      <% if(group && group.entries.length>1){ %>
+        <h2><a href="/notes/#<%= encodeURIComponent(group.id) %>"><%= group.name %></a></h2>
+        <nav aria-label="本系列其他文章">
+        <% for(const entry of group.entries){ %><a href="<%= local_url(entry.path) %>" <%- entry.path===page.path?'aria-current="page"':'' %>><%= entry.title %></a><% } %>
+        </nav>
+      <% }else{ %>
+        <h2>继续阅读</h2>
+        <nav><a href="/notes/">系列笔记</a><a href="/photos/">摄影随记</a><a href="/archives/">文章归档</a></nav>
+      <% } %>
+    </div>
+  </aside>
+</div>

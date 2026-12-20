@@ -1,0 +1,19 @@
+<% const sections = series_list(site.posts); %>
+<div class="narrow note-page">
+  <div class="page-heading"><h1><%= page.title %></h1><p><%= sections.length %> 个系列</p></div>
+  <nav class="jump" aria-label="跳至系列">
+    <% for (const s of sections) { %><a href="#<%= encodeURIComponent(s.id) %>"><%= s.name %></a><% } %>
+  </nav>
+  <% for (const s of sections) { %>
+  <section class="notebook" id="<%= s.id %>">
+    <h2><%- icon(s.icon,23) %> <%= s.name %></h2>
+    <% if (s.summary) { %><p><%= s.summary %></p><% } %>
+    <ol>
+      <% for (const [idx,p] of s.entries.entries()){ %>
+      <li><a href="<%= local_url(p.path) %>"><span><%= String(idx+1).padStart(2,'0') %></span>
+        <strong><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></strong><%- icon('right',17) %></a></li>
+      <% } %>
+    </ol>
+  </section>
+  <% } %>
+</div>
