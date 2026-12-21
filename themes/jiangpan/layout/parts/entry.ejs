@@ -9,7 +9,7 @@
     </div>
     <p><%= intro(p) %></p>
     <div class="pills">
-      <% if(p.series){ const seriesId=theme.series[p.series]?.id || p.series; %>
+      <% if(p.series){ const seriesId=series_info(p).id; %>
       <a href="/notes/#<%= encodeURIComponent(seriesId) %>"><%= p.series %></a>
       <% } %>
       <% for(const tag of p.tags.toArray()){ %><a href="<%= local_url(tag.path) %>"><%= tag_label(tag.name) %></a><% } %>

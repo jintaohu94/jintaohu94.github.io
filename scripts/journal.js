@@ -65,19 +65,37 @@ helper('cover_small', src => {
   const small = src.replace(/\.webp$/, '-sm.webp');
   return small !== src && fs.existsSync(path.join(hexo.source_dir, small)) ? small : src;
 });
+// A subject turns a series into an ordered course. Keep old bookmarks for
+// configured series and distinguish courses with the same name in two subjects.
+const keyOf = parts => createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0,12);
+const seriesInfo = post => {
+  const name = String(post.series).trim();
+  const subject = String(post.subject || '').trim();
+  const config = hexo.theme.config.series || {};
+  const preset = Object.hasOwn(config,name) ? config[name] : null;
+  const info = subject === (preset?.subject || '') ? preset : null;
+  const id = info?.id || (subject || preset ? 'course-' + keyOf([subject,name]) : name);
+  return {name, subject, id, alias:info?.alias, subjectId:subject ? 'subject-' + keyOf(subject) : '',
+    icon:info?.icon || 'book', summary:info?.summary || ''};
+};
+helper('series_info', seriesInfo);
+helper('lesson_title', post => String(post.title).replace(/^Lesson\s+\d+\s+/i,''));
 helper('series_list', posts => {
   const groups = new Map();
   for (const entry of posts.sort('date').toArray()) {
     if (!entry.series) continue;
-    if (!groups.has(entry.series)) groups.set(entry.series, []);
-    groups.get(entry.series).push(entry);
+    const info = seriesInfo(entry);
+    if (!groups.has(info.id)) groups.set(info.id, {...info,entries:[]});
+    groups.get(info.id).entries.push(entry);
   }
-  const config = hexo.theme.config.series || {};
-  const names = Array.from(new Set([...Object.keys(config), ...groups.keys()]));
-  return names.filter(s => groups.has(s)).map(name => ({
-    name, id: config[name]?.id || name, icon: config[name]?.icon || 'book',
-    summary: config[name]?.summary || '', entries: groups.get(name)
-  }));
+  const rank = post => Number(post.lesson)>0 ? Number(post.lesson) : Infinity;
+  for (const group of groups.values()) {
+    // Stable sort keeps dates as a tie-breaker and appends unnumbered notes.
+    if (group.subject) group.entries.sort((a,b)=>rank(a)-rank(b));
+  }
+  const order = Object.values(hexo.theme.config.series || {}).map(s=>s.id);
+  const position = group => order.includes(group.id) ? order.indexOf(group.id) : order.length;
+  return [...groups.values()].sort((a,b)=>position(a)-position(b));
 });
 helper('page_heading', page => {
   let title = page.title;
@@ -111,7 +129,7 @@ hexo.extend.generator.register('reading-tools', locals => {
   const entries = list.map(post => ({
     title: [post.title, post.topic].filter(Boolean).join(' · '), url: clean(post.path), date: dateStamp(post),
     category: label('categories',category(post)?.name), tags: tagNames(post),
-    series: post.series || '', description: getSummary(post), content: plainText(post.content)
+    series: post.series || '', subject: post.subject || '', description: getSummary(post), content: plainText(post.content)
   }));
   const latest = list.reduce((time, post) => Math.max(time, post.updated.valueOf()), 0);
   const items = list.map(post => '<entry><title>' + xml(post.title) + '</title><link href="' +

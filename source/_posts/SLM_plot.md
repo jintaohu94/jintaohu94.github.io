@@ -8,6 +8,8 @@ tags:
   - python
 comments: false
 series: 统计学习方法
+subject: 机器学习
+lesson: 3
 cover: /assets/covers/plot.svg
 ---
 

@@ -1,8 +1,8 @@
 <%
 const entries = [
   {label:'首页', icon:'home', href:'/', active:!!page.__index},
-  {label:'文章', icon:'book', active:post||['archives','categories','tags','photos','notes'].includes(here), items:[
-    ['文章归档','/archives/','archive'], ['系列笔记','/notes/','book'], ['摄影随记','/photos/','camera'],
+  {label:'文章', icon:'book', active:articles, items:[
+    ['文章归档','/archives/','archive'], ['课程笔记','/notes/','book'], ['摄影随记','/photos/','camera'],
     ['文章分类','/categories/','folder'], ['所有标签','/tags/','tag']
   ]},
   {label:'项目',icon:'projects',href:'/projects/',active:here==='projects'},

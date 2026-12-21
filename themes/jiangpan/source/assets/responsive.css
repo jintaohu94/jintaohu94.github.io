@@ -95,7 +95,11 @@
 }
 @media print {
   .mast, .reader-side, .post-end, .compact-toc, .adjacent, .footer, .to-top, .only-js, .tools, #reading-progress { display:none !important; }
-  :root { --paper:white; --ink:black; --sub:#222; --muted:#444; --line:#aaa; --card:#fff; --code:white; }
+  :root, :is(.reading,.article-index,.home) {
+    color-scheme:light; --paper:white; --ink:black; --sub:#222; --muted:#444;
+    --line:#aaa; --card:#fff; --code:white; --accent:#333; --link:#333;
+  }
+  .reading .code-block code span { color:inherit; }
   .reader-grid { display:block; }
   .wrap { width:100%; }
   .code-block pre { white-space: pre-wrap; overflow-wrap:anywhere; }

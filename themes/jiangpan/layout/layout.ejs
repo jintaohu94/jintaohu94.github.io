@@ -8,6 +8,7 @@ const post = !!page.__post;
 const math = !!page.content?.includes('class="katex');
 const here = currentPath.split('/')[1];
 const hero = page.__index && page.current===1;
+const articles = post || ['archives','categories','tags','photos','notes'].includes(here);
 %><!doctype html>
 <html lang="zh-CN" class="no-js" data-layout="orbit" data-interactions="<%= theme.interaction_endpoint || '' %>">
 <head>
@@ -62,9 +63,9 @@ const hero = page.__index && page.current===1;
   <% if(hero){ %><script defer src="/assets/orbit.js"></script><% } %>
   <% if(here==='guestbook'){ %><script defer src="/assets/guestbook.js"></script><% } %>
 </head>
-<body class="<%= post?'reading':hero?'home with-hero':page.__index?'home':'inside' %>">
+<body class="<%= post?'reading':hero?'home with-hero':page.__index?'home':articles?'inside article-index':'inside' %>">
   <a class="skip" href="#main">跳至正文</a>
-  <%- partial('parts/navigation', {here,post}) %>
+  <%- partial('parts/navigation', {here,articles}) %>
   <% if (post) { %><div id="reading-progress" aria-hidden="true"></div><% } %>
   <main id="main" tabindex="-1"<%- page.__index?'':' class="wrap"' %>><%- body %></main>
   <%- partial('parts/colophon', {currentPath}) %>

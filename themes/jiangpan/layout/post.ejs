@@ -1,14 +1,19 @@
 <% const cat = cat_of(page);
    const tocHTML = toc(page.content, {list_number:false, max_depth:4});
-   const group = page.series && series_list(site.posts).find(s=>s.name===page.series);
+   const groupId = page.series && series_info(page).id;
+   const group = groupId && series_list(site.posts).find(s=>s.id===groupId);
+   const course = group?.subject ? group : null;
+   const position = course ? course.entries.findIndex(p=>p.path===page.path) : -1;
+   const groupURL = group && '/notes/#' + encodeURIComponent(group.id);
    const discussion = '/guestbook/?post=' + encodeURIComponent(page.title);
 %>
 <div class="reader-grid">
   <article class="post">
     <header class="article-head">
       <nav class="crumb" aria-label="当前位置"><a href="/">首页</a><%- icon('next',13) %>
-        <% if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
-        <% if(group){ %><%- icon('next',13) %><a href="/notes/#<%= encodeURIComponent(group.id) %>"><%= group.name %></a><% } %>
+        <% if(course){ %><a href="/notes/">课程笔记</a><%- icon('next',13) %><a href="/notes/#<%= course.subjectId %>"><%= course.subject %></a>
+        <% }else if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
+        <% if(group){ %><%- icon('next',13) %><a href="<%= groupURL %>"><%= group.name %></a><% } %>
       </nav>
       <h1<% if(page.title_id){ %> id="<%= page.title_id %>"<% } %>><%= page.title %></h1>
       <div class="meta">
@@ -19,6 +24,12 @@
         <% } %>
       </div>
     </header>
+    <% if(course){ %>
+    <details class="compact-toc">
+      <summary>课程目录 · <%= position+1 %> / <%= course.entries.length %></summary>
+      <%- partial('parts/course-list',{course,position}) %>
+    </details>
+    <% } %>
     <% if (tocHTML) { %><details class="compact-toc"><summary>文章目录</summary><nav aria-label="文章内导航"><%- tocHTML %></nav></details><% } %>
     <% if(page.historical){ %>
     <aside class="dated">写于 <%= page.date.format('YYYY') %> 年。文中的版本、价格和外部资源可能已变化，旧下载地址仅作记录。安装软件请使用官方渠道。</aside>
@@ -28,25 +39,36 @@
       <a href="<%= discussion %>"><%- icon('message',18) %> 留言讨论</a>
       <button type="button" class="only-js" id="copy-url"><%- icon('link',17) %> <span>复制链接</span></button>
     </div>
+    <% if(course){ const before=course.entries[position-1], after=course.entries[position+1]; %>
+    <nav class="adjacent" aria-label="按课程顺序阅读">
+      <a href="<%= before ? local_url(before.path) : groupURL %>"><span><%- icon('left',15) %> <%= before ? '上一讲' : '课程目录' %></span><b><%= before ? lesson_title(before) : course.name %></b></a>
+      <a href="<%= after ? local_url(after.path) : '/notes/' %>" class="newer"><span><%= after ? '下一讲' : '全部课程' %> <%- icon('right',15) %></span><b><%= after ? lesson_title(after) : '课程笔记' %></b></a>
+    </nav>
+    <% }else{ %>
     <nav class="adjacent" aria-label="相邻文章">
       <% if(page.next){ %><a href="<%= local_url(page.next.path) %>"><span><%- icon('left',15) %> 较早一篇</span><b><%= page.next.title %></b></a><% } %>
       <% if(page.prev){ %><a href="<%= local_url(page.prev.path) %>" class="newer"><span>较新一篇 <%- icon('right',15) %></span><b><%= page.prev.title %></b></a><% } %>
     </nav>
+    <% } %>
   </article>
   <aside class="reader-side">
     <div class="stick">
+      <% if(course){ %>
+        <h2><a href="<%= groupURL %>"><%= course.name %></a></h2>
+        <%- partial('parts/course-list',{course,position}) %>
+      <% } %>
       <% if (tocHTML) { %>
         <h2>文章目录</h2>
         <nav aria-label="文章目录" class="outline"><%- tocHTML %></nav>
       <% } %>
-      <% if(group && group.entries.length>1){ %>
+      <% if(!course && group && group.entries.length>1){ %>
         <h2><a href="/notes/#<%= encodeURIComponent(group.id) %>"><%= group.name %></a></h2>
         <nav aria-label="本系列其他文章">
         <% for(const entry of group.entries){ %><a href="<%= local_url(entry.path) %>" <%- entry.path===page.path?'aria-current="page"':'' %>><%= entry.title %></a><% } %>
         </nav>
-      <% }else{ %>
+      <% }else if(!course){ %>
         <h2>继续阅读</h2>
-        <nav><a href="/notes/">系列笔记</a><a href="/photos/">摄影随记</a><a href="/archives/">文章归档</a></nav>
+        <nav><a href="/notes/">课程笔记</a><a href="/photos/">摄影随记</a><a href="/archives/">文章归档</a></nav>
       <% } %>
     </div>
   </aside>

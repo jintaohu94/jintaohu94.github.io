@@ -1,19 +1,47 @@
-<% const sections = series_list(site.posts); %>
-<div class="narrow note-page">
-  <div class="page-heading"><h1><%= page.title %></h1><p><%= sections.length %> 个系列</p></div>
-  <nav class="jump" aria-label="跳至系列">
-    <% for (const s of sections) { %><a href="#<%= encodeURIComponent(s.id) %>"><%= s.name %></a><% } %>
+<%
+const sections = series_list(site.posts);
+const courses = sections.filter(s => s.subject);
+const subjects = new Map();
+for (const s of courses) {
+  if (!subjects.has(s.subjectId)) subjects.set(s.subjectId,{id:s.subjectId, name:s.subject, groups:[]});
+  subjects.get(s.subjectId).groups.push(s);
+}
+const other = sections.filter(s => !s.subject);
+if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系列',groups:other});
+%>
+<div class="note-page">
+  <div class="page-heading">
+    <h1><%= page.title %></h1>
+    <p><%= courses.length %> 门课程 · <%= courses.reduce((sum,s)=>sum+s.entries.length,0) %> 篇课程笔记</p>
+  </div>
+  <nav class="jump" aria-label="按学科浏览">
+    <% for (const section of subjects.values()) { %>
+      <a href="#<%= section.id %>"><%= section.name %></a>
+    <% } %>
   </nav>
-  <% for (const s of sections) { %>
-  <section class="notebook" id="<%= s.id %>">
-    <h2><%- icon(s.icon,23) %> <%= s.name %></h2>
-    <% if (s.summary) { %><p><%= s.summary %></p><% } %>
-    <ol>
-      <% for (const [idx,p] of s.entries.entries()){ %>
-      <li><a href="<%= local_url(p.path) %>"><span><%= String(idx+1).padStart(2,'0') %></span>
-        <strong><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></strong><%- icon('right',17) %></a></li>
-      <% } %>
-    </ol>
-  </section>
-  <% } %>
+  <div class="subjects">
+    <% for (const section of subjects.values()) { %>
+    <section class="subject-group<%= section.id==='other-series'?' other-series':'' %>" id="<%= section.id %>">
+      <h2><%= section.name %></h2>
+      <div class="notebooks">
+        <% for (const s of section.groups) { %>
+        <section class="notebook" id="<%= s.id %>">
+          <% if (s.alias) { %><span class="course-alias" id="<%= s.alias %>"></span><% } %>
+          <header>
+            <h3><%- icon(s.icon,22) %><a href="<%= local_url(s.entries[0].path) %>"><%= s.name %></a></h3>
+            <small><%= s.entries.length %> 篇</small>
+          </header>
+          <% if (s.summary) { %><p><%= s.summary %></p><% } %>
+          <ol>
+            <% for (const [idx,p] of s.entries.entries()){ %>
+            <li><a href="<%= local_url(p.path) %>"><span><%= String(idx+1).padStart(2,'0') %></span>
+              <strong><%= s.subject ? lesson_title(p) : p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></strong><%- icon('right',16) %></a></li>
+            <% } %>
+          </ol>
+        </section>
+        <% } %>
+      </div>
+    </section>
+    <% } %>
+  </div>
 </div>

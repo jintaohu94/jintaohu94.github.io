@@ -8,6 +8,8 @@ tags:
   - statistical
 comments: false
 series: 统计学习方法
+subject: 机器学习
+lesson: 2
 cover: /assets/covers/perceptron.svg
 ---
 

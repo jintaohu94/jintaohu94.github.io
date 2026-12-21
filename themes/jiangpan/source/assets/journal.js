@@ -188,7 +188,7 @@
           return response.json();
         });
         const data = await inFlight;
-        posts = data.map(p => ({ ...p, key: fold([p.title,p.category,...p.tags,p.series,p.description,p.content,p.date].join(' ')) }));
+        posts = data.map(p => ({ ...p, key: fold([p.title,p.category,...p.tags,p.subject,p.series,p.description,p.content,p.date].join(' ')) }));
       } catch {
         status.textContent = '暂时无法读取文章。可以查看归档，或稍后再试。';
         inFlight = null;

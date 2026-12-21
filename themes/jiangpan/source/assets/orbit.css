@@ -1,17 +1,8 @@
 [data-layout=sunset] .orbit-front,
 [data-layout=orbit] .sunset-front { display:none; }
 [data-layout=orbit] .with-hero {
-  --surface:#f6f5fa;
-  --ink:#282733; --sub:#4a495f; --muted:#6a6882;
-  --line:#d9d7e3; --link:var(--display-accent);
   font-family:var(--song);
 }
-[data-layout=orbit][data-theme=dark] .with-hero {
-  --surface:#1d1c29;
-  --ink:#f3f1fb; --sub:#d5d2e7; --muted:#afacc9; --line:#454355;
-}
-[data-layout=orbit][data-hue=violet] .with-hero { --display-accent:#554982; }
-[data-layout=orbit][data-theme=dark][data-hue=violet] .with-hero { --display-accent:#c5b6ff; }
 [data-layout=orbit] .footer, .orbit-front { width:var(--spread); }
 /* The landing page keeps all seven destinations in view at every width. */
 .with-hero .tools .menu { display:none; }

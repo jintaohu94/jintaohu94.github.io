@@ -12,7 +12,7 @@
     <% } %>
   </section>
   <section class="panel series-side">
-    <h2 class="side-title"><a href="/notes/">系列笔记</a></h2>
+    <h2 class="side-title"><a href="/notes/">课程与系列</a></h2>
     <% for (const s of series_list(site.posts)) { %>
     <a class="series-mini" href="/notes/#<%= encodeURIComponent(s.id) %>"><%- icon(s.icon,18) %> <span><%= s.name %></span><small><%= s.entries.length %> 篇</small></a>
     <% } %>

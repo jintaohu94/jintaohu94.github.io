@@ -18,6 +18,35 @@
   --nav-font:var(--body);
   --spread:min(1160px,91%);
 }
+/* 首页与「文章」下的目录、正文共用纸色和墨色，打印继续用白纸。 */
+@media screen {
+  :is(.home,.article-index,.reading) {
+    --surface:color-mix(in srgb,var(--tint) 7%,#faf9fa);
+    --paper:var(--surface); --card:var(--nav-panel);
+    --ink:#21232c; --sub:#454854; --muted:#696976;
+    --accent:var(--display-accent); --accent-soft:var(--accent-wash); --link:var(--accent);
+    --rule:color-mix(in srgb,var(--ink) 8%,var(--nav-panel));
+    --line:color-mix(in srgb,var(--ink) 15%,var(--nav-panel));
+  }
+  [data-theme=dark] :is(.home,.article-index,.reading) {
+    --surface:color-mix(in srgb,var(--tint) 3%,#14151c);
+    --ink:#f4f2f6; --sub:#d3d1db; --muted:#b5b3c2;
+  }
+  [data-layout=orbit] :is(.home,.article-index,.reading) {
+    --surface:#f6f5fa; --line:#d9d7e3;
+    --ink:#282733; --sub:#4a495f; --muted:#6a6882;
+  }
+  [data-layout=orbit][data-theme=dark] :is(.home,.article-index,.reading) {
+    --surface:#1d1c29; --line:#454355;
+    --ink:#f3f1fb; --sub:#d5d2e7; --muted:#afacc9;
+  }
+  [data-layout=orbit][data-hue=violet] :is(.home,.article-index,.reading) { --display-accent:#554982; }
+  [data-layout=orbit][data-theme=dark][data-hue=violet] :is(.home,.article-index,.reading) { --display-accent:#c5b6ff; }
+  :is(.article-index,.reading) {
+    --card:color-mix(in srgb,var(--surface) 48%,var(--nav-panel));
+    --code:color-mix(in srgb,var(--accent) 6%,var(--card));
+  }
+}
 .brand span { font:400 clamp(19px,1.86vw,25px)/1.25 var(--hand); letter-spacing:-.02em; }
 .switching-theme *, .switching-theme *::before, .switching-theme *::after { transition:none !important; }
 .community :is(h1,h2) { font-family:var(--title); }

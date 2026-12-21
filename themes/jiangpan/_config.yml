@@ -42,13 +42,16 @@ tags:
   motto: 座右铭
 series:
   统计学习方法:
+    subject: 机器学习
     id: 统计学习方法
     icon: chart
-    summary: 从多项式拟合到感知机，用 Python 画出模型和数据之间的关系。
-  常微分方程数值解:
-    id: 常微分方程数值解
+    summary: 从曲线拟合到感知机，用 Python 把模型画出来。
+  传统数值方法:
+    subject: 计算数学
+    id: 传统数值方法
+    alias: 常微分方程数值解
     icon: function
-    summary: 对照精确解，看看不同的数值方法如何逼近一条曲线。
+    summary: 从常微分方程出发，比较不同算法的数值解与精确解。
   TeX 技巧:
     id: tex系列
     icon: type

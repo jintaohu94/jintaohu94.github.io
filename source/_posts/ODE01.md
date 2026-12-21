@@ -7,7 +7,9 @@ categories: Note
 tags:
   - ODE
 comments: false
-series: 常微分方程数值解
+series: 传统数值方法
+subject: 计算数学
+lesson: 1
 cover: /assets/covers/euler.svg
 ---
 

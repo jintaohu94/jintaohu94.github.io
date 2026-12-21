@@ -1,6 +1,6 @@
 # John的个人博客
 
-[访问博客](https://jintaohu94-star.github.io/) · [系列笔记](https://jintaohu94-star.github.io/notes/) · [摄影随记](https://jintaohu94-star.github.io/photos/) · [订阅](https://jintaohu94-star.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions)
+[访问博客](https://jintaohu94-star.github.io/) · [课程笔记](https://jintaohu94-star.github.io/notes/) · [摄影随记](https://jintaohu94-star.github.io/photos/) · [订阅](https://jintaohu94-star.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions)
 
 John Hu 的个人博客。用 Hexo 8 和自制主题「江畔」生成，托管于 GitHub Pages。
 
@@ -40,7 +40,8 @@ cover: /images/shanghai-walk/river.jpg
 ```
 
 - 分类可用 `Note`（数学笔记）、`personal`（摄影随记）、`skill`（写作与排版）、`Share`（实用分享）、`life`（生活随笔）。
-- `series` 相同的文章会按发表时间排列在系列笔记中。设置 `album: true` 或加入「上海随记」会把文中图片加入摄影页。`topic` 可为系列文章补充小标题。
+- 课程笔记同时填写 `subject`（学科）和 `series`（课程），如 `subject: 机器学习`、`series: 统计学习方法`。在同一课程中，`lesson: 1` 表示排序值为 1，可用 1.5 在 1 和 2 之间插入新笔记。未填顺序的排在最后。首页和归档始终按日期展示。
+- 只填 `series` 时，文章按发表时间排列在「其他系列」中。设置 `album: true` 或加入「上海随记」会把文中图片加入摄影页。`topic` 可为系列文章补充小标题。
 - 行内公式写作 `$x^2$`。独立公式用上下各一行 `$$` 包裹。代码块标记语言名称即可高亮。
 - 文章日期使用上海时间。将来日期的文章只会在日期到达后再次构建时出现。
 

@@ -8,6 +8,8 @@ tags:
   - statistical
 comments: false
 series: 统计学习方法
+subject: 机器学习
+lesson: 1
 cover: /assets/covers/fitting.svg
 ---
 
