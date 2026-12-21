@@ -14,7 +14,9 @@ npm start
 
 在浏览器打开 [本机预览](http://127.0.0.1:4000/)。保存文章后刷新页面。用 Ctrl+C 停止服务。修改配置、脚本或朗读清单后重启预览。
 
-右上角调色盘可切换「手绘双栏」与「晚霞大图」。选择会保存在当前浏览器。手绘首页自动选取最新的四篇文章，右栏按 [朗读清单](themes/jiangpan/voices.json) 展示三段上海随记。点击播放，拖动波形调整进度，点击标题查看原文。朗读根据随记日期与摘要在本机用 [MeloTTS](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 合成。
+右上角调色盘可切换「手绘双栏」与「晚霞大图」。选择会保存在当前浏览器。两种布局共用[主题配置](themes/jiangpan/_config.yml)中 `profile` 下的兴趣和简介。
+
+手绘首页的大图支持点亮信号、拖动右侧波形调频，也可用键盘左右键调频。左栏自动选取最新的四篇文章，点击书桌插画进入最新文章。右栏按[朗读清单](themes/jiangpan/voices.json)展示三段上海随记。点击小船可播放或暂停当前一段，拖动列表里的波形可调整进度，点击标题查看原文。朗读根据随记日期与摘要在本机用 [MeloTTS](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 合成。
 
 ## 写一篇文章
 

@@ -8,13 +8,12 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
     <section class="hello" aria-labelledby="welcome">
       <div class="introduction">
         <h2 id="welcome">你好，我是 <em lang="en">John.</em></h2>
-        <p>这里收着我的笔记和沿途的风景。</p>
       </div>
       <div class="neural" role="group" aria-label="互动插画，神经元与数学波形">
         <div class="neural-stage">
-          <img src="/assets/neural-field.webp" srcset="/assets/neural-field-sm.webp 900w, /assets/neural-field.webp 1584w"
-            sizes="(max-width: 760px) min(91vw, 520px), (max-width: 1090px) 60vw, min(59vw, 680px)"
-            alt="树枝般的神经元连接着淡紫色的大脑，皮层的三角网格延伸为起伏的正弦波" width="1584" height="528" fetchpriority="high" draggable="false">
+          <img class="ink-art" src="/assets/ink-neurons.webp" srcset="/assets/ink-neurons-sm.webp 960w, /assets/ink-neurons.webp 1872w"
+            sizes="(max-width: 760px) min(91vw, 550px), (max-width: 1090px) 60vw, min(63vw, 750px)"
+            alt="戴眼镜的青年伏案演算，神经元的连线绕过书桌，穿过大脑的网络，延伸成数学波形" width="1872" height="624" fetchpriority="high" draggable="false">
           <svg class="signals" viewBox="0 0 2172 724" aria-hidden="true"></svg>
           <div class="neural-zones" hidden>
             <button type="button" data-signal="cell" aria-label="点亮神经元，沿轴突传递信号"></button>
@@ -34,9 +33,9 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
     <aside class="author-card" aria-label="作者名片">
       <a class="author-link" href="/about/" title="关于 <%= config.author %>">
         <img src="<%= theme.avatar %>" alt="" width="62" height="62">
-        <div><h2><%= config.author %></h2><p>计算数学 · 摄影爱好者</p></div>
+        <div><h2><%= config.author %></h2><p><%= theme.profile.interests %></p></div>
       </a>
-      <p class="author-motto"><%= theme.motto %></p>
+      <p class="author-motto"><%= theme.profile.intro %></p>
       <nav class="author-stats" aria-label="站点统计">
         <a href="/archives/"><b><%= site.posts.length %></b>文章</a>
         <a href="/categories/"><b><%= site.categories.length %></b>分类</a>
@@ -53,8 +52,13 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
       <h2 class="column-name" id="writing">最新文章<span></span></h2>
       <% if(latest){ %>
       <article class="lead-story">
-        <a class="net" href="<%= local_url(latest.path) %>" aria-hidden="true" tabindex="-1">
-          <img src="/assets/learning-notebook.webp" alt="" width="600" height="600">
+        <a class="net" href="<%= local_url(latest.path) %>" aria-label="阅读《<%= titleOf(latest) %>》">
+          <img class="ink-art" src="/assets/ink-notes.webp" alt="" width="800" height="800">
+          <svg class="sketch-trace" viewBox="0 0 2048 2048" aria-hidden="true">
+            <path pathLength="1" d="M624 484C498 371 384 360 436 499S557 692 609 568C674 412 857 285 818 462S704 664 623 485Z"/>
+            <path pathLength="1" d="M1280 618 1392 536 1505 587 1392 692 1281 718 1392 639 1505 697"/>
+            <g><circle cx="1280" cy="618" r="16"/><circle cx="1392" cy="536" r="16"/><circle cx="1505" cy="587" r="16"/></g>
+          </svg>
         </a>
         <div>
           <p class="dateline"><%= latest.series || cat_label(cat_of(latest)?.name) || '最新文章' %> · <time datetime="<%= date_stamp(latest) %>"><%= latest.date.format('YYYY.MM.DD') %></time></p>
@@ -101,7 +105,16 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
         </details>
         <a class="ink-link" href="/photos/">看上海随记 <%- icon('right',17) %></a>
       </div>
-      <img class="radio" src="/assets/unit-circle.webp" alt="虚线连接单位圆和正弦曲线上等高的两个点" width="1152" height="384" loading="lazy">
+      <div class="radio">
+        <img class="ink-art" src="/assets/ink-radio.webp" alt="星空下，戴着耳机的青年坐在小船里录音，水波间浮着正弦曲线" width="1440" height="810" loading="lazy">
+        <button type="button" class="boat-play" hidden>
+          <svg class="sketch-trace" viewBox="0 0 2688 1512" aria-hidden="true">
+            <circle class="lantern" cx="916" cy="868" r="36"/>
+            <path class="boat-progress" pathLength="1" d="M1858 1084 C1876 1084 1877 1067 1888 1084 S1910 1115 1922 1084 S1945 1027 1956 1084 S1982 1161 1991 1084 S2017 979 2030 1084 S2054 1162 2068 1084 S2093 1039 2101 1084 S2125 1121 2134 1084 S2154 1051 2164 1084 S2186 1101 2192 1084 S2212 1072 2219 1084 S2238 1091 2248 1084 H2261"/>
+          </svg>
+          <span class="boat-key" aria-hidden="true"><%- icon('play',15) %><%- icon('pause',15) %></span>
+        </button>
+      </div>
     </section>
   </div>
 </div>

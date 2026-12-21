@@ -2,8 +2,8 @@
   <section class="panel profile">
     <a class="portrait" href="/about/" aria-label="关于 John Hu"><img src="<%= theme.avatar %>" width="235" height="235" alt="雪山前抱着蓝色花束的小熊"></a>
     <h2><a href="/about/"><%= config.author %></a></h2>
-    <p class="profile-bio">计算数学 · 摄影爱好者</p>
-    <p class="motto"><%= theme.motto %></p>
+    <p class="profile-bio"><%= theme.profile.interests %></p>
+    <p class="motto"><%= theme.profile.intro %></p>
     <nav class="social" aria-label="联系与订阅">
       <a href="<%= theme.github %>" target="_blank" rel="noopener me" aria-label="GitHub 主页" title="GitHub 主页"><%- icon('github',20) %></a>
       <a href="/photos/" title="摄影随记" aria-label="摄影随记"><%- icon('camera',20) %></a>

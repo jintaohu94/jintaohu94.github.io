@@ -18,18 +18,18 @@
       return node;
     };
 
-    // Follow the ink strokes in the original 2172 × 724 illustration.
+    // The timing and gestures stay the same. Points follow the new 2172 × 724 ink drawing.
     const paths=[
-      [0,360,'M239 211 Q203 298 220 376 Q226 470 250 520'],
-      [0,360,'M38 488 Q80 520 124 510 T250 520'],
-      [60,300,'M55 647 Q69 580 112 574 Q179 530 250 520'],
-      [320,650,'M250 520 C343 550 419 605 510 524 C566 487 635 573 710 440'],
-      [920,680,'M710 440 C824 524 900 282 980 332 S1120 420 1187 400 L1310 359'],
-      [970,650,'M710 440 Q784 267 905 240 T1197 159 L1250 248 1310 359'],
-      [1460,570,'M1310 359 L1247 444 1187 400 1194 317 1250 248 1349 211 1341 280 1310 359'],
-      [1490,640,'M1310 359 L1371 343 1419 357 1468 384 1555 379'],
-      [1560,600,'M1310 359 L1358 405 1427 433 1480 469 Q1517 447 1566 388'],
-      [1600,480,'M1310 359 L1341 280 1380 294 1419 357 1358 405 1247 444']
+      [0,360,'M228 224 Q260 279 221 339 Q187 408 194 457 T214 549'],
+      [0,360,'M46 526 Q87 536 132 530 Q159 535 214 549'],
+      [60,300,'M61 650 Q93 601 145 572 Q167 555 214 549'],
+      [320,650,'M214 549 Q257 562 302 596 C375 643 420 646 513 635 S646 690 793 649 Q870 629 909 604 Q958 571 1000 519'],
+      [920,680,'M1000 519 Q1097 485 1182 448 L1288 427 1376 377'],
+      [970,650,'M1000 519 Q1143 403 1274 345 L1319 268 1376 377'],
+      [1460,570,'M1376 377 L1274 345 1224 240 1274 176 1309 143 1374 219 1319 268 1376 377'],
+      [1490,640,'M1376 377 L1409 293 1451 350 1483 390 Q1524 406 1568 376'],
+      [1560,600,'M1376 377 L1367 466 1442 414 1483 390'],
+      [1600,480,'M1376 377 L1451 350 1442 414 1376 377 1288 427 1367 466']
     ].map(([start,duration,d],i)=>({
       start,duration,
       spark:create('circle','crest',{r:i===3 || i===4?18:12,opacity:0}),
@@ -157,7 +157,32 @@
   const feedback=document.querySelector('.playback-feedback');
   const tracks=Array.from(document.querySelectorAll('.track'));
   const time=t=> Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  // The boat uses the same player as the selected voice note.
+  const boat=document.querySelector('.boat-play');
+  const progress=boat.querySelector('.boat-progress');
   let active;
+  function syncBoat(){
+    const player=active || tracks[0].querySelector('audio');
+    const playing=!player.paused && !player.ended;
+    const track=player.closest('.track');
+    const action=playing?'暂停':player.currentTime>0?'继续播放':'播放';
+    boat.classList.toggle('playing',playing);
+    const title=action+'《'+track.dataset.track+'》';
+    if(boat.title!==title){
+      boat.title=title;
+      boat.setAttribute('aria-label',title);
+    }
+    const total=player.duration || Number(track.querySelector('input').max);
+    progress.style.strokeDashoffset=1-Math.min(player.currentTime/total,1);
+  }
+  if(tracks.length){
+    syncBoat();
+    boat.hidden=false;
+    boat.addEventListener('click',()=>{
+      const selected=active?.closest('.track') || tracks[0];
+      selected.querySelector('.audio-start').click();
+    });
+  }
   for(const track of tracks){
     const name=track.dataset.track;
     const player=track.querySelector('audio');
@@ -168,12 +193,14 @@
     const duration=()=> Number.isFinite(player.duration)?player.duration:Number(readout.dataset.duration);
     const update=value=>{
       const elapsed=Math.min(value,duration());
+      if(active===player) syncBoat();
       seek.value=elapsed;
       seek.setAttribute('aria-valuetext',time(elapsed)+' / '+time(Math.round(duration())));
       readout.textContent=time(player.paused && elapsed<1?Math.round(duration()):elapsed);
       bars.forEach((bar,i)=>bar.classList.toggle('heard',i/bars.length < elapsed/duration()));
     };
     const state=playing=>{
+      if(active===player) syncBoat();
       track.classList.toggle('playing',playing);
       play.title=playing?'暂停':'播放';
       play.setAttribute('aria-label',play.title+name);
@@ -183,6 +210,7 @@
       if(!player.paused){ player.pause(); return; }
       if(active && active!==player) active.pause();
       active=player;
+      syncBoat();
       try {
         await player.play();
       } catch (err) {
@@ -199,6 +227,7 @@
     player.addEventListener('ended',()=>{ state(false); player.currentTime=0; update(0); });
     seek.addEventListener('input',()=>{
       const value=Number(seek.value);
+      if(!active || active.paused) active=player;
       player.currentTime=value;
       update(value);
     });
