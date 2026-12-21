@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { parseFragment } = require('parse5');
+const { parseFragment, serialize } = require('parse5');
 
 // A cached stylesheet or script must always match its page after a Pages release.
 const versions = new Map();
@@ -41,6 +41,25 @@ const dateStamp = post => post.date.format('YYYY-MM-DD');
 const helper = (name, fn) => hexo.extend.helper.register(name, fn);
 helper('local_url', clean);
 helper('site_url', absolute);
+// A KaTeX expression contains MathML, its TeX annotation and the visible HTML.
+// Give the outline just the annotation, preserving the original heading IDs.
+helper('outline_source', html => String(html).replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, heading => {
+  if (!heading.includes('class="katex"')) return heading;
+  const fragment = parseFragment(heading);
+  const simplify = node => {
+    if (node.attrs?.some(attr => attr.name === 'class' && attr.value === 'katex')) {
+      const math = node.childNodes.find(child => child.attrs?.some(attr => attr.value === 'katex-mathml'));
+      if (math) node.childNodes = [math];
+    }
+    if (node.tagName === 'semantics') {
+      const tex = node.childNodes.find(child => child.tagName === 'annotation');
+      if (tex) node.childNodes = [tex];
+    }
+    node.childNodes?.forEach(simplify);
+  };
+  simplify(fragment);
+  return serialize(fragment);
+}));
 helper('cat_label', value => label('categories', value));
 helper('tag_label', value => label('tags', value));
 helper('cat_of', category);

@@ -1,7 +1,7 @@
 ---
 title: Euler 方法与梯形公式（MATLAB）
 date: 2026-12-21 08:00:00
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 从切线到预估校正，用 MATLAB 实现四种基本方法，比较同一初值问题上的数值解。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/01.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-01/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 Python 版](/2026/12/21/ode-python-01/)
+
+</nav>
 
 ## 常微分方程初值问题
 
@@ -194,6 +198,14 @@ end
 
 把 $N$ 改成 20，比较两次计算在 $t=1$ 处的误差。两次的终点相同，数组长度却不同，所以应取 `U(end,:)`。下一节把这个比较推广到整个网格。
 
+## 配套理论笔记
+
+- [01 · 常微分方程初值问题与数值解法](/2026/12/22/ode-theory-01/)　用积分因子求出本实验的真解，核对曲线的初值。
+- [02 · Euler 方法及其推导](/2026/12/22/ode-theory-02/)　从左、右矩形公式推导显式 Euler 和后退 Euler 的递推式。
+- [03 · Euler 方法的误差分析](/2026/12/22/ode-theory-03/)　根据局部残差的符号，解释两种 Euler 方法的数值点为何落在真解两侧。
+- [04 · 梯形公式与改进 Euler 方法](/2026/12/22/ode-theory-04/)　对照隐式梯形公式与一次预估校正，找出两种二阶方法的差别。
+- [06 · Runge-Kutta 方法的基本思想与二阶公式](/2026/12/22/ode-theory-06/)　把改进 Euler 法写成两级 Runge-Kutta 公式，核对两个斜率的权重。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -202,4 +214,8 @@ end
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-01/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 Python 版](/2026/12/21/ode-python-01/)
+
+</nav>

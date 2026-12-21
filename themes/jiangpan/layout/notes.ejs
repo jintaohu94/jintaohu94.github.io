@@ -24,7 +24,7 @@ for (const guide of page.guides || []) {
   if (groups.length<2 || groups.some(s=>s.subjectId!==groups[0].subjectId)) continue;
   const parent = subjects.get(groups[0].subjectId);
   parent.groups = parent.groups.filter(s=>!groups.includes(s));
-  const id = parent.groups.length ? 'guide-'+groups[0].id : parent.id;
+  const id = parent.groups.length ? (guide.id || 'guide-'+groups[0].id) : parent.id;
   subjects.set(id,{id, name:parent.name+' · '+guide.name, groups, guide});
 }
 const other = sections.filter(s => !s.subject);
@@ -50,14 +50,21 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
   <div class="subjects">
     <% for (const section of subjects.values()) { %>
     <section class="subject-group<%= section.id==='other-series' || section.guide ? ' wide-notebooks':'' %>" id="<%= section.id %>">
-      <h2><%= section.name %><% if (section.guide) { %><a href="<%= section.guide.url %>">对照表与下载 <%- icon('right',15) %></a><% } %></h2>
+      <h2><%= section.name %><% if (section.guide) { %><a href="<%= section.guide.url %>">总目录 <%- icon('right',15) %></a><% } %></h2>
+      <% if (section.guide?.indexes) { %>
+        <nav class="guide-indexes" aria-label="<%= section.guide.name %>配套目录">
+          <% for (const item of section.guide.indexes) { %>
+            <a href="<%= item.url %>"><%= item.title %> <%- icon('right',15) %></a>
+          <% } %>
+        </nav>
+      <% } %>
       <div class="notebooks">
         <% for (const s of section.groups) { %>
         <section class="notebook" id="<%= s.id %>">
           <% for(const id of s.aliases || []) { %><span class="course-alias" id="<%= id %>"></span><% } %>
           <header>
             <h3><%- icon(s.icon,22) %><a href="<%= local_url(s.entries[0].path) %>"><%= section.guide ? s.name.replace(section.guide.name+' · ','') : s.name %></a></h3>
-            <small><%= s.entries.length %> 篇</small>
+            <small><%= s.entries[0].course_intro ? (s.entries.length-1)+' 节 + 导读' : s.entries.length+' 篇' %></small>
           </header>
           <% if (s.summary) { %><p><%= s.summary %></p><% } %>
           <ol>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="248" viewBox="0 0 390 248" role="img" aria-labelledby="title desc">
+<title id="title">常微分方程数值解 · 总目录</title>
+<desc id="desc">初值问题 u′ = t² + t − u，u(0) = 0。步长为 0.1 时，蓝色真解曲线位于绿色后退 Euler 折线与橙色显式 Euler 折线之间。图中五步采用 MATLAB 和 Python 实验 01 的数据。</desc>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" opacity=".36" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M50.000 204.000 L108.000 194.250 L166.000 173.864 L224.000 142.035 L282.000 98.032 L340.000 41.188 L340.000 88.405 L282.000 136.228 L224.000 170.947 L166.000 193.275 L108.000 204.000 L50.000 204.000Z" fill="#246477" opacity=".075"/>
+<path d="M166.000 193.275 L166.000 173.864" stroke="#9d7549" stroke-width="1.6" stroke-dasharray="3 5" opacity=".75"/>
+<path d="M224.000 170.947 L224.000 142.035" stroke="#9d7549" stroke-width="1.6" stroke-dasharray="3 5" opacity=".75"/>
+<path d="M282.000 136.228 L282.000 98.032" stroke="#9d7549" stroke-width="1.6" stroke-dasharray="3 5" opacity=".75"/>
+<path d="M340.000 88.405 L340.000 41.188" stroke="#9d7549" stroke-width="1.6" stroke-dasharray="3 5" opacity=".75"/>
+<path d="M50.000 204.000 L108.000 194.250 L166.000 173.864 L224.000 142.035 L282.000 98.032 L340.000 41.188" stroke="#528679" stroke-width="3.1"/>
+<path d="M50.000 204.000 L108.000 204.000 L166.000 193.275 L224.000 170.947 L282.000 136.228 L340.000 88.405" stroke="#c16440" stroke-width="3.2"/>
+<path d="M50.000 204.000 C69.333 204.000 88.667 202.374 108.000 198.966 C127.333 195.559 146.667 190.371 166.000 183.262 C185.333 176.154 204.667 167.124 224.000 156.048 C243.333 144.971 262.667 131.847 282.000 116.562 C301.333 101.277 320.667 83.830 340.000 64.117" stroke="#f3e4cf" stroke-width="6.8"/>
+<path d="M50.000 204.000 C69.333 204.000 88.667 202.374 108.000 198.966 C127.333 195.559 146.667 190.371 166.000 183.262 C185.333 176.154 204.667 167.124 224.000 156.048 C243.333 144.971 262.667 131.847 282.000 116.562 C301.333 101.277 320.667 83.830 340.000 64.117" stroke="#246477" stroke-width="4.0"/>
+<rect x="104.900" y="191.150" width="6.2" height="6.2" rx=".8" stroke="#528679" stroke-width="2.55" fill="#f3e4cf"/>
+<circle cx="108.000" cy="204.000" r="4.5" stroke="#f3e4cf" stroke-width="2.1" fill="#c16440"/>
+<rect x="161.900" y="169.764" width="8.2" height="8.2" rx=".8" stroke="#528679" stroke-width="2.55" fill="#f3e4cf"/>
+<circle cx="166.000" cy="193.275" r="6.0" stroke="#f3e4cf" stroke-width="2.1" fill="#c16440"/>
+<rect x="219.900" y="137.935" width="8.2" height="8.2" rx=".8" stroke="#528679" stroke-width="2.55" fill="#f3e4cf"/>
+<circle cx="224.000" cy="170.947" r="6.0" stroke="#f3e4cf" stroke-width="2.1" fill="#c16440"/>
+<rect x="277.900" y="93.932" width="8.2" height="8.2" rx=".8" stroke="#528679" stroke-width="2.55" fill="#f3e4cf"/>
+<circle cx="282.000" cy="136.228" r="6.0" stroke="#f3e4cf" stroke-width="2.1" fill="#c16440"/>
+<rect x="335.900" y="37.088" width="8.2" height="8.2" rx=".8" stroke="#528679" stroke-width="2.55" fill="#f3e4cf"/>
+<circle cx="340.000" cy="88.405" r="6.0" stroke="#f3e4cf" stroke-width="2.1" fill="#c16440"/>
+<circle cx="50" cy="204" r="7.5" stroke="#f3e4cf" stroke-width="2.4" fill="#246477"/>
+</g>
+</svg>

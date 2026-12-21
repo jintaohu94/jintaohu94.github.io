@@ -51,6 +51,12 @@ series:
     id: 传统数值方法
     icon: function
     summary: 从常微分方程出发，比较不同算法的数值解与精确解。
+  常微分方程数值解 · 方法与理论:
+    subject: 计算数学
+    id: ode-theory
+    numbered: false
+    icon: book
+    summary: 从 Euler 折线出发，推导单步法和多步法，分析误差、收敛性与稳定性。
   常微分方程数值解 · MATLAB 编程与实验:
     subject: 计算数学
     id: ode-matlab

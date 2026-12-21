@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>线性多步法的相容性、零稳定性与收敛性</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M50.00 194.40 L69.33 179.66 L88.67 168.29 L108.00 158.07 L127.33 148.33 L146.67 138.81 L166.00 129.41 L185.33 120.05 L204.67 110.73 L224.00 101.41 L243.33 92.11 L262.67 82.80 L282.00 73.50 L301.33 64.20 L320.67 54.90 L340.00 45.60" stroke="#c16440" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M50.00 194.40 L340.00 194.40" stroke="#246477" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="50.00" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="50.00" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="69.33" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="69.33" cy="179.66" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="108.00" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="108.00" cy="158.07" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="146.67" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="146.67" cy="138.81" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="185.33" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="185.33" cy="120.05" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="224.00" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="224.00" cy="101.41" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="262.67" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="262.67" cy="82.80" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="301.33" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="301.33" cy="64.20" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="340.00" cy="194.40" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="340.00" cy="45.60" r="5.7" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+</svg>

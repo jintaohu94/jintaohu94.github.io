@@ -1,7 +1,7 @@
 ---
 title: 网格加密与收敛阶估计（Python）
 date: 2026-12-21 17:42:05
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 用 Python 加密网格，从最大节点误差和双对数图判断四种方法的收敛阶。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/02.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-02/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 MATLAB 版](/2026/12/21/ode-matlab-02/)
+
+</nav>
 
 ## 误差的计算
 
@@ -183,6 +187,13 @@ with plt.rc_context({
 
 收敛阶应由未舍入的误差计算。若先把 $2.99\times10^{-7}$ 按四位小数显示，再拿显示值算对数，就会把非零误差当成零。可以用科学计数法显示结果，计算时仍使用原数组。
 
+## 配套理论笔记
+
+- [03 · Euler 方法的误差分析](/2026/12/22/ode-theory-03/)　比较 Euler 法的一步误差与整体误差，解释它们为什么相差一阶。
+- [04 · 梯形公式与改进 Euler 方法](/2026/12/22/ode-theory-04/)　从三次局部残差看出，为什么两种二阶方法的误差常数不同。
+- [05 · 一般单步法及其误差估计](/2026/12/22/ode-theory-05/)　由误差递推式推到固定区间上的最大误差界。
+- [12 · 单步法的相容性与收敛性](/2026/12/22/ode-theory-12/)　区分误差趋于零与具有一阶精度，理解网格加密时测得的斜率。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -190,4 +201,8 @@ with plt.rc_context({
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-02/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 MATLAB 版](/2026/12/21/ode-matlab-02/)
+
+</nav>

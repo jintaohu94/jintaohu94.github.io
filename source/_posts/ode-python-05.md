@@ -1,7 +1,7 @@
 ---
 title: 两级 Gauss 隐式 Runge-Kutta 方法（Python）
 date: 2026-12-21 17:42:11
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 用 Python 联立求解两级 Gauss 方法的阶段方程，与经典四阶 Runge-Kutta 方法比较。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/05.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-05/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 MATLAB 版](/2026/12/21/ode-matlab-05/)
+
+</nav>
 
 ## 线性初值问题
 
@@ -182,6 +186,10 @@ $$
 
 两个实验阶都趋近于 4。本题在 $N=20$ 时，Gauss 方法的最大误差约为 $2.36\times10^{-8}$，经典 RK4 约为 $1.36\times10^{-7}$。两种方法的单步代价不同，若要比较运行效率，还得把解方程组的开销计算在内。
 
+## 配套理论笔记
+
+- [08 · 一般 Runge-Kutta 方法与 Butcher 表](/2026/12/22/ode-theory-08/)　从插值基函数推导 Gauss 节点与权重，再用指数增长方程核对两个阶段值和四阶条件。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -189,4 +197,8 @@ $$
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-05/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 MATLAB 版](/2026/12/21/ode-matlab-05/)
+
+</nav>

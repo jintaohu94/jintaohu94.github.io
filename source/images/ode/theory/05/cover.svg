@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>一般单步法及其误差估计</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M50.00 186.42 L79.00 180.11 L108.00 172.70 L137.00 164.02 L166.00 153.88 L195.00 142.09 L224.00 128.41 L253.00 112.56 L282.00 94.26 L311.00 73.17 L340.00 48.91" stroke="#246477" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="50.00" cy="186.42" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="108.00" cy="172.70" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="166.00" cy="153.88" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="224.00" cy="128.41" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="282.00" cy="94.26" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<circle cx="340.00" cy="48.91" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<path d="M50.00 204.00 L79.00 199.45 L108.00 193.98 L137.00 187.42 L166.00 179.63 L195.00 170.41 L224.00 159.55 L253.00 146.83 L282.00 131.95 L311.00 114.63 L340.00 94.51" stroke="#c16440" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="9 5"/>
+<circle cx="50.00" cy="204.00" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="108.00" cy="193.98" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="166.00" cy="179.63" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="224.00" cy="159.55" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="282.00" cy="131.95" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="340.00" cy="94.51" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<path d="M50.00 186.42 L79.00 184.66 L108.00 182.73 L137.00 180.60 L166.00 178.26 L195.00 175.68 L224.00 172.85 L253.00 169.74 L282.00 166.31 L311.00 162.54 L340.00 158.40" stroke="#568c85" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="50.00" cy="186.42" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+<circle cx="108.00" cy="182.73" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+<circle cx="166.00" cy="178.26" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+<circle cx="224.00" cy="172.85" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+<circle cx="282.00" cy="166.31" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+<circle cx="340.00" cy="158.40" r="5.6" stroke="#f3e4cf" stroke-width="2.15" fill="#568c85" opacity="1"/>
+</svg>

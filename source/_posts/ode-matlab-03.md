@@ -1,7 +1,7 @@
 ---
 title: 经典四阶 Runge-Kutta 方法（MATLAB）
 date: 2026-12-21 17:42:06
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 用 MATLAB 计算四个阶段的斜率，画出节点误差，验证经典 Runge-Kutta 方法的四阶精度。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/03.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-03/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 Python 版](/2026/12/21/ode-python-03/)
+
+</nav>
 
 ## 线性初值问题
 
@@ -152,6 +156,12 @@ end
 
 若只计算右端函数调用次数，RK4 走 10 步与改进 Euler 走 20 步都需要 40 次调用。前者的最大误差约为 $1.05\times10^{-6}$，后者约为 $6.51\times10^{-4}$。这个对比使用了同一方程和相同的函数调用次数，便于衡量多算两个阶段是否值得。
 
+## 配套理论笔记
+
+- [06 · Runge-Kutta 方法的基本思想与二阶公式](/2026/12/22/ode-theory-06/)　从两级公式的 Taylor 展开看怎样选择阶段节点和权重。
+- [07 · 三阶与四阶 Runge-Kutta 方法](/2026/12/22/ode-theory-07/)　核对第一步的四个斜率，查看经典 RK4 的四阶证明和误差表。
+- [12 · 单步法的相容性与收敛性](/2026/12/22/ode-theory-12/)　由单步法收敛定理解释五次局部残差如何给出四阶整体精度。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -160,4 +170,8 @@ end
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-03/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 Python 版](/2026/12/21/ode-python-03/)
+
+</nav>

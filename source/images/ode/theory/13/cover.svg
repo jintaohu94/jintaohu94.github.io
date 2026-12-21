@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>数值方法的绝对稳定性</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<circle cx="162.00" cy="126.00" r="82" stroke="none" stroke-width="0" fill="#246477" opacity="0.1"/>
+<circle cx="162.00" cy="126.00" r="82" stroke="#246477" stroke-width="3.55" fill="none" opacity="1"/>
+<path d="M51.00 126.00 L340.00 126.00" stroke="#9d7549" stroke-width="1.95" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M244.00 40.00 L244.00 205.00" stroke="#9d7549" stroke-width="1.95" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M244.00 126.00 L142.00 24.00" stroke="#c16440" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M153.90 27.66 L142.00 24.00 L145.66 35.90" stroke="#c16440" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="244.00" cy="126.00" r="6.25" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="203.00" cy="85.00" r="6.25" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="162.00" cy="44.00" r="6.25" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+</svg>

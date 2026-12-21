@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>常用的线性多步公式</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M50.00 173.33 L52.90 170.67 L55.80 167.83 L58.70 164.81 L61.60 161.64 L64.50 158.31 L67.40 154.85 L70.30 151.27 L73.20 147.58 L76.10 143.80 L79.00 139.94 L81.90 136.01 L84.80 132.04 L87.70 128.04 L90.60 124.02 L93.50 120.00 L96.40 116.00 L99.30 112.03 L102.20 108.11 L105.10 104.24 L108.00 100.46 L110.90 96.77 L113.80 93.19 L116.70 89.73 L119.60 86.40 L122.50 83.22 L125.40 80.21 L128.30 77.36 L131.20 74.70 L134.10 72.24 L137.00 69.98 L139.90 67.93 L142.80 66.10 L145.70 64.50 L148.60 63.14 L151.50 62.02 L154.40 61.14 L157.30 60.51 L160.20 60.13 L163.10 60.00 L166.00 60.12 L168.90 60.50 L171.80 61.13 L174.70 62.01 L177.60 63.13 L180.50 64.49 L183.40 66.08 L186.30 67.91 L189.20 69.95 L192.10 72.21 L195.00 74.67 L197.90 77.33 L200.80 80.17 L203.70 83.19 L206.60 86.36 L209.50 89.69 L212.40 93.15 L215.30 96.73 L218.20 100.42 L221.10 104.20 L224.00 108.06 L226.90 111.99 L229.80 115.96 L232.70 119.96 L235.60 123.98 L238.50 128.00 L241.40 132.00 L244.30 135.97 L247.20 139.89 L250.10 143.76 L253.00 147.54 L255.90 151.23 L258.80 154.81 L261.70 158.27 L264.60 161.60 L267.50 164.78 L270.40 167.79 L273.30 170.64 L276.20 173.30 L279.10 175.76 L282.00 178.02 L284.90 180.07 L287.80 181.90 L290.70 183.50 L293.60 184.86 L296.50 185.98 L299.40 186.86 L302.30 187.49 L305.20 187.87 L308.10 188.00 L311.00 187.88 L313.90 187.50 L316.80 186.87 L319.70 185.99 L322.60 184.87 L325.50 183.51 L328.40 181.92 L331.30 180.09 L334.20 178.05 L337.10 175.79 L340.00 173.33" stroke="#246477" stroke-width="3.7" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M50.00 204.00 L50.00 173.33" stroke="#c16440" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<circle cx="50.00" cy="204.00" r="4.5" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="50.00" cy="173.33" r="7.3" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<path d="M122.50 204.00 L122.50 83.22" stroke="#c16440" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<circle cx="122.50" cy="204.00" r="4.5" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="122.50" cy="83.22" r="7.3" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<path d="M195.00 204.00 L195.00 74.67" stroke="#c16440" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<circle cx="195.00" cy="204.00" r="4.5" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="195.00" cy="74.67" r="7.3" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<path d="M267.50 204.00 L267.50 164.78" stroke="#c16440" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<circle cx="267.50" cy="204.00" r="4.5" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="267.50" cy="164.78" r="7.3" stroke="#f3e4cf" stroke-width="2.15" fill="#246477" opacity="1"/>
+<path d="M340.00 204.00 L340.00 173.33" stroke="#c16440" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<circle cx="340.00" cy="204.00" r="4.5" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<circle cx="340.00" cy="173.33" r="7.3" stroke="#f3e4cf" stroke-width="2.15" fill="#c16440" opacity="1"/>
+<path d="M273.30 194.40 L335.65 194.40" stroke="#c16440" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M325.65 199.70 L335.65 194.40 L325.65 189.10" stroke="#c16440" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+</svg>

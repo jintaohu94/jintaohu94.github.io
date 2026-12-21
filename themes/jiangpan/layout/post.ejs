@@ -1,14 +1,15 @@
 <% const cat = cat_of(page);
-   const tocHTML = toc(page.content, {list_number:false, max_depth:4});
+   const tocHTML = toc(outline_source(page.content), {list_number:false, max_depth:4});
    const groupId = page.series && series_info(page).id;
    const group = groupId && series_list(site.posts).find(s=>s.id===groupId);
    const course = group?.subject ? group : null;
    const position = course ? course.entries.findIndex(p=>p.path===page.path) : -1;
+   const hasIntro = course?.entries[0]?.course_intro;
    const groupURL = group && '/notes/#' + encodeURIComponent(group.id);
    const shortTitle = course && lesson_title(page);
    const label = shortTitle && page.title.startsWith(shortTitle+'（') ? page.title.slice(shortTitle.length) : '';
 %>
-<div class="reader-grid">
+<div class="reader-grid<%= hasIntro ? ' guided-reader' : '' %>">
   <article class="post">
     <header class="article-head">
       <nav class="crumb" aria-label="当前位置"><a href="/">首页</a><%- icon('next',13) %>
@@ -28,7 +29,7 @@
     </header>
     <% if(course){ %>
     <details class="compact-toc">
-      <summary>课程目录 · <%= position+1 %> / <%= course.entries.length %></summary>
+      <summary>课程目录 · <%= page.course_intro ? '导读' : (hasIntro ? position : position+1)+' / '+(course.entries.length-(hasIntro ? 1 : 0)) %></summary>
       <%- partial('parts/course-list',{course,position}) %>
     </details>
     <% } %>
@@ -43,7 +44,7 @@
     </div>
     <% if(course){ const before=course.entries[position-1], after=course.entries[position+1]; %>
     <nav class="adjacent" aria-label="按课程顺序阅读">
-      <a href="<%= before ? local_url(before.path) : groupURL %>"><span><%- icon('left',15) %> <%= before ? '上一讲' : '课程目录' %></span><b><%= before ? lesson_title(before) : course.name %></b></a>
+      <a href="<%= before ? local_url(before.path) : groupURL %>"><span><%- icon('left',15) %> <%= before?.course_intro ? '导读' : before ? '上一讲' : '课程目录' %></span><b><%= before ? lesson_title(before) : course.name %></b></a>
       <a href="<%= after ? local_url(after.path) : '/notes/' %>" class="newer"><span><%= after ? '下一讲' : '全部课程' %> <%- icon('right',15) %></span><b><%= after ? lesson_title(after) : '课程笔记' %></b></a>
     </nav>
     <% }else{ %>

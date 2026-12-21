@@ -1,7 +1,7 @@
 ---
 title: 用 Newton 迭代求解非线性初值问题（Python）
 date: 2026-12-21 17:42:09
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 用 Python 在后退 Euler 的每一个时间步内求解非线性方程，检验 Newton 迭代的精度和代价。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/04.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-04/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 MATLAB 版](/2026/12/21/ode-matlab-04/)
+
+</nav>
 
 ## 非线性初值问题
 
@@ -177,6 +181,11 @@ with plt.rc_context({
 
 若换一个没有解析根的非线性方程，可以同时检查更新量与残差 $|F(X)|$，并保留最大迭代次数和失败提示。
 
+## 配套理论笔记
+
+- [02 · Euler 方法及其推导](/2026/12/22/ode-theory-02/)　查看后退 Euler 的隐式方程，并区分方程可解与不动点迭代收敛的条件。
+- [05 · 一般单步法及其误差估计](/2026/12/22/ode-theory-05/)　从隐式单步法的误差界理解，为什么 Newton 迭代收敛后仍有时间离散误差。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -184,4 +193,8 @@ with plt.rc_context({
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 MATLAB 版](/2026/12/21/ode-matlab-04/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 MATLAB 版](/2026/12/21/ode-matlab-04/)
+
+</nav>

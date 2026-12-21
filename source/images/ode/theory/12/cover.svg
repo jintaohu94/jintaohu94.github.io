@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>单步法的相容性与收敛性</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M106.00 61.00 L284.00 61.00" stroke="#246477" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M272.00 67.36 L284.00 61.00 L272.00 54.64" stroke="#246477" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M118.00 67.36 L106.00 61.00 L118.00 54.64" stroke="#246477" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M96.57 82.40 L175.43 168.60" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M162.63 164.04 L175.43 168.60 L172.02 155.45" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M99.98 95.55 L96.57 82.40 L109.37 86.96" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M293.43 82.40 L214.57 168.60" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M217.98 155.45 L214.57 168.60 L227.37 164.04" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M280.63 86.96 L293.43 82.40 L290.02 95.55" stroke="#c16440" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="77.00" cy="61.00" r="18" stroke="#246477" stroke-width="3.7" fill="#f3e4cf" opacity="1"/>
+<circle cx="77.00" cy="61.00" r="6" stroke="#246477" stroke-width="0" fill="#246477" opacity="1"/>
+<circle cx="313.00" cy="61.00" r="18" stroke="#246477" stroke-width="3.7" fill="#f3e4cf" opacity="1"/>
+<circle cx="313.00" cy="61.00" r="6" stroke="#246477" stroke-width="0" fill="#246477" opacity="1"/>
+<circle cx="195.00" cy="190.00" r="18" stroke="#c16440" stroke-width="3.7" fill="#f3e4cf" opacity="1"/>
+<circle cx="195.00" cy="190.00" r="6" stroke="#c16440" stroke-width="0" fill="#c16440" opacity="1"/>
+</svg>

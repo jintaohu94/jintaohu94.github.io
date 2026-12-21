@@ -1,7 +1,7 @@
 ---
 title: Adams 外插法与内插法（MATLAB）
 date: 2026-12-21 17:42:12
-updated: 2026-12-21 21:27:51
+updated: 2026-12-22 07:41:48
 description: 用 MATLAB 实现三步 Adams 外插法和二步 Adams 内插法，比较两种三阶公式的误差。
 categories: Note
 tags:
@@ -17,7 +17,11 @@ cover: /images/ode/covers/06.svg
 
 <!-- more -->
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-06/)
+<nav class="ode-links" aria-label="阅读导航">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [配套理论笔记](#配套理论笔记) [切换到 Python 版](/2026/12/21/ode-python-06/)
+
+</nav>
 
 ## 线性初值问题
 
@@ -173,6 +177,13 @@ end
 
 两条实测曲线都逐渐与斜率为 $-3$ 的虚线平行。对于这个算例，AM3 的最大误差较小。若把同一程序里的两步 RK4 换成 Euler 方法，三阶的趋势还会保留吗？下一节只改动这一处。
 
+## 配套理论笔记
+
+- [09 · 线性多步法的一般形式与公式推导](/2026/12/22/ode-theory-09/)　对照两套下标写法，核对新斜率和历史斜率在程序中的位置。
+- [10 · 常用的线性多步公式](/2026/12/22/ode-theory-10/)　对 Lagrange 基函数积分，推导三阶 Adams 外插与内插公式的系数。
+- [16 · 线性多步法的相容性、零稳定性与收敛性](/2026/12/22/ode-theory-16/)　检查相容性和根条件，理解起步精度怎样影响整体误差。
+- [17 · 线性多步法的阶与误差常数](/2026/12/22/ode-theory-17/)　用二步 Adams 外插公式练习判阶，再用同一方法核对实验中的三阶公式。
+
 ## 参考书目
 
 - 李庆扬等，《数值分析》（第 5 版）
@@ -181,4 +192,8 @@ end
 
 ---
 
-[实验目录](/notes/ode/) · [切换到 Python 版](/2026/12/21/ode-python-06/)
+<nav class="ode-links" aria-label="相关目录">
+
+[总目录](/2026/12/21/ode-guide/) [实验目录](/notes/ode/) [理论目录](/notes/ode/theory/) [切换到 Python 版](/2026/12/21/ode-python-06/)
+
+</nav>
