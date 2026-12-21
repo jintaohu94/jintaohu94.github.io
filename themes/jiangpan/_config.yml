@@ -6,7 +6,7 @@ since: 2020
 interaction_endpoint: 'https://john-journal-interactions.jintaohu94-star-github-io.workers.dev'
 profile:
   interests: 计算数学 · 脑科学
-  intro: 写代码解方程，带相机逛上海。
+  intro: 行之不得，反求诸己。
 projects:
   - title: BsplineHKAN_MIRK
     image: /assets/covers/pendulum.svg
