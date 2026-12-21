@@ -3,7 +3,7 @@ const currentPath = local_url(page.path);
 const heading = page_heading(page);
 const title = heading ? heading + ' · ' + config.title : config.title;
 const description = page.description || (page.__post && intro(page)) || config.description;
-const preview = page.cover && !page.cover.endsWith('.svg') ? page.cover : '/assets/orbit-garden.webp';
+const preview = page.cover && !page.cover.endsWith('.svg') ? page.cover : '/assets/neural-field.webp';
 const post = !!page.__post;
 const math = !!page.content?.includes('class="katex');
 const here = currentPath.split('/')[1];

@@ -8,7 +8,7 @@ const shapes = {
   pause: '<path d="M8.5 5v14M15.5 5v14" stroke-width="3.7"/>',
   send: '<path d="m21 3-7.2 18-4.2-6.6L3 10.2 21 3ZM9.6 14.4 21 3"/>',
   refresh: '<path d="M20.4 9A9 9 0 1 0 21 14M21 4v5h-5"/>',
-  orbit: '<g transform="rotate(-24 12 12)"><circle cx="12" cy="12" r="6.7"/><path d="M18.4 9.7c6.3.5 6 4.6-6.4 4.6S-.7 10.2 5.6 9.7"/></g>',
+  orbit: '<path d="M6 6.5 10 10m4-1 2.8-3.3M15 13l3.5 2M10 15l-3 3.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="4.5" cy="5" r="2"/><circle cx="18" cy="4.5" r="1.8"/><circle cx="20" cy="16" r="2"/><circle cx="5.8" cy="20" r="1.8"/>',
   scenery: '<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="16.8" cy="9" r="1.8"/><path d="m3 17 5-6 8 9m-3-3 3-3 5 5"/>',
   home: '<path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
   down: '<path d="m5 9 7 7 7-7"/>',

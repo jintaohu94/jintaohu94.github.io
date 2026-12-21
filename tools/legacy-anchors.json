@@ -54,22 +54,6 @@
   "2020/05/15/Skill/index.html": [
     "more"
   ],
-  "2020/05/16/software0/index.html": [
-    "迅捷PDF免安装版",
-    "more"
-  ],
-  "2020/05/17/software1/index.html": [
-    "图片查看编辑软件",
-    "more"
-  ],
-  "2020/05/18/software2/index.html": [
-    "社交礼仪",
-    "more"
-  ],
-  "2020/05/18/software3/index.html": [
-    "百度文库下载",
-    "more"
-  ],
   "2020/05/19/ODE01/index.html": [
     "常微分方程初值问题",
     "线性-ODE-例子",
@@ -126,7 +110,6 @@
   "notes/index.html": [
     "统计学习方法",
     "常微分方程数值解",
-    "软件推荐系列",
     "tex系列"
   ]
 }

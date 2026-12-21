@@ -85,6 +85,9 @@ for (const file of files) {
     assert(heading?.node.childNodes[0]?.value===name,'Missing or incorrect home masthead');
     assert(withTag('audio').length===3 && withTag('audio').every(el=>el.a.src?.startsWith('/assets/voice-') && el.a.preload==='none'), 'Missing or preloaded voice notes');
     assert(withTag('button').filter(el=>el.a['data-layout-choice']).length===2,'Missing home layout controls');
+    const signals=withTag('button').map(el=>el.a['data-signal']).filter(Boolean);
+    assert(signals.join(',')==='cell,mesh,wave' && withTag('script').some(s=>/^\/assets\/orbit\.js\?v=[a-f0-9]{12}$/.test(s.a.src)),
+      'Missing controls or versioned script for the interactive illustration');
     for(const dest of community) assert(withTag('a').some(el=>el.a.href==='/'+dest.replace(/index\.html$/,'')), 'Missing home link: '+dest);
   }
   if(file==='guestbook/index.html'){

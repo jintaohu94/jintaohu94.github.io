@@ -1,6 +1,6 @@
 github: https://github.com/jintaohu94-star
 repo: https://github.com/jintaohu94-star/jintaohu94-star.github.io
-avatar: /images/avatar.jpg
+avatar: /images/avatar.jpg?v=791e27db4240
 since: 2020
 # 线上使用站主的互动服务。本机预览始终只读写本机数据库。
 interaction_endpoint: 'https://john-journal-interactions.jintaohu94-star-github-io.workers.dev'

@@ -70,10 +70,10 @@ git push origin main
 | [项目](themes/jiangpan/_config.yml) | 在 `projects` 中维护项目简介、链接、封面和技术标签 |
 | [友链](themes/jiangpan/_config.yml) | 在 `friends` 中添加确认收录的站点 |
 | [主题配置](themes/jiangpan/_config.yml) | 头像、座右铭、分类、标签与系列 |
-| [首页素材](themes/jiangpan/source/assets/) | 太空手绘插图、随记 MP3 和晚霞横幅 |
+| [首页素材](themes/jiangpan/source/assets/) | 脑科学与数学手绘插图、随记 MP3 和晚霞横幅 |
 | [主题](themes/jiangpan/) | 页面模板、样式、图标和本地字体 |
 | [渲染与索引](scripts/) | Markdown、KaTeX、站内搜索、Atom 与站点地图 |
-| [发布检查](tools/verify.cjs) | 保护 [48 个原有路径](tools/legacy-paths.json) 以及 [94 个页内书签](tools/legacy-anchors.json) |
+| [发布检查](tools/verify.cjs) | 保护[已公开的历史路径](tools/legacy-paths.json)和[页内书签](tools/legacy-anchors.json) |
 
 站内搜索按需读取本站生成的索引。文章讨论和友链申请进入同一个[留言板](source/guestbook/)，昵称可留空，发布后所有读者都能看到。请避免填写联系方式等隐私信息。
 
