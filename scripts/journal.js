@@ -75,7 +75,7 @@ const seriesInfo = post => {
   const preset = Object.hasOwn(config,name) ? config[name] : null;
   const info = subject === (preset?.subject || '') ? preset : null;
   const id = info?.id || (subject || preset ? 'course-' + keyOf([subject,name]) : name);
-  return {name, subject, id, alias:info?.alias, subjectId:subject ? 'subject-' + keyOf(subject) : '',
+  return {name, subject, id, subjectId:subject ? 'subject-' + keyOf(subject) : '',
     icon:info?.icon || 'book', summary:info?.summary || ''};
 };
 helper('series_info', seriesInfo);

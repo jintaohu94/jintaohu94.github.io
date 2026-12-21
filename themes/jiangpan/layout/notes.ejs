@@ -1,5 +1,16 @@
 <%
 const sections = series_list(site.posts);
+// If a course changes its name or subject, follow its original chapter.
+const moved = [];
+for (const [id,slug] of Object.entries(page.bookmarks || {})) {
+  if (sections.some(s=>s.id===id)) continue;
+  const group = sections.find(s=>s.entries.some(p=>p.slug===slug));
+  if (group) (group.aliases ||= []).push(id);
+  else {
+    const post = site.posts.toArray().find(p=>p.slug===slug);
+    if (post) moved.push({id,post});
+  }
+}
 const courses = sections.filter(s => s.subject);
 const subjects = new Map();
 for (const s of courses) {
@@ -19,6 +30,9 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
       <a href="#<%= section.id %>"><%= section.name %></a>
     <% } %>
   </nav>
+  <% for (const {id,post} of moved) { %>
+    <p class="moved-note" id="<%= id %>">这篇笔记已单独归档。<a href="<%= local_url(post.path) %>">阅读《<%= post.title %>》</a></p>
+  <% } %>
   <div class="subjects">
     <% for (const section of subjects.values()) { %>
     <section class="subject-group<%= section.id==='other-series'?' other-series':'' %>" id="<%= section.id %>">
@@ -26,7 +40,7 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
       <div class="notebooks">
         <% for (const s of section.groups) { %>
         <section class="notebook" id="<%= s.id %>">
-          <% if (s.alias) { %><span class="course-alias" id="<%= s.alias %>"></span><% } %>
+          <% for(const id of s.aliases || []) { %><span class="course-alias" id="<%= id %>"></span><% } %>
           <header>
             <h3><%- icon(s.icon,22) %><a href="<%= local_url(s.entries[0].path) %>"><%= s.name %></a></h3>
             <small><%= s.entries.length %> 篇</small>

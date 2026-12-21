@@ -14,6 +14,9 @@
   background:var(--card); border:1px solid var(--line); position:relative; overflow-wrap:anywhere;
 }
 .course-alias { position:absolute; top:0; }
+.moved-note { margin-top:24px; }
+.moved-note:not(:target) { display:none; }
+.moved-note a { text-decoration:underline; color:var(--link); }
 .notebook:target, .notebook:has(.course-alias:target) { border-color:var(--accent); }
 .notebook header, .notebook h3 { display:flex; align-items:center; gap:10px; }
 .notebook h3 { font-size:21px; }

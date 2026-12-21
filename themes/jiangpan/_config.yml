@@ -49,7 +49,6 @@ series:
   传统数值方法:
     subject: 计算数学
     id: 传统数值方法
-    alias: 常微分方程数值解
     icon: function
     summary: 从常微分方程出发，比较不同算法的数值解与精确解。
   TeX 技巧:
