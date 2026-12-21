@@ -29,6 +29,7 @@ const references = [];
 const posts = new Set();
 const community = ['projects/index.html','friends/index.html','guestbook/index.html'];
 const siteNames = new Set();
+const interactionOrigins = new Set();
 const html = [...files].filter(f=>f.endsWith('.html'));
 const secret = /(?:client[_-]secret["']?\s*[:=]\s*["']?[a-z0-9-]{12,}|gh[pousr]_[a-z0-9]{30,}|github_pat_[\w]{30,}|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----)/i;
 const unwanted = /(?:yoursite\.com|johnhu94\.github\.io|github\.com\/johnhu94(?:\/|["'])|(?:i|s2)\.loli\.net|_drafts\/|\.deploy_git| - 副本|[A-Z]:\\Users\\)/i;
@@ -69,6 +70,12 @@ for (const file of files) {
   };
   walk(parse(text));
   const withTag = tag => nodes.filter(el=>el.tag===tag);
+  const interactionOrigin = withTag('html')[0]?.a['data-interactions'] || '';
+  interactionOrigins.add(interactionOrigin);
+  assert(/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(interactionOrigin),
+    'Expected an HTTPS interaction origin: '+file);
+  assert(withTag('script').some(s=>/^\/assets\/interaction\.js\?v=[a-f0-9]{12}$/.test(s.a.src)),
+    'Missing versioned interaction script: '+file);
   const name=withTag('meta').find(el=>el.a.property==='og:site_name')?.a.content;
   siteNames.add(name);
   const title=withTag('title')[0]?.node.childNodes[0]?.value;
@@ -119,6 +126,7 @@ for (const [file, anchors] of Object.entries(legacyAnchors)) {
   for (const id of anchors) assert(ids.get(file)?.has(id), 'Missing legacy bookmark: '+file+'#'+id);
 }
 assert(siteNames.size===1,'Mixed site names across pages');
+assert(interactionOrigins.size===1,'Mixed interaction services across pages');
 const graph = new Map();
 for(const {file,dest,hash} of references){
   assert(files.has(dest), 'Missing local target: '+file+' -> '+dest);

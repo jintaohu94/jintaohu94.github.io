@@ -2,8 +2,8 @@ github: https://github.com/jintaohu94-star
 repo: https://github.com/jintaohu94-star/jintaohu94-star.github.io
 avatar: /images/avatar.jpg
 since: 2020
-# 留空时仅在本机连接预览服务。公开站点填写部署好的 HTTPS 互动服务域名。
-interaction_endpoint: ''
+# 线上使用站主的互动服务。本机预览始终只读写本机数据库。
+interaction_endpoint: 'https://john-journal-interactions.jintaohu94-star-github-io.workers.dev'
 motto: 行之不得，反求诸己。
 projects:
   - title: BsplineHKAN_MIRK

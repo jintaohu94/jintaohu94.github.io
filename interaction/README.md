@@ -10,7 +10,13 @@
 - 本机与公开站的留言和统计相互独立。生成网页或发布文章不会同步本机数据库。备份本地留言前，请先关闭所有预览进程，再复制整个预览数据目录。
 - 用 `JOHN_PREVIEW_DB=:memory:` 环境变量可启动临时内存数据库，关闭服务后丢弃这次测试的数据。
 
-## 在 GitHub Pages 上启用
+## 线上维护
+
+当前博客通过 [Cloudflare Workers](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 中的 `john-journal-interactions` 提供服务。前端地址在[主题配置](../themes/jiangpan/_config.yml)中。网页部署和数据存储相互独立。访客浏览、留言和点赞都不使用账号或登录 Cookie。
+
+仅改文章或样式时按平常流程发布即可。更改服务端代码时，先运行 `npm test`，再在原账号用 `npx wrangler@4 deploy --config interaction/wrangler.jsonc --keep-vars` 更新。不要随意更换 Worker 名称、对象类名、对象名称或数据库绑定，以免读到新的空数据库。管理密钥应保留在 Cloudflare Secret 和站主的本地安全存储中。
+
+## 迁移到其他账户或新建副本
 
 [GitHub Pages](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages) 托管静态页面。项目提供一套可单独部署的 [Cloudflare Worker 和 SQLite Durable Object](https://developers.cloudflare.com/durable-objects/get-started/)。可在 Cloudflare 账户中检查资源用量与计费，确认后再部署。以下命令都在博客仓库根目录运行。
 
@@ -24,8 +30,8 @@ npx wrangler@4 secret put MODERATION_KEY --config interaction/wrangler.jsonc
 ```
 
 3. 最后一条命令提示输入时，用密码管理器生成新的随机管理密钥并保存。仅在服务端使用这个值。不要把它写进仓库、网页或者博客主题。
-4. 把输出的 `https://…workers.dev` 域名写进 [主题配置](../themes/jiangpan/_config.yml) 的 `interaction_endpoint`，末尾不加斜杠或 `/api`。配置留空时，公网禁用写入和计数，本机可正常预览。
-5. 运行 `npm test` 和 `npm run build`，检查后再按博客的发布流程更新站点。日后发文章无需重复部署这个服务。修改互动后端代码后，需要单独更新 Worker。不要随意更换 Worker 名称、对象类名或数据库绑定，以免读到新的空数据库。
+4. 把输出的 `https://…workers.dev` 域名写进 [主题配置](../themes/jiangpan/_config.yml) 的 `interaction_endpoint`，末尾不加斜杠或 `/api`。更换域名不会自动迁移数据库。先检查新服务的 `/api/messages` 是否返回 JSON，再更新前端。
+5. 运行 `npm test` 和 `npm run build`，检查后再按博客的发布流程更新站点。
 
 ## 数据和管理
 
