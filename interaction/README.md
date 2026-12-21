@@ -1,0 +1,35 @@
+# 访客互动
+
+手绘双栏和晚霞大图共用一套留言与计数。访客无需账号，昵称可不填。所有留言按纯文本展示，文章讨论和友链申请也会公开出现。署名是访客自己填写的，未经身份验证。
+
+## 本机预览
+
+建议用 Node.js 24 或更新版本。在博客根目录执行 `npm start`，或生成静态文件后运行 `npm run preview`。本地接口仅响应来自本机的访问。Windows 的数据文件位于 `%LOCALAPPDATA%\JohnBlog\preview\interaction.sqlite`，其他系统默认在 `~/.local/share/JohnBlog/preview/`。
+
+- 使用 `npm test` 运行隔离测试，检查持久化、点赞、分页、重试、隐藏及恢复留言。
+- 本机与公开站的留言和统计相互独立。生成网页或发布文章不会同步本机数据库。备份本地留言前，请先关闭所有预览进程，再复制整个预览数据目录。
+- 用 `JOHN_PREVIEW_DB=:memory:` 环境变量可启动临时内存数据库，关闭服务后丢弃这次测试的数据。
+
+## 在 GitHub Pages 上启用
+
+[GitHub Pages](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages) 托管静态页面。项目提供一套可单独部署的 [Cloudflare Worker 和 SQLite Durable Object](https://developers.cloudflare.com/durable-objects/get-started/)。可在 Cloudflare 账户中检查资源用量与计费，确认后再部署。以下命令都在博客仓库根目录运行。
+
+1. 检查 [wrangler.jsonc](wrangler.jsonc) 的 `SITE_ORIGIN` 与公开站地址一致，结尾不带斜杠。目前是 `https://jintaohu94-star.github.io`。
+2. 在准备好的 Cloudflare 账户下，用 Wrangler 登录并部署服务。
+
+```sh
+npx wrangler@4 login
+npx wrangler@4 deploy --config interaction/wrangler.jsonc
+npx wrangler@4 secret put MODERATION_KEY --config interaction/wrangler.jsonc
+```
+
+3. 最后一条命令提示输入时，用密码管理器生成新的随机管理密钥并保存。仅在服务端使用这个值。不要把它写进仓库、网页或者博客主题。
+4. 把输出的 `https://…workers.dev` 域名写进 [主题配置](../themes/jiangpan/_config.yml) 的 `interaction_endpoint`，末尾不加斜杠或 `/api`。配置留空时，公网禁用写入和计数，本机可正常预览。
+5. 运行 `npm test` 和 `npm run build`，检查后再按博客的发布流程更新站点。日后发文章无需重复部署这个服务。修改互动后端代码后，需要单独更新 Worker。不要随意更换 Worker 名称、对象类名或数据库绑定，以免读到新的空数据库。
+
+## 数据和管理
+
+- 浏览数按页面加载计数，刷新增加一次，404 页不计入。同一个加载事件的编号保留十分钟，避免重试重复计数。
+- 红心为全站计数。浏览器保存随机标识，服务端只记录点赞标识的加盐摘要。再次点击可取消。换浏览器或清空站点数据后，无法识别之前的点赞。
+- 展示的留言包含昵称、正文、时间和编号。每条最多 300 个字符，昵称最多 20 个字符。服务设置同一来源的提交频率限制和重复内容检查。限流存储使用加盐摘要，过期记录随下次写入清理。浏览器来源检查可减少误提交，公开接口仍需留意垃圾留言。
+- 管理端可按页面显示的 `#编号` 隐藏或恢复留言。通过受信任的 HTTP 客户端对服务的 `/api/moderate` 发送 POST，内容类型为 `application/json`，以 `Authorization: Bearer` 传入管理密钥。示例请求体 `{"id":12,"hidden":true}` 隐藏第 12 条留言。把 `hidden` 改为 `false` 即可恢复。服务未设置密钥时不接受管理请求。管理接口仅供服务器或命令行调用，网页中不提供密钥输入框。

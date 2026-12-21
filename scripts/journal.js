@@ -2,7 +2,22 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { parseFragment } = require('parse5');
+
+// A cached stylesheet or script must always match its page after a Pages release.
+const versions = new Map();
+hexo.extend.filter.register('before_generate', () => versions.clear());
+hexo.extend.filter.register('after_render:html', html => html.replace(
+  /(<(?:link rel="stylesheet" href|script defer src)="\/assets\/)([\w-]+\.(?:css|js))"/g,
+  (_, prefix, file) => {
+    if (!versions.has(file)) {
+      const bytes = fs.readFileSync(path.join(hexo.theme_dir, 'source', 'assets', file));
+      versions.set(file, createHash('sha256').update(bytes).digest('hex').slice(0, 12));
+    }
+    return prefix + file + '?v=' + versions.get(file) + '"';
+  }
+));
 
 const xml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
@@ -31,6 +46,20 @@ helper('tag_label', value => label('tags', value));
 helper('cat_of', category);
 helper('intro', getSummary);
 helper('date_stamp', dateStamp);
+const recordings = JSON.parse(fs.readFileSync(path.join(hexo.base_dir,'themes/jiangpan/voices.json'),'utf8'));
+helper('voice_notes', posts => {
+  const bySlug = new Map(posts.toArray().map(p => [p.slug,p]));
+  return recordings.filter(note => bySlug.has(note.slug)).map(note => ({
+    ...note, post:bySlug.get(note.slug)
+  }));
+});
+helper('journal_stats', posts => {
+  const entries = posts.toArray();
+  const dates = entries.map(p => dateStamp(p)).sort();
+  const count = entries.reduce((sum, p) => sum +
+    (plainText(p.content).match(/[\p{Script=Han}]|[a-zA-Z0-9_]+/gu) || []).length, 0);
+  return { words: count.toLocaleString('zh-CN'), first: dates[0], latest: dates.at(-1) };
+});
 helper('cover_small', src => {
   if (!src) return '/assets/covers/books.svg';
   const small = src.replace(/\.webp$/, '-sm.webp');

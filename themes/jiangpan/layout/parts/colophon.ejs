@@ -1,0 +1,18 @@
+<footer class="wrap footer colophon">
+  <p class="byline">© <%= theme.since %>–<%= new Date().getFullYear() %> <a href="/about/"><%= config.author %></a> <span>·</span> <%= config.title %></p>
+  <div class="visitor-actions only-js" aria-label="博客互动" role="group">
+    <% if(currentPath!=='/404.html'){ %>
+    <span class="visits" title="全站累计浏览次数"><%- icon('eye',17) %> 浏览 <span id="view-total">—</span></span>
+    <button type="button" class="appreciate" aria-pressed="false" aria-label="喜欢这个博客" title="喜欢这个博客" disabled>
+      <%- icon('heart',18) %> <span id="like-total">—</span>
+    </button>
+    <% } %>
+    <a href="/archives/" class="surprise" title="随机打开一篇文章"><%- icon('shuffle',16) %> 随机读一篇</a>
+    <span role="status" class="reaction-note"></span>
+  </div>
+  <nav aria-label="页脚导航">
+    <a href="/guestbook/">留言</a><a href="/categories/">分类</a><a href="/tags/">标签</a>
+    <a href="<%= theme.github %>" target="_blank" rel="noopener me">GitHub</a>
+    <a href="/atom.xml">RSS 订阅</a>
+  </nav>
+</footer>

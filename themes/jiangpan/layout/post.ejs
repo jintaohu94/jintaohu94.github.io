@@ -1,7 +1,7 @@
 <% const cat = cat_of(page);
    const tocHTML = toc(page.content, {list_number:false, max_depth:4});
    const group = page.series && series_list(site.posts).find(s=>s.name===page.series);
-   const discussion = theme.repo + '/issues/new?title=' + encodeURIComponent('讨论 · ' + page.title) + '&body=' + encodeURIComponent(site_url(page.path)+'\n\n');
+   const discussion = '/guestbook/?post=' + encodeURIComponent(page.title);
 %>
 <div class="reader-grid">
   <article class="post">
@@ -25,7 +25,7 @@
     <% } %>
     <div class="prose" id="article-body"><%- page.content %></div>
     <div class="post-end">
-      <a href="<%= discussion %>" target="_blank" rel="noopener noreferrer"><%- icon('github',18) %> 在 GitHub 讨论</a>
+      <a href="<%= discussion %>"><%- icon('message',18) %> 留言讨论</a>
       <button type="button" class="only-js" id="copy-url"><%- icon('link',17) %> <span>复制链接</span></button>
     </div>
     <nav class="adjacent" aria-label="相邻文章">

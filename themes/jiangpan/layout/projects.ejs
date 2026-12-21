@@ -1,0 +1,22 @@
+<section class="community projects-page">
+  <header class="community-head">
+    <div><h1><%= page.title %></h1><p>我的计算实验和建站记录。</p></div>
+    <a class="text-action" href="<%= theme.github %>?tab=repositories" rel="noopener me" target="_blank">全部仓库 <%- icon('external',16) %></a>
+  </header>
+  <div class="project-grid">
+    <% for(const item of theme.projects){ const outside=item.sample?.startsWith('https://'); %>
+    <article class="sheet project">
+      <img src="<%= item.image %>" width="600" height="235" alt="">
+      <div class="project-body">
+        <h2><a href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%= item.title %></a></h2>
+        <p><%= item.description %></p>
+        <ul><% for(const label of item.tags||[]){ %><li><%= label %></li><% } %></ul>
+        <div class="actions">
+          <a class="text-action" href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%- icon('github',19) %> 查看源码</a>
+          <% if(item.sample){ %><a class="text-action" href="<%= item.sample %>"<%- outside?' target="_blank" rel="noopener noreferrer"':'' %>><%= item.sample_label %><%- icon(outside?'external':'right',16) %></a><% } %>
+        </div>
+      </div>
+    </article>
+    <% } %>
+  </div>
+</section>

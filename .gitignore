@@ -13,3 +13,8 @@ Thumbs.db
 source/_drafts/
 output/
 .playwright-cli/
+.wrangler/
+.dev.vars*
+*.sqlite*
+*.db
+*.db-journal

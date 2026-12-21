@@ -1,4 +1,4 @@
-# 小胡说事
+# John的个人博客
 
 [访问博客](https://jintaohu94-star.github.io/) · [系列笔记](https://jintaohu94-star.github.io/notes/) · [摄影随记](https://jintaohu94-star.github.io/photos/) · [订阅](https://jintaohu94-star.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions)
 
@@ -12,7 +12,9 @@ John Hu 的个人博客。用 Hexo 8 和自制主题「江畔」生成，托管�
 npm start
 ```
 
-在浏览器打开 [本机预览](http://127.0.0.1:4000/)。保存文章后刷新页面。用 Ctrl+C 停止服务。修改配置或脚本后重启预览。
+在浏览器打开 [本机预览](http://127.0.0.1:4000/)。保存文章后刷新页面。用 Ctrl+C 停止服务。修改配置、脚本或朗读清单后重启预览。
+
+右上角调色盘可切换「手绘双栏」与「晚霞大图」。选择会保存在当前浏览器。手绘首页自动选取最新的四篇文章，右栏按 [朗读清单](themes/jiangpan/voices.json) 展示三段上海随记。点击播放，拖动波形调整进度，点击标题查看原文。朗读根据随记日期与摘要在本机用 [MeloTTS](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 合成。
 
 ## 写一篇文章
 
@@ -65,11 +67,25 @@ git push origin main
 | --- | --- |
 | [站点配置](_config.yml) | 站名、时区、链接与分页 |
 | [关于我](source/about/index.md) | 个人介绍 |
+| [项目](themes/jiangpan/_config.yml) | 在 `projects` 中维护项目简介、链接、封面和技术标签 |
+| [友链](themes/jiangpan/_config.yml) | 在 `friends` 中添加确认收录的站点 |
 | [主题配置](themes/jiangpan/_config.yml) | 头像、座右铭、分类、标签与系列 |
+| [首页素材](themes/jiangpan/source/assets/) | 太空手绘插图、随记 MP3 和晚霞横幅 |
 | [主题](themes/jiangpan/) | 页面模板、样式、图标和本地字体 |
 | [渲染与索引](scripts/) | Markdown、KaTeX、站内搜索、Atom 与站点地图 |
 | [发布检查](tools/verify.cjs) | 保护 [48 个原有路径](tools/legacy-paths.json) 以及 [94 个页内书签](tools/legacy-anchors.json) |
 
-站内搜索按需读取本站生成的索引。文末讨论链接通往 [GitHub Issues](https://github.com/jintaohu94-star/jintaohu94-star.github.io/issues)。浏览博客无需登录。
+站内搜索按需读取本站生成的索引。文章讨论和友链申请进入同一个[留言板](source/guestbook/)，昵称可留空，发布后所有读者都能看到。请避免填写联系方式等隐私信息。
 
-字体使用 Ma Shan Zheng、Noto Serif SC 和 Noto Sans SC 的子集，许可文件在 [assets](themes/jiangpan/source/assets/) 下。公式使用 KaTeX，随站点分发相应字体和许可文件。
+本地预览中的留言、全站浏览次数和红心保存在电脑上的独立数据库。运行 `npm test` 可用隔离数据验证。GitHub Pages 只托管静态网页，公开使用这些功能还需连接[互动服务](interaction/README.md)。在服务连接前，线上页面会停用发送和点赞，计数使用占位符。
+
+友链申请不会自动发布。确认后，可将 `friends: []` 换成以下格式，每个站点一组。示例中的文字和地址请换成对方的资料。
+
+```yaml
+friends:
+  - name: 朋友的博客
+    url: https://example.org/
+    description: 一句话介绍
+```
+
+站名和问候语使用马善政手写体，标题和正文使用 Noto Serif SC 和 Noto Sans SC 的子集，许可文件在 [assets](themes/jiangpan/source/assets/) 下。公式使用 KaTeX，随站点分发相应字体和许可文件。

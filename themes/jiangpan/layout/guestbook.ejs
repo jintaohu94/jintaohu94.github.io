@@ -1,0 +1,42 @@
+<section class="community guestbook">
+  <header class="letterhead">
+    <div>
+      <h1><%= page.title %></h1>
+      <p>你好，路过的朋友。有什么想对我说的吗？</p>
+    </div>
+    <img src="/assets/orbit-listen.webp" alt="" width="1470" height="490">
+  </header>
+  <form class="message-box" method="post" action="/api/messages" autocomplete="off">
+    <div class="message-top">
+      <label for="message"><%- icon('edit',18) %> 给 John 留言</label>
+      <span id="message-count">0 / 300</span>
+    </div>
+    <textarea name="body" id="message" placeholder="聊聊最近读的文章，或是今天遇见的风景……" rows="4" required maxlength="300" aria-describedby="posting-note" disabled></textarea>
+    <div class="letter-tools only-js">
+      <div role="group" aria-label="插入表情">
+        <% for (const [mark,name] of [['👋','挥手'],['💛','黄心'],['🌱','小苗'],['🌙','月亮'],['✨','星星']]) { %>
+        <button type="button" data-emoji="<%= mark %>" aria-label="插入<%= name %>" disabled><%= mark %></button>
+        <% } %>
+      </div>
+      <label for="nickname">昵称 <input id="nickname" name="name" type="text" placeholder="留空即匿名" maxlength="20" disabled></label>
+    </div>
+    <label class="visually-hidden" aria-hidden="true">此项请留空<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    <div class="actions">
+      <p id="posting-note">留言将公开显示，请勿填写联系方式等隐私信息。</p>
+      <button type="submit" class="primary-action only-js" disabled><%- icon('send',17) %> 发表留言</button>
+    </div>
+    <p id="write-status" role="status"></p>
+    <noscript>请启用 JavaScript 后查看和发表留言。</noscript>
+  </form>
+  <section class="recent-messages only-js" aria-labelledby="recent-letters">
+    <div class="actions">
+      <h2 id="recent-letters">最近留言 <small id="message-total"></small></h2>
+      <button type="button" id="reload-messages" class="text-action"><%- icon('refresh',16) %> 刷新</button>
+    </div>
+    <div class="messages">
+      <p id="load-note" role="status">正在读取留言…</p>
+      <div id="message-list"></div>
+      <button type="button" class="text-action" id="more-messages" hidden>再看一些 <%- icon('down',15) %></button>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,105 @@
+.colophon {
+  gap:14px 24px; flex-wrap:wrap; font:13px/1.7 var(--body);
+  margin-top:clamp(48px,5.3vw,78px); padding:25px 0 36px;
+}
+[data-layout=orbit] .colophon { font-family:var(--song); }
+[data-layout=orbit] .with-hero .colophon { margin-top:46px; }
+.colophon nav { gap:8px 18px; }
+.colophon nav a { display:inline-flex; align-items:center; min-height:36px; white-space:nowrap; }
+.colophon .byline { text-align:center; }
+.visitor-actions,.visits,.appreciate,.surprise { display:flex; align-items:center; }
+.visitor-actions { position:relative; flex-wrap:wrap; justify-content:center; gap:6px 19px; color:var(--sub); }
+.visitor-actions :is(.visits,button,a) { min-height:40px; gap:6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.appreciate { position:relative; min-width:46px; padding:0 4px; justify-content:center; }
+.icon-heart { color:#d64054; fill:#ed5365; stroke-width:1.45; }
+[data-theme=dark] .icon-heart { color:#ff8398; fill:#ff748b; }
+.appreciate[aria-pressed=true],.appreciate:enabled:hover { color:#c7314e; }
+[data-theme=dark] .appreciate[aria-pressed=true],[data-theme=dark] .appreciate:enabled:hover { color:#ff91a5; }
+.appreciate[aria-pressed=true] .icon { fill:currentColor; transform:scale(1.12); }
+.appreciate[aria-pressed=true]::after { content:""; position:absolute; left:11px; bottom:3px; width:4px; height:4px; background:currentColor; border-radius:50%; }
+.appreciate:not(:disabled):hover .icon { transform:scale(1.18); }
+.appreciate:disabled { cursor:default; }
+.appreciate.pop-heart .icon { animation:heartbeat .58s ease; }
+.appreciate.pop-heart::before { content:"♥"; position:absolute; left:9px; top:1px; opacity:0; color:#ee526c; animation:fly-heart .8s ease-out; }
+.reaction-note { position:absolute; bottom:98%; color:var(--display-accent); padding:1px 5px; font:13px/1.5 var(--body); text-align:center; }
+@keyframes heartbeat { 35% { transform:scale(1.52) rotate(-8deg); } 70% { transform:scale(.89); } }
+@keyframes fly-heart { 12% { opacity:1; } 100% { transform:translate(9px,-29px) scale(.65); opacity:0; } }
+@media(max-width:1060px) {
+  .colophon { justify-content:center; flex-direction:column; padding-top:20px; gap:7px; }
+  .visitor-actions { order:-1; margin-bottom:3px; }
+}
+@media(max-width:430px) {
+  .colophon { font-size:12px; padding-bottom:45px; }
+  .visitor-actions { gap:2px 12px; }
+  .colophon nav { gap:6px 14px; }
+  .footer .byline span { margin-inline:2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .appreciate.pop-heart::before,.appreciate.pop-heart .icon { animation:none; }
+}
+
+[data-layout=orbit] body.inside:has(.guestbook) {
+  background:#f6f5fa; --display-accent:var(--tint-deep);
+}
+[data-layout=orbit][data-theme=dark] body.inside:has(.guestbook) {
+  background:#1d1c29; --display-accent:var(--tint-night);
+}
+body.inside:has(.guestbook) { --line:color-mix(in srgb,var(--ink) 14%,var(--nav-panel)); }
+main.wrap > .guestbook:first-child { margin-top:clamp(28px,3.6vw,53px); }
+.guestbook { max-width:800px; color:var(--ink); }
+.letterhead { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px; }
+.letterhead h1 { font:400 clamp(38px,4vw,54px)/1.25 var(--hand); letter-spacing:.05em; }
+.letterhead p { margin-top:10px; color:var(--sub); line-height:1.8; }
+.letterhead img { width:39%; }
+[data-theme=dark] .letterhead img { filter:drop-shadow(0 0 1px #dedcffb0); }
+.message-box { background:var(--nav-panel); border:1px solid var(--line); border-radius:16px; padding:24px 28px 22px; }
+.message-top label { min-height:30px; font:700 19px var(--title); color:var(--ink); }
+.message-top .icon,#write-status { color:var(--display-accent); }
+#message-count { font:13px var(--mono); color:var(--muted); }
+.message-box textarea {
+  width:100%; display:block; font:16px/2 var(--body); padding:0 0 1px;
+  background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
+  margin:15px 0 0; color:var(--ink); border:none; resize:vertical; min-height:128px;
+}
+.message-box :is(textarea,input)::placeholder { color:var(--muted); opacity:.9; }
+.letter-tools,.letter-tools div,.letter-tools label { display:flex; align-items:center; flex-wrap:wrap; }
+.letter-tools { margin:9px 0 17px; justify-content:space-between; gap:9px 14px; }
+.letter-tools div { margin-left:-7px; }
+.letter-tools button { width:39px; height:40px; font-size:19px; border-radius:50%; }
+.letter-tools button:enabled:hover { transform:translateY(-2px); background:var(--accent-wash); }
+.letter-tools label { gap:12px; color:var(--sub); font-size:14px; }
+.letter-tools input {
+  min-width:0; width:175px; background:none; border:none; padding:6px;
+  color:var(--ink); border-bottom:1px solid var(--line); border-radius:0; font:16px var(--body);
+}
+.message-box .primary-action { border-radius:9px; font-weight:500; }
+.message-box button:disabled { cursor:default; opacity:.64; }
+#posting-note,.message-box noscript { font-size:13px; line-height:1.8; color:var(--sub); }
+#write-status:not(:empty) { margin-top:11px; font-size:14px; }
+.recent-messages { margin-top:32px; }
+.guestbook h2::before { display:none; }
+#message-total { color:var(--muted); font:15px var(--numbers); }
+.messages { margin-top:8px; border-top:1px solid var(--line); font-size:15px; color:var(--sub); }
+.messages article { border-bottom:1px solid var(--line); padding:22px 0; }
+.messages article b { color:var(--ink); }
+.messages time { font-size:13px; color:var(--muted); }
+.messages article p { white-space:pre-wrap; margin-top:9px; line-height:1.85; }
+#load-note:not(:empty) { text-align:center; padding:38px 0 25px; }
+#more-messages { margin:14px auto 0; display:flex; }
+#reload-messages { font-weight:400; }
+@media(max-width:700px) {
+  .message-box { padding:20px; }
+  .letterhead { margin-bottom:20px; }
+  .letterhead img { width:32%; }
+  .message-box .primary-action { width:100%; }
+  .letter-tools label { width:100%; }
+  .letter-tools input { flex:1; }
+}
+@media(max-width:490px) {
+  main.wrap:has(.guestbook) { width:calc(100% - 34px); }
+  .letterhead { position:relative; display:block; }
+  .letterhead img { position:absolute; right:0; width:40%; top:0; }
+  .message-box { padding:17px; }
+  .messages article div { gap:6px; }
+  .messages time { font-size:12px; }
+}

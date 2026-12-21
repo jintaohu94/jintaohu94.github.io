@@ -1,29 +1,28 @@
-<aside class="side" aria-label="作者与栏目">
-  <section class="profile">
-    <div class="byline">
-      <a href="/about/" tabindex="-1" aria-hidden="true"><img src="<%= theme.avatar %>" width="64" height="64" alt=""></a>
-      <div><h2><a href="/about/"><%= config.author %></a></h2><p>计算数学 · 摄影爱好者</p></div>
-    </div>
+<aside class="side author-side" aria-label="关于作者">
+  <section class="panel profile">
+    <a class="portrait" href="/about/" aria-label="关于 John Hu"><img src="<%= theme.avatar %>" width="235" height="235" alt="John Hu 和猫"></a>
+    <h2><a href="/about/"><%= config.author %></a></h2>
+    <p class="profile-bio">计算数学 · 摄影爱好者</p>
     <p class="motto"><%= theme.motto %></p>
-    <nav class="stats" aria-label="站点统计">
-      <a href="/archives/"><b><%= site.posts.length %></b>文章</a>
-      <a href="/categories/"><b><%= site.categories.length %></b>分类</a>
-      <a href="/tags/"><b><%= site.tags.length %></b>标签</a>
+    <nav class="social" aria-label="联系与订阅">
+      <a href="<%= theme.github %>" target="_blank" rel="noopener me" aria-label="GitHub 主页" title="GitHub 主页"><%- icon('github',20) %></a>
+      <a href="/photos/" title="摄影随记" aria-label="摄影随记"><%- icon('camera',20) %></a>
+      <a href="/guestbook/" title="给我留言" aria-label="给我留言"><%- icon('message',20) %></a>
+      <a href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅"><%- icon('rss',18) %></a>
     </nav>
-    <div class="social"><a href="<%= theme.github %>" target="_blank" rel="noopener me"><%- icon('github',18) %> GitHub</a><a href="/atom.xml"><%- icon('rss',16) %> RSS 订阅</a></div>
   </section>
-  <section class="series-side">
-    <div class="section-heading"><h2><a href="/notes/">系列笔记</a></h2></div>
-    <% for (const s of series_list(site.posts)) { %>
-    <a class="series-mini" href="/notes/#<%= encodeURIComponent(s.id) %>"><%- icon(s.icon,18) %> <span><%= s.name %></span><small><%= s.entries.length %> 篇</small></a>
-    <% } %>
+  <section class="panel side-photos">
+    <h2 class="side-title"><a href="/photos/">摄影随记</a></h2>
+    <div class="mini-grid">
+      <% for(const p of site.posts.sort('-date').toArray().filter(p=>p.series==='上海随记'||p.album).slice(0,3)){ %>
+      <a href="<%= local_url(p.path) %>"><img src="<%= cover_small(p.cover) %>" width="86" height="86" alt="<%= p.title %>" loading="lazy"></a>
+      <% } %>
+    </div>
   </section>
-  <section class="side-photos">
-    <div class="section-heading"><h2><a href="/photos/">摄影随记</a></h2></div>
-    <a href="/photos/" class="mini-grid" aria-label="浏览摄影随记">
-    <% for(const p of site.posts.sort('-date').toArray().filter(p=>p.series==='上海随记')){ %>
-      <img src="<%= cover_small(p.cover) %>" width="90" height="90" alt="<%= p.title %>" loading="lazy">
+  <section class="panel project-side">
+    <h2 class="side-title"><a href="/projects/">我的项目</a></h2>
+    <% for(const item of theme.projects.slice(0,3)){ %>
+    <a class="series-mini" href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><span><%= item.title %></span><%- icon('external',15) %></a>
     <% } %>
-    </a>
   </section>
 </aside>

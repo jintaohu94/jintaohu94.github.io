@@ -1,21 +1,15 @@
 <%
 const currentPath = local_url(page.path);
 const heading = page_heading(page);
-const title = heading ? heading + ' · ' + config.title : config.title + ' · ' + config.author;
+const title = heading ? heading + ' · ' + config.title : config.title;
 const description = page.description || (page.__post && intro(page)) || config.description;
-const preview = page.cover && !page.cover.endsWith('.svg') ? page.cover : '/assets/shanghai.webp';
+const preview = page.cover && !page.cover.endsWith('.svg') ? page.cover : '/assets/orbit-garden.webp';
 const post = !!page.__post;
 const math = !!page.content?.includes('class="katex');
 const here = currentPath.split('/')[1];
-const nav = [
- ['首页', '/', page.__index],
- ['系列笔记', '/notes/', here==='notes'],
- ['摄影随记', '/photos/', here==='photos'],
- ['归档', '/archives/', ['archives','tags','categories'].includes(here)],
- ['关于', '/about/', here==='about']
-];
+const hero = page.__index && page.current===1;
 %><!doctype html>
-<html lang="zh-CN" class="no-js">
+<html lang="zh-CN" class="no-js" data-layout="orbit" data-interactions="<%= theme.interaction_endpoint || '' %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,47 +35,39 @@ const nav = [
   <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="<%= config.title %>">
-  <link rel="preload" as="font" href="/assets/brush.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/hand.woff2" crossorigin>
   <script>
     document.documentElement.className='js';
     try {
+      if (localStorage.getItem('journal-layout')==='sunset') document.documentElement.dataset.layout='sunset';
       const mode=localStorage.getItem('journal-theme');
-      if(mode==='dark'||mode==='light') document.documentElement.dataset.theme=mode;
+      document.documentElement.dataset.theme=mode==='dark'||mode==='light' ? mode : matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      const color=localStorage.getItem('journal-hue');
+      if (['rose','blue','jade','violet'].includes(color)) document.documentElement.dataset.hue=color;
+      else document.documentElement.dataset.hue=document.documentElement.dataset.layout==='orbit'?'violet':'rose';
     } catch {}
   </script>
   <% if(math){ %><link rel="stylesheet" href="/assets/katex/katex.min.css"><% } %>
   <link rel="stylesheet" href="/assets/journal.css">
   <link rel="stylesheet" href="/assets/reading.css">
   <link rel="stylesheet" href="/assets/responsive.css">
+  <link rel="stylesheet" href="/assets/navigation.css">
+  <% if(page.__index){ %><link rel="stylesheet" href="/assets/home.css"><% } %>
+  <% if(['projects','friends','guestbook'].includes(here)){ %><link rel="stylesheet" href="/assets/community.css"><% } %>
+  <link rel="stylesheet" href="/assets/edition.css">
+  <% if(hero){ %><link rel="stylesheet" href="/assets/orbit.css"><% } %>
+  <link rel="stylesheet" href="/assets/interaction.css">
   <script defer src="/assets/journal.js"></script>
+  <script defer src="/assets/interaction.js"></script>
+  <% if(hero){ %><script defer src="/assets/orbit.js"></script><% } %>
+  <% if(here==='guestbook'){ %><script defer src="/assets/guestbook.js"></script><% } %>
 </head>
-<body class="<%= post?'reading':page.__index?'home':'inside' %>">
+<body class="<%= post?'reading':hero?'home with-hero':page.__index?'home':'inside' %>">
   <a class="skip" href="#main">跳至正文</a>
-  <header class="mast" id="top">
-    <div class="wrap bar">
-      <a class="brand" href="/" aria-label="<%= config.author %> · <%= config.title %>首页"><span class="seal" aria-hidden="true"></span><span><%= config.author %></span></a>
-      <nav id="site-nav" class="nav" aria-label="主导航">
-        <% for (const [label, url, active] of nav) { %>
-        <a href="<%= url %>"<%- active?' aria-current="page"':'' %>><%= label %></a>
-        <% } %>
-      </nav>
-      <div class="tools">
-        <button type="button" class="ico only-js" data-search aria-label="搜索文章" title="搜索文章（按 / 键）"><%- icon('search',21) %></button>
-        <button type="button" class="ico only-js" id="mode" aria-label="切换明暗模式"><%- icon('moon',21) %><%- icon('sun',21) %></button>
-        <button type="button" class="ico menu only-js" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航"><%- icon('menu',22) %><%- icon('close',22) %></button>
-      </div>
-    </div>
-  </header>
+  <%- partial('parts/navigation', {here,post}) %>
   <% if (post) { %><div id="reading-progress" aria-hidden="true"></div><% } %>
-  <main id="main" tabindex="-1" class="wrap"><%- body %></main>
-  <footer class="footer wrap">
-    <p>© <%= theme.since %>–<%= new Date().getFullYear() %> <a href="/about/"><%= config.author %></a> <span>·</span> 小胡说事</p>
-    <nav aria-label="页脚导航">
-      <a href="/categories/">分类</a><a href="/tags/">标签</a>
-      <a href="<%= theme.github %>" target="_blank" rel="noopener me">GitHub</a>
-      <a href="/atom.xml">RSS 订阅</a>
-    </nav>
-  </footer>
+  <main id="main" tabindex="-1"<%- page.__index?'':' class="wrap"' %>><%- body %></main>
+  <%- partial('parts/colophon', {currentPath}) %>
   <a href="#top" aria-label="回到顶部" class="to-top only-js" hidden><%- icon('up',18) %></a>
   <dialog id="finder" aria-labelledby="finder-title">
     <div class="dialog-bar"><h2 id="finder-title">搜索文章</h2><button type="button" class="ico" data-close aria-label="关闭搜索"><%- icon('close') %></button></div>

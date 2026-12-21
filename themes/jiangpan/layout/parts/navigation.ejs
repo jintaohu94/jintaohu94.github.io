@@ -1,0 +1,53 @@
+<%
+const entries = [
+  {label:'首页', icon:'home', href:'/', active:!!page.__index},
+  {label:'文章', icon:'book', active:post||['archives','categories','tags','photos','notes'].includes(here), items:[
+    ['文章归档','/archives/','archive'], ['系列笔记','/notes/','book'], ['摄影随记','/photos/','camera'],
+    ['文章分类','/categories/','folder'], ['所有标签','/tags/','tag']
+  ]},
+  {label:'项目',icon:'projects',href:'/projects/',active:here==='projects'},
+  {label:'友链',icon:'friend',href:'/friends/',active:here==='friends'},
+  {label:'留言',icon:'message',href:'/guestbook/',active:here==='guestbook'},
+  {label:'关于我',icon:'user',href:'/about/',active:here==='about'},
+  {label:'链接',icon:'link',items:[
+    ['GitHub 主页',theme.github,'github'],['博客源码',theme.repo,'projects'],['RSS 订阅','/atom.xml','rss']
+  ]}
+];
+%>
+<header class="mast" id="top">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="<%= config.title %>首页"><img src="<%= theme.avatar %>" alt="" width="34" height="34"><span><%= config.title %></span></a>
+    <nav id="site-nav" class="nav" aria-label="主导航">
+      <% for(const item of entries){ if(item.items){ %>
+      <details class="drop">
+        <summary class="nav-item<%= item.active?' current':'' %>"><%- icon(item.icon,17) %><%= item.label %><%- icon('down',13) %></summary>
+        <div class="pop">
+          <% for (const [label,url,glyph] of item.items){ const external=url.startsWith('https:'); %>
+          <a href="<%= url %>"<%- external?' target="_blank" rel="noopener noreferrer"':'' %><%- local_url(page.path)===url?' aria-current="page"':'' %>><%- icon(glyph,17) %><%= label %><%- external?icon('external',14):'' %></a>
+          <% } %>
+        </div>
+      </details>
+      <% }else{ %>
+      <a class="nav-item" href="<%= item.href %>"<%- item.active?' aria-current="page"':'' %>><%- icon(item.icon,17) %><%= item.label %></a>
+      <% }} %>
+    </nav>
+    <div class="tools only-js">
+      <button type="button" class="search-toggle" data-search aria-label="搜索文章" title="搜索文章（按 / 键）"><%- icon('search',19) %><span>搜索</span><kbd>/</kbd></button>
+      <details class="drop palette">
+        <summary class="ico" aria-label="首页样式和主题色" title="首页样式和主题色"><%- icon('palette',20) %></summary>
+        <div class="pop" role="group" aria-label="首页样式和主题色">
+          <small>首页样式</small>
+          <% for(const [name,label,glyph] of [['orbit','手绘双栏','orbit'],['sunset','晚霞大图','scenery']]){ %>
+          <button type="button" data-layout-choice="<%= name %>" aria-pressed="false"><%- icon(glyph,17) %><%= label %><%- icon('tick',15) %></button>
+          <% } %>
+          <small>主题色</small>
+          <% for(const [hue,label] of [['rose','晚霞粉'],['blue','晴空蓝'],['jade','松石绿'],['violet','鸢尾紫']]){ %>
+          <button type="button" data-pick="<%= hue %>" aria-pressed="false"><i></i><%= label %><%- icon('tick',15) %></button>
+          <% } %>
+        </div>
+      </details>
+      <button type="button" class="ico" id="mode" aria-label="切换明暗模式"><%- icon('moon',20) %><%- icon('sun',20) %></button>
+      <button type="button" class="ico menu" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航"><%- icon('menu',22) %><%- icon('close',22) %></button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,28 @@
+<% const info=journal_stats(site.posts); %>
+<aside class="side overview" aria-label="站点信息">
+  <section class="panel totals">
+    <h2 class="side-title">站点统计</h2>
+    <a href="/archives/"><%- icon('page',17) %>文章<b><%= site.posts.length %></b></a>
+    <a href="/categories/"><%- icon('folder',17) %>分类<b><%= site.categories.length %></b></a>
+    <a href="/tags/"><%- icon('tag',17) %>标签<b><%= site.tags.length %></b></a>
+    <div><%- icon('edit',17) %>正文字数<b><%= info.words %></b></div>
+    <% if(info.first){ %>
+    <div><%- icon('calendar',17) %><span data-age-label>首篇发布</span><b data-since="<%= info.first %>"><%= info.first %></b></div>
+    <div><%- icon('activity',17) %>最近发文<b><%= info.latest %></b></div>
+    <% } %>
+  </section>
+  <section class="panel series-side">
+    <h2 class="side-title"><a href="/notes/">系列笔记</a></h2>
+    <% for (const s of series_list(site.posts)) { %>
+    <a class="series-mini" href="/notes/#<%= encodeURIComponent(s.id) %>"><%- icon(s.icon,18) %> <span><%= s.name %></span><small><%= s.entries.length %> 篇</small></a>
+    <% } %>
+  </section>
+  <section class="panel tags-side">
+    <h2 class="side-title"><a href="/tags/">文章标签</a></h2>
+    <div class="pills">
+      <% for(const t of site.tags.toArray().sort((a,b)=>b.length-a.length || a.name.localeCompare(b.name,'zh-CN')).slice(0,16)){ %>
+      <a href="<%= local_url(t.path) %>"><%= tag_label(t.name) %></a>
+      <% } %>
+    </div>
+  </section>
+</aside>

@@ -1,0 +1,10 @@
+{
+  "name": "john-journal-interactions",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "vars": { "SITE_ORIGIN": "https://jintaohu94-star.github.io" },
+  "durable_objects": {
+    "bindings": [{ "name": "JOURNAL", "class_name": "Journal" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Journal"] }]
+}

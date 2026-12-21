@@ -1,11 +1,21 @@
 <% const cat=cat_of(p); %>
-<article class="entry">
-  <a class="thumb" href="<%= local_url(p.path) %>" tabindex="-1" aria-hidden="true">
-    <img width="390" height="248" src="<%= cover_small(p.cover) %>" loading="<%= index<2?'eager':'lazy' %>" decoding="async" alt="">
-  </a>
+<article class="panel entry">
   <div class="entry-copy">
-    <div class="meta"><% if(cat){ %><a class="subject" href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><i></i><% } %><time datetime="<%= date_stamp(p) %>"><%= date_stamp(p) %></time></div>
     <h2><a href="<%= local_url(p.path) %>"><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></a></h2>
+    <div class="meta">
+      <time datetime="<%= date_stamp(p) %>"><%- icon('calendar',15) %><%= date_stamp(p) %></time>
+      <% if(cat){ %><a class="subject" href="<%= local_url(cat.path) %>"><%- icon('folder',16) %><%= cat_label(cat.name) %></a><% } %>
+      <span class="read-time"><%- icon('clock',15) %><%= estimated_time(p) %> 分钟</span>
+    </div>
     <p><%= intro(p) %></p>
+    <div class="pills">
+      <% if(p.series){ const seriesId=theme.series[p.series]?.id || p.series; %>
+      <a href="/notes/#<%= encodeURIComponent(seriesId) %>"><%= p.series %></a>
+      <% } %>
+      <% for(const tag of p.tags.toArray()){ %><a href="<%= local_url(tag.path) %>"><%= tag_label(tag.name) %></a><% } %>
+    </div>
   </div>
+  <a class="thumb" href="<%= local_url(p.path) %>" tabindex="-1" aria-hidden="true">
+    <img width="390" height="248" src="<%= cover_small(p.cover) %>" loading="lazy" decoding="async" alt="">
+  </a>
 </article>

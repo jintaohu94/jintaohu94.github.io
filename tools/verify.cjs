@@ -8,14 +8,27 @@ const legacy = require('./legacy-paths.json');
 const legacyAnchors = require('./legacy-anchors.json');
 const base = 'https://jintaohu94-star.github.io';
 const root = path.join(__dirname, '..', 'public');
-const files = new Set(fs.readdirSync(root, { recursive:true, withFileTypes:true })
-  .filter(f=>f.isFile()).map(f=>path.relative(root, path.join(f.parentPath, f.name)).replaceAll('\\','/')));
+// OneDrive can mark synced files as reparse points. Directory entries alone
+// can misclassify them as links. lstat identifies the file without following links.
+const files = new Set();
+function collect(folder) {
+  for (const name of fs.readdirSync(folder)) {
+    const file=path.join(folder,name);
+    const info=fs.lstatSync(file);
+    if (info.isDirectory()) collect(file);
+    else if (info.isFile()) files.add(path.relative(root,file).replaceAll('\\','/'));
+    else throw new Error('Unsupported link or file in public output: '+name);
+  }
+}
+collect(root);
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const errors = [];
 const assert = (ok, message) => { if (!ok) errors.push(message); };
 const ids = new Map();
 const references = [];
 const posts = new Set();
+const community = ['projects/index.html','friends/index.html','guestbook/index.html'];
+const siteNames = new Set();
 const html = [...files].filter(f=>f.endsWith('.html'));
 const secret = /(?:client[_-]secret["']?\s*[:=]\s*["']?[a-z0-9-]{12,}|gh[pousr]_[a-z0-9]{30,}|github_pat_[\w]{30,}|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----)/i;
 const unwanted = /(?:yoursite\.com|johnhu94\.github\.io|github\.com\/johnhu94(?:\/|["'])|(?:i|s2)\.loli\.net|_drafts\/|\.deploy_git| - 副本|[A-Z]:\\Users\\)/i;
@@ -35,11 +48,11 @@ function checkReference(file, raw, asset = false) {
   const dest = asFile(address.pathname);
   references.push({file, dest, hash:decodeURIComponent(address.hash.slice(1))});
 }
-for (const file of [...legacy, '404.html', 'photos/index.html', 'search.json','robots.txt','sitemap.xml','atom.xml']) {
+for (const file of [...legacy, ...community, '404.html', 'photos/index.html', 'search.json','robots.txt','sitemap.xml','atom.xml']) {
   assert(files.has(file), 'Missing route: '+file);
 }
 for (const file of files) {
-  assert(!/(^|\/)(?:_drafts|node_modules|\.git|\.env|\.deploy_git)(?:$|\/)|\.(?:bundle|md|map|pem|key)$/i.test(file), 'Private file in output: '+file);
+  assert(!/(^|\/)(?:_drafts|node_modules|\.git|\.env|\.deploy_git|\.wrangler)(?:$|\/)|\.(?:bundle|md|map|pem|key|sqlite(?:-wal|-shm)?|db|mjs|cjs)$/i.test(file), 'Private file in output: '+file);
   assert(fs.statSync(path.join(root,file)).size>0, 'Empty output: '+file);
   if (!/\.(?:html|json|js|css|xml|txt|svg)$/i.test(file)) continue;
   const text = read(file);
@@ -56,6 +69,25 @@ for (const file of files) {
   };
   walk(parse(text));
   const withTag = tag => nodes.filter(el=>el.tag===tag);
+  const name=withTag('meta').find(el=>el.a.property==='og:site_name')?.a.content;
+  siteNames.add(name);
+  const title=withTag('title')[0]?.node.childNodes[0]?.value;
+  assert(name && title?.endsWith(name),'Site title missing or inconsistent: '+file);
+  if(file==='index.html'){
+    const heading=withTag('h1').find(el=>el.a.id==='blog-name');
+    assert(heading?.node.childNodes[0]?.value===name,'Missing or incorrect home masthead');
+    assert(withTag('audio').length===3 && withTag('audio').every(el=>el.a.src?.startsWith('/assets/voice-') && el.a.preload==='none'), 'Missing or preloaded voice notes');
+    assert(withTag('button').filter(el=>el.a['data-layout-choice']).length===2,'Missing home layout controls');
+    for(const dest of community) assert(withTag('a').some(el=>el.a.href==='/'+dest.replace(/index\.html$/,'')), 'Missing home link: '+dest);
+  }
+  if(file==='guestbook/index.html'){
+    const form=withTag('form').find(el=>el.a.class?.includes('message-box'));
+    assert(form?.a.action==='/api/messages' && form.a.method==='post' && !form.a.target &&
+      withTag('textarea').some(el=>el.a.name==='body' && el.a.maxlength==='300') &&
+      withTag('input').some(el=>el.a.id==='nickname' && el.a.required===undefined) &&
+      !text.includes('/issues/new'),'Missing anonymous guestbook');
+  }
+  if(file!=='404.html') assert(text.includes('id="like-total"') && text.includes('id="view-total"'), 'Missing footer counts: '+file);
   const anchors = new Set();
   for (const {tag,a} of nodes) {
     if(a.id) {
@@ -86,6 +118,7 @@ for (const file of files) {
 for (const [file, anchors] of Object.entries(legacyAnchors)) {
   for (const id of anchors) assert(ids.get(file)?.has(id), 'Missing legacy bookmark: '+file+'#'+id);
 }
+assert(siteNames.size===1,'Mixed site names across pages');
 const graph = new Map();
 for(const {file,dest,hash} of references){
   assert(files.has(dest), 'Missing local target: '+file+' -> '+dest);
@@ -108,7 +141,12 @@ for(const file of ['atom.xml','sitemap.xml']){
   assert(XMLValidator.validate(raw)===true, 'Invalid XML in '+file);
   const doc=parser.parse(raw);
   const urls=file==='atom.xml' ? [].concat(doc.feed.entry || []).map(e=>e.link['@_href']) : [].concat(doc.urlset.url || []).map(e=>e.loc);
-  if(file==='atom.xml') assert(urls.length===posts.size,'Feed count mismatch');
+  if(file==='atom.xml') {
+    assert(urls.length===posts.size,'Feed count mismatch');
+    assert(siteNames.has(doc.feed.title),'Inconsistent blog name in Atom');
+  } else {
+    for(const dest of community) assert(urls.includes(asUrl(dest)),'Missing site map entry: '+dest);
+  }
   for(const post of posts) assert(urls.includes(asUrl(post)),'Missing in '+file+': '+post);
   for(const url of urls) assert(url?.startsWith(base+'/')&&files.has(asFile(new URL(url).pathname)), 'Bad URL in '+file+': '+url);
 }

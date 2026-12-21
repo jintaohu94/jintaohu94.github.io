@@ -1,0 +1,91 @@
+<%
+const [latest,...others] = site.posts.sort('-date').limit(4).toArray();
+const audioNotes = voice_notes(site.posts);
+const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
+%>
+<div class="orbit-front">
+  <div class="opening">
+    <section class="hello" aria-labelledby="welcome">
+      <div class="introduction">
+        <h2 id="welcome">你好，我是 <em lang="en">John.</em></h2>
+        <p>这里收着我的笔记和沿途的风景。</p>
+      </div>
+      <button class="garden" type="button" title="给小苗浇点水" aria-label="给月球上的小苗浇水" disabled>
+        <img src="/assets/orbit-garden.webp" alt="宇航员在月球上为一棵小苗浇水" width="1470" height="490" fetchpriority="high">
+        <span class="garden-answer" role="status"></span>
+      </button>
+    </section>
+    <aside class="author-card" aria-label="作者名片">
+      <a class="author-link" href="/about/" title="关于 <%= config.author %>">
+        <img src="<%= theme.avatar %>" alt="" width="62" height="62">
+        <div><h2><%= config.author %></h2><p>计算数学 · 摄影爱好者</p></div>
+      </a>
+      <p class="author-motto"><%= theme.motto %></p>
+      <nav class="author-stats" aria-label="站点统计">
+        <a href="/archives/"><b><%= site.posts.length %></b>文章</a>
+        <a href="/categories/"><b><%= site.categories.length %></b>分类</a>
+        <a href="/tags/"><b><%= site.tags.length %></b>标签</a>
+      </nav>
+      <div class="author-links">
+        <a href="<%= theme.github %>" target="_blank" rel="noopener me"><%- icon('github',18) %> GitHub</a>
+        <a href="/atom.xml"><%- icon('rss',16) %> RSS 订阅</a>
+      </div>
+    </aside>
+  </div>
+  <div class="journal-columns">
+    <section class="writing" aria-labelledby="writing">
+      <h2 class="column-name" id="writing">最新文章<span></span></h2>
+      <% if(latest){ %>
+      <article class="lead-story">
+        <a class="net" href="<%= local_url(latest.path) %>" aria-hidden="true" tabindex="-1">
+          <img src="/assets/orbit-catch.webp" alt="" width="590" height="590">
+        </a>
+        <div>
+          <p class="dateline"><%= latest.series || cat_label(cat_of(latest)?.name) || '最新文章' %> · <time datetime="<%= date_stamp(latest) %>"><%= latest.date.format('YYYY.MM.DD') %></time></p>
+          <h3><a href="<%= local_url(latest.path) %>"><%= titleOf(latest) %></a></h3>
+          <p class="synopsis"><%= intro(latest) %></p>
+          <a class="ink-link" href="<%= local_url(latest.path) %>">阅读全文 <%- icon('right',16) %></a>
+        </div>
+      </article>
+      <% } %>
+      <div class="short-list">
+        <% for(const p of others){ %>
+        <a href="<%= local_url(p.path) %>">
+          <time datetime="<%= date_stamp(p) %>"><%= p.date.format('MM-DD') %></time>
+          <b><%= titleOf(p) %></b>
+          <span><%= intro(p) %></span>
+        </a>
+        <% } %>
+      </div>
+      <a class="ink-link more-writing" href="/archives/">查看全部 <%= site.posts.length %> 篇文章 <%- icon('right',17) %></a>
+    </section>
+    <section class="listening" aria-labelledby="listening">
+      <h2 class="column-name" id="listening">有声随记<span></span></h2>
+      <div class="tracks">
+        <% for(const clip of audioNotes){ %>
+        <div class="track" data-track="<%= clip.post.title %>">
+          <button type="button" class="audio-start only-js" aria-label="播放<%= clip.post.title %>" title="播放"><%- icon('play',14) %><%- icon('pause',14) %></button>
+          <div class="waveform only-js">
+            <div class="pulses" aria-hidden="true">
+              <% for(const bar of clip.wave){ %><i style="height:<%= bar %>px"></i><% } %>
+            </div>
+            <input type="range" value="0" min="0" step=".1" max="<%= clip.seconds %>" aria-label="<%= clip.post.title %>播放进度">
+          </div>
+          <a href="<%= local_url(clip.post.path) %>" title="阅读原文和查看照片"><%= clip.post.title %></a>
+          <span class="timecode" data-duration="<%= clip.seconds %>">0:<%= String(clip.seconds).padStart(2,'0') %></span>
+          <audio preload="none" controls src="<%= clip.src %>" aria-label="<%= clip.post.title %>合成朗读"></audio>
+        </div>
+        <% } %>
+      </div>
+      <p role="status" class="playback-feedback"></p>
+      <div class="transcript">
+        <details>
+          <summary>合成朗读 · 查看文字 <%- icon('down',13) %></summary>
+          <% for(const clip of audioNotes){ %><p><%= clip.transcript %></p><% } %>
+        </details>
+        <a class="ink-link" href="/photos/">看上海随记 <%- icon('right',17) %></a>
+      </div>
+      <img class="radio" src="/assets/orbit-listen.webp" alt="小船上的宇航员听着收音机，声波传向星空" width="1470" height="490" loading="lazy">
+    </section>
+  </div>
+</div>

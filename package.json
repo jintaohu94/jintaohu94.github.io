@@ -2,7 +2,7 @@
   "name": "jintaohu94-star.github.io",
   "version": "1.0.0",
   "private": true,
-  "description": "小胡说事 · John Hu 的个人博客",
+  "description": "John的个人博客 · 计算数学、编程与摄影",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -11,6 +11,7 @@
     "start": "hexo server --ip 127.0.0.1",
     "preview": "hexo server --static --ip 127.0.0.1",
     "check": "node tools/verify.cjs",
+    "test": "node --test tools/interaction.test.cjs",
     "new": "hexo new",
     "draft": "hexo new draft",
     "publish": "hexo publish"

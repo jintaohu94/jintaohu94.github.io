@@ -1,24 +1,40 @@
-<% if (page.current===1) { %>
+<% if(page.current===1){ %>
+<h1 id="blog-name" class="visually-hidden"><%= config.title %></h1>
+<%- partial('parts/orbit') %>
+<div class="sunset-front">
 <section class="panorama" aria-labelledby="blog-name">
-  <img class="landscape" src="/assets/shanghai.webp" srcset="/assets/shanghai-sm.webp 1100w, /assets/shanghai.webp 2172w" sizes="(max-width: 640px) 170vw, (max-width: 1220px) 94vw, 1140px" width="2172" height="724" alt="" fetchpriority="high">
+  <img class="landscape" src="/assets/river-sunset.webp" srcset="/assets/river-sunset-sm.webp 1200w, /assets/river-sunset.webp 2172w" sizes="(max-width: 840px) 1050px, 100vw" width="2172" height="724" alt="" loading="lazy" fetchpriority="high">
   <div class="hero-copy">
-    <h1 id="blog-name"><%= config.title %><span class="chop" aria-hidden="true">随笔</span></h1>
-    <p>记录生活<span>·</span>分享技能<span>·</span>交流笔记</p>
+    <h2 class="hero-title"><%= config.title %></h2>
+    <p><%= config.subtitle %></p>
   </div>
+  <svg class="waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true">
+    <path opacity=".34" d="M0 21 Q216 -15 485 26 T1010 73 T1600 30 V110 H0Z"/>
+    <path opacity=".50" d="M0 50 C317 52 416 3 780 62 S1303 24 1600 54V110H0Z"/>
+    <path opacity=".76" d="M0 22 C442 12 724 131 1056 81 S1400 33 1600 43 V110H0Z"/>
+    <path d="M0 56 C442 15 555 125 1050 80 Q1350 45 1600 67V111H0Z"/>
+  </svg>
 </section>
 <% } %>
-<div class="columns front">
-  <section aria-labelledby="recent">
-    <div class="section-heading">
-      <% if(page.current===1){ %><h2 id="recent">最新文章</h2><% } else { %><h1 id="recent">往期文章</h1><% } %>
-      <a href="/archives/">全部归档 <%- icon('right',16) %></a>
-    </div>
+<div class="front">
+  <section class="news" aria-labelledby="recent">
+    <% if(page.current===1){ %><h2 id="recent" class="visually-hidden">最新文章</h2><% }else{ %><h1 id="recent">往期文章</h1><% } %>
+    <nav class="panel topics" aria-label="文章分类快捷入口">
+      <a href="/" class="go-home" aria-label="首页"<%- page.current===1?' aria-current="page"':'' %>><%- icon('home',17) %></a>
+      <a href="/archives/">归档 <small><%= site.posts.length %></small></a>
+      <% for (const category of site.categories.toArray().sort((a,b)=>b.length-a.length || a.name.localeCompare(b.name,'zh-CN')).slice(0,5)){ %>
+      <a href="<%= local_url(category.path) %>"><%= cat_label(category.name) %> <small><%= category.length %></small></a>
+      <% } %>
+      <a href="/categories/" class="all-topics">更多 <%- icon('next',14) %></a>
+    </nav>
     <div class="post-list">
-      <% for (const [index, p] of page.posts.toArray().entries()) { %>
+      <% for (const [index,p] of page.posts.toArray().entries()) { %>
       <%- partial('parts/entry',{p, index}) %>
       <% } %>
     </div>
     <%- partial('parts/pager') %>
   </section>
   <%- partial('parts/sidebar') %>
+  <%- partial('parts/statistics') %>
 </div>
+<% if(page.current===1){ %></div><% } %>

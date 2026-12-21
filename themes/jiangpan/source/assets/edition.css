@@ -1,0 +1,79 @@
+/* The same brush and Song typefaces as the original reading pages. */
+@font-face {
+  font-family:"Jiangpan Hand"; src:url(hand.woff2) format("woff2");
+  font-weight:400; font-display:swap; unicode-range:U+3000-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family:"Jiangpan Titles"; src:url(titles.woff2) format("woff2");
+  font-weight:700; font-display:swap; unicode-range:U+3000-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family:"Jiangpan Song"; src:url(song.woff2) format("woff2");
+  font-weight:400; font-display:swap; unicode-range:U+3000-9FFF,U+FF00-FFEF;
+}
+:root {
+  --hand:Georgia,"Jiangpan Hand","STKaiti","KaiTi",var(--title);
+  --title:Georgia,"Jiangpan Serif","Jiangpan Titles","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --song:Georgia,"Jiangpan Song","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --nav-font:var(--body);
+  --spread:min(1160px,91%);
+}
+.brand span { font:400 clamp(19px,1.86vw,25px)/1.25 var(--hand); letter-spacing:-.02em; }
+.switching-theme *, .switching-theme *::before, .switching-theme *::after { transition:none !important; }
+.community :is(h1,h2) { font-family:var(--title); }
+.palette .pop { min-width:177px; max-height:calc(100dvh - 88px); overflow:auto; overscroll-behavior:contain; }
+.palette small { display:block; font:12px/1.4 var(--body); color:var(--muted); margin:7px 10px 3px; }
+.palette button+small { padding-top:10px; border-top:1px solid var(--line); }
+.palette [aria-pressed=false] .icon-tick { visibility:hidden; }
+.palette button { font-family:var(--body); }
+[data-layout=orbit] .mast { position:relative; inset:auto; }
+[data-layout=orbit] .bar {
+  width:var(--spread); background:transparent; box-shadow:none; border-radius:0;
+  backdrop-filter:none; -webkit-backdrop-filter:none; padding:0; min-height:84px;
+  color:var(--ink);
+}
+[data-layout=orbit] .brand img,
+[data-layout=orbit] .search-toggle :is(span,kbd) { display:none; }
+[data-layout=orbit] .search-toggle {
+  width:40px; height:40px; padding:0; justify-content:center;
+  border-radius:50%; background:none; color:inherit;
+}
+[data-layout=orbit] .tools .icon { stroke-width:1.55; }
+[data-layout=orbit] .pop { font-family:var(--body); }
+[data-layout=orbit] .palette .pop { right:-30px; }
+[data-layout=orbit] .brand span { font-size:clamp(23px,2.2vw,29px); }
+[data-layout=orbit] .community .sheet { border-radius:11px; }
+@media(min-width:981px) {
+  [data-layout=orbit] .bar { display:grid; grid-template-columns:1fr auto 1fr; }
+  [data-layout=orbit] .tools { justify-self:end; gap:5px; }
+  [data-layout=orbit] .brand { justify-self:start; }
+  [data-layout=orbit] body:not(.with-hero) .nav-item > .icon:not(.icon-down) { display:none; }
+  [data-layout=orbit] .nav-item { font:400 16px/1.4 var(--song); min-height:39px; padding-inline:9px; }
+  [data-layout=orbit] .nav-item .icon-down { width:11px; height:11px; }
+  [data-layout=orbit] .nav-item:hover { background:transparent; }
+  [data-layout=orbit] .nav { gap:clamp(5px,.65vw,12px); }
+  [data-layout=orbit] .nav-item[aria-current] { color:var(--display-accent); }
+}
+@media(max-width:1100px) {
+  :root { --spread:calc(100% - 64px); }
+  [data-layout=orbit] .nav-item { font-size:15px; padding-inline:7px; }
+}
+@media(max-width:980px) {
+  :root { --spread:calc(100% - 52px); }
+  [data-layout=orbit] .bar { min-height:74px; }
+  [data-layout=orbit] .tools :is(.search-toggle,.ico) { width:43px; height:43px; }
+  [data-layout=orbit] .nav { font:15px/1.4 var(--body); }
+}
+@media(max-width:620px) {
+  :root { --spread:calc(100% - 40px); }
+  [data-layout=orbit] .bar { min-height:65px; }
+  [data-layout=orbit] .brand span { font-size:clamp(18px,5.25vw,23px); }
+  .brand span { font-size:clamp(15px,4.15vw,19px); }
+}
+@media(max-width:395px) {
+  :root { --spread:calc(100% - 32px); }
+  [data-layout=orbit] .tools :is(.search-toggle,.ico) { width:39px; }
+}
+@media(max-width:354px) {
+  [data-layout=orbit] .tools :is(.search-toggle,.ico) { width:36px; }
+}

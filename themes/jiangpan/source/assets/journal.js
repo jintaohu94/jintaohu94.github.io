@@ -7,6 +7,11 @@
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const updateTheme = theme => {
     const next = theme === 'dark' ? '浅色' : '深色';
+    if(doc.dataset.theme!==theme){
+      // Update foreground and paper in the same frame, including links with hover transitions.
+      doc.classList.add('switching-theme');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>doc.classList.remove('switching-theme')));
+    }
     doc.dataset.theme = theme;
     mode.title = '切换到' + next + '模式';
     mode.setAttribute('aria-label', mode.title);
@@ -25,15 +30,82 @@
 
   const menu = $('.menu');
   const nav = $('#site-nav');
+  const dropdowns = $$('.bar details');
+  const closeDrops = except => {
+    for (const drop of dropdowns) if (drop !== except) drop.open=false;
+  };
   const toggleMenu = open => {
     nav.classList.toggle('expanded', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    closeDrops();
   };
-  menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('expanded')));
+  menu.addEventListener('click', event => {
+    const open=!nav.classList.contains('expanded');
+    toggleMenu(open);
+    if (open && !event.detail) $('.nav-item',nav).focus();
+  });
+  matchMedia('(max-width: 980px)').addEventListener('change',()=>toggleMenu(false));
+  for (const drop of dropdowns) {
+    drop.addEventListener('toggle', () => {
+      if (drop.open) closeDrops(drop);
+    });
+    drop.addEventListener('keydown', event => {
+      const items = $$('a, button', drop);
+      if (!drop.open || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const i = items.indexOf(document.activeElement);
+      items[event.key==='ArrowUp' ? (i<=0 ? items.length-1 : i-1) : (i+1)%items.length]?.focus();
+    });
+  }
   document.addEventListener('click', event => {
     if (!event.target.closest('.bar')) toggleMenu(false);
+    else if (event.target.closest('.menu')) return;
+    else if (event.target.closest('.tools') && nav.classList.contains('expanded')) toggleMenu(false);
+    else closeDrops(event.target.closest('.drop'));
   });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.bar')) toggleMenu(false);
+    else closeDrops(event.target.closest('.drop'));
+  });
+  const paint = hue => {
+    doc.dataset.hue=hue;
+    $$('[data-pick]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pick===hue)));
+  };
+  const layout = name => {
+    doc.dataset.layout=name;
+    $$('[data-layout-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layoutChoice===name)));
+    if(name==='sunset') $$('audio').forEach(player=>player.pause());
+  };
+  layout(doc.dataset.layout);
+  paint(doc.dataset.hue || (doc.dataset.layout==='orbit'?'violet':'rose'));
+  $$('[data-layout-choice]').forEach(button=>button.addEventListener('click',()=>{
+    const choice=button.dataset.layoutChoice;
+    layout(choice);
+    try {
+      localStorage.setItem('journal-layout',choice);
+      if(!localStorage.getItem('journal-hue')) paint(choice==='orbit'?'violet':'rose');
+    } catch {}
+    closeDrops();
+    $('.palette summary').focus();
+    if(!document.querySelector('.orbit-front')) location.assign('/');
+  }));
+  $$('[data-pick]').forEach(button=>button.addEventListener('click',()=>{
+    paint(button.dataset.pick);
+    try { localStorage.setItem('journal-hue',button.dataset.pick); } catch {}
+    closeDrops();
+    $('.palette summary').focus();
+  }));
+  const since = $('[data-since]');
+  if (since) {
+    const today=Math.floor((Date.now()+8*3600000)/86400000);
+    const days=today-Date.parse(since.dataset.since+'T00:00:00Z')/86400000;
+    if(Number.isSafeInteger(days) && days>=0) {
+      $('[data-age-label]').textContent='开博天数';
+      since.textContent=days.toLocaleString('zh-CN')+' 天';
+      since.title='首篇文章发表于 '+since.dataset.since;
+    }
+  }
   for (const dialog of $$('dialog')) {
     $('[data-close]',dialog).addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
@@ -141,6 +213,12 @@
   });
   document.addEventListener('keydown', event => {
     if (event.isComposing || $('dialog[open]')) return;
+    const opened = $('.bar details[open]');
+    if (event.key==='Escape' && opened) {
+      closeDrops();
+      $('summary',opened).focus();
+      return;
+    }
     if (event.key === 'Escape' && nav.classList.contains('expanded')) {
       toggleMenu(false); menu.focus();
     }
@@ -225,6 +303,8 @@
     copy($('pre code',button.closest('.code-block')).textContent,button);
   }));
   $('#copy-url')?.addEventListener('click', () => copy($('link[rel="canonical"]').href, $('#copy-url span')));
+  const copyCard = $('#copy-card');
+  copyCard?.addEventListener('click', () => copy($('#blog-card').textContent.trim(), $('span',copyCard)));
 
   const bar = $('#reading-progress');
   const toTop = $('.to-top');
