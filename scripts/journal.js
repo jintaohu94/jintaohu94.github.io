@@ -79,7 +79,8 @@ const seriesInfo = post => {
     icon:info?.icon || 'book', summary:info?.summary || ''};
 };
 helper('series_info', seriesInfo);
-helper('lesson_title', post => String(post.title).replace(/^Lesson\s+\d+\s+/i,''));
+// Titles identify the language in search and feeds. The course list already supplies it and the lesson number.
+helper('lesson_title', post => String(post.title).replace(/^(?:Lesson\s+\d+\s+|(?:MATLAB|Python) \d+ · )/i,''));
 helper('series_list', posts => {
   const groups = new Map();
   for (const entry of posts.sort('date').toArray()) {

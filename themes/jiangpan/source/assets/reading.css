@@ -6,9 +6,11 @@
 .subjects, .notebooks { display:grid; gap:24px; align-items:start; }
 .subjects { margin-top:36px; row-gap:40px; }
 .subject-group { min-width:0; }
-.subject-group h2 { display:flex; align-items:center; gap:14px; font-size:23px; margin-bottom:18px; }
+.subject-group h2 { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; font-size:23px; margin-bottom:18px; }
 .subject-group h2::after { content:""; height:1px; flex:1; background:var(--line); }
-.other-series { grid-column:1/-1; }
+.subject-group h2 a { order:1; font:500 15px/1.6 var(--body); color:var(--link); }
+.subject-group h2 a:hover { text-decoration:underline; }
+.wide-notebooks { grid-column:1/-1; }
 .note-page .notebook {
   min-width:0; margin:0; padding:22px 25px 8px; border-radius:12px;
   background:var(--card); border:1px solid var(--line); position:relative; overflow-wrap:anywhere;
@@ -30,11 +32,11 @@
 .course-list span { font:italic 15px var(--numbers); margin-right:10px; }
 .course-list a[aria-current] { font-weight:600; color:var(--accent); }
 @media (min-width:850px) {
-  .subjects, .other-series .notebooks, .subject-group:only-child .notebooks,
-  .subject-group:first-child:nth-last-child(2):has(+ .other-series) .notebooks {
+  .subjects, .wide-notebooks .notebooks, .subject-group:only-child .notebooks,
+  .subject-group:first-child:nth-last-child(2):has(+ .wide-notebooks) .notebooks {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  .subject-group:only-child, .subject-group:first-child:nth-last-child(2):has(+ .other-series) { grid-column:1/-1; }
+  .subject-group:only-child, .subject-group:first-child:nth-last-child(2):has(+ .wide-notebooks) { grid-column:1/-1; }
 }
 @media (max-width:600px) {
   .subjects { margin-top:25px; row-gap:26px; }
@@ -79,6 +81,32 @@
 .prose table { display:block; overflow-x:auto; white-space: nowrap; border-collapse:collapse; font-size:.93em; }
 .prose th { background:var(--card); }
 .prose td, .prose th { padding: .42em 1.25em; border:1px solid var(--line); }
+/* Matched experiments. Keep each choice beside its topic, even on a phone. */
+.narrow:has(.lab-index) h1 { margin-bottom:.6em; }
+.prose .lab-index table { display:table; width:100%; white-space:normal; }
+.lab-index thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.prose .lab-index td { padding:12px 0; border-width:1px 0; line-height:1.75; }
+.lab-index td:first-child { color:var(--sub); font-size:.92em; }
+.lab-index td strong { font-size:1.17em; color:var(--ink); font-family:var(--title); }
+.lab-index td + td { width:105px; }
+.prose .lab-index a {
+  display:block; margin-left:10px; padding:9px 0; border:1px solid var(--line);
+  border-radius:7px; background:var(--card); text-decoration:none;
+}
+.prose .lab-index a:is(:hover,:focus-visible) { border-color:currentColor; }
+@media (max-width:600px) {
+  .narrow:has(.lab-index) h1 { font-size:clamp(20px,6.3vw,30px); }
+  .prose .lab-index h2 { font-size:clamp(19px,5.7vw,23px); }
+  .lab-index h2 small, .lesson-label { display:block; font:600 14px/1.7 var(--body); color:var(--accent); margin-bottom:4px; }
+  .lesson-label span, .article-head:has(.lesson-label) .meta i { display:none; }
+  .article-head:has(.lesson-label) .meta { column-gap:12px; }
+  .article-head:has(.lesson-label) h1 { text-wrap:balance; }
+  .prose .lab-index table, .lab-index tbody { display:block; }
+  .lab-index tr { display:grid; grid-template-columns:1fr 1fr; gap:9px 12px; padding:15px 0; border-top:1px solid var(--line); }
+  .prose .lab-index td { border:0; padding:0; width:auto; }
+  .lab-index td:first-child { grid-column:1/-1; }
+  .prose .lab-index a { margin:0; }
+}
 .prose .katex { font-size:1.08em; }
 .prose .katex-display { overflow-x: auto; overflow-y:hidden; padding: .45em .2em; margin:.9em auto; }
 .prose .katex-display>.katex { white-space:nowrap; margin-inline:auto; width:max-content; min-width:100%; }

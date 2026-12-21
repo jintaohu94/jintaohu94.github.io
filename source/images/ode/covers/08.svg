@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>Adams 预估校正方法</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M45.00 124.00 L345.00 124.00" stroke="#246477" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50.00 41.00 L98.00 169.65 L146.00 98.89 L194.00 137.81 L242.00 116.40 L290.00 128.18 L338.00 121.70" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="50.00" cy="41.00" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="98.00" cy="169.65" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="146.00" cy="98.89" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="194.00" cy="137.81" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="242.00" cy="116.40" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="290.00" cy="128.18" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="338.00" cy="121.70" r="5.8" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+</svg>

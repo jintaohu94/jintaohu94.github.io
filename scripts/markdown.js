@@ -58,6 +58,9 @@ md.renderer.rules.image = (tokens, index, options, env, self) => {
 };
 const renderLink = md.renderer.rules.link_open;
 md.renderer.rules.link_open = (tokens, i, opts, env, self) => {
+  if (tokens[i].attrGet('href')?.startsWith('/downloads/')) {
+    tokens[i].attrSet('download', '');
+  }
   if (/^https?:\/\//.test(tokens[i].attrGet('href'))) {
     tokens[i].attrSet('rel', 'noopener noreferrer');
     tokens[i].attrSet('target', '_blank');

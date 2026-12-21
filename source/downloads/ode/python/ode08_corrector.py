@@ -1,0 +1,133 @@
+"""08  Adams 预估校正方法。直接运行可在 output/08 中查看图片和数据。"""
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def rk_step(f, t, y, h):
+    k1 = f(t, y)
+    k2 = f(t + h/2, y + h*k1/2)
+    k3 = f(t + h/2, y + h*k2/2)
+    k4 = f(t + h, y + h*k3)
+    return y + h*(k1 + 2*k2 + 2*k3 + k4)/6
+
+
+def solve(N):
+    t = np.linspace(0, 1, N+1)
+    h = 1/N
+
+    def g(x):
+        return x**2 + x
+
+    def f(x, y):
+        return g(x)-y
+
+    # 前四列分别校正 0、1、2、3 次，最后一列直接解 AM4
+    U = np.zeros((N+1, 5))
+    for n in range(3):
+        U[n+1, :] = rk_step(f, t[n], U[n, 0], h)
+    for n in range(3, N):
+        a = f(t[n], U[n])
+        b = f(t[n-1], U[n-1])
+        c = f(t[n-2], U[n-2])
+        d = f(t[n-3], U[n-3])
+        pred = U[n] + h*(55*a-59*b+37*c-9*d)/24
+        base = U[n] + h*(19*a-5*b+c)/24
+        for m in range(4):
+            x = pred[m]
+            for k in range(m):
+                x = base[m] + 9*h*f(t[n+1], x)/24
+            U[n+1, m] = x
+        U[n+1, 4] = (base[4]+9*h*g(t[n+1])/24)/(1+9*h/24)
+    ue = 1-np.exp(-t)+t**2-t
+    return t, U, ue
+
+
+@plt.rc_context()
+def main(out_dir=None):
+    if out_dir is None:
+        out_dir = Path(__file__).resolve().parent / 'output' / '08'
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    Ns = np.array([8, 16, 32, 64, 128])
+    E = np.empty((len(Ns), 5))
+    D = np.empty((len(Ns), 4))
+    for i, N in enumerate(Ns):
+        t, U, ue = solve(N)
+        E[i] = np.max(np.abs(U-ue[:, None]), axis=0)
+        D[i] = np.max(np.abs(U[:, :4]-U[:, 4:5]), axis=0)
+    p = np.full(len(Ns), np.nan)
+    p[1:] = np.log2(E[:-1, 1]/E[1:, 1])
+    data = np.column_stack((Ns, E, D, p))
+    header = 'N,AB4,Correct1,Correct2,Correct3,AM4,Gap0,Gap1,Gap2,Gap3,Order1'
+    print(header)
+    print(data)
+    np.savetxt(out_dir / 'ode08_corrector.csv', data, fmt='%.16g',
+               delimiter=',', header=header, comments='')
+
+    # 输出插图
+    plt.rcParams.update({
+        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
+        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
+        'xtick.color': '#202020', 'ytick.color': '#202020',
+        'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
+        'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
+    })
+    fig = new_figure()
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', '$log_{10} Error$',
+               [0.9, 1.2, 1.5, 1.8, 2.1, 2.4], [-11, -10, -9, -8, -7, -6, -5, -4], 11, True)
+    ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#FF0000', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(np.log10(Ns), np.log10(E[:, 1]), '-s', color='#0000FF', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(np.log10(Ns), np.log10(E[:, 4]), '--+', color='#00735F', lw=1,
+            ms=4, mew=1, clip_on=False)
+    ax.legend(['AB4', 'One correction', 'AM4'], loc='lower left', fontsize=10)
+    save_plot(fig, out_dir, 'corrector')
+
+    fig = new_figure()
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], 'Number of corrections', '$log_{10}$ Difference',
+               [0, 1, 2, 3], [-14, -12, -10, -8, -6, -4, -2], 11, True)
+    ax.plot(range(4), np.log10(D[0]), '-o', color='#FF0000', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(range(4), np.log10(D[1]), '--s', color='#0000FF', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(range(4), np.log10(D[2]), '-.d', color='#00735F', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.legend(['N = 8', 'N = 16', 'N = 32'], loc='upper right', fontsize=10)
+    save_plot(fig, out_dir, 'gap')
+
+
+def new_figure():
+    # 4:3 画布，印刷尺寸与 600 dpi 输出配套
+    return plt.figure(figsize=(35/6, 35/8), facecolor='white')
+
+
+def panel(fig, pos, xname, yname, xs, ys, fs, grid):
+    ax = fig.add_axes(pos)
+    ax.tick_params(direction='in', top=True, right=True, labelsize=fs, width=0.65, pad=4.8)
+    ax.set_xticks(xs, [f'{x:g}' for x in xs])
+    ax.set_yticks(ys, [f'{y:g}' for y in ys])
+    ax.set_xlim(xs[0], xs[-1])
+    ax.set_ylim(ys[0], ys[-1])
+    ax.set_xlabel(xname, fontsize=fs+2)
+    if yname == 'u':
+        ax.set_ylabel(yname, rotation=0, fontsize=fs+2, ha='center', va='center')
+        ax.yaxis.set_label_coords(-0.09/pos[2], 0.5)
+    else:
+        ax.set_ylabel(yname, fontsize=fs+2)
+    ax.set_axisbelow(True)
+    if grid:
+        ax.grid(True, color='#dddddd', linewidth=0.6)
+    return ax
+
+
+def save_plot(fig, out_dir, name):
+    fig.savefig(out_dir / (name + '.png'), dpi=600, facecolor='white')
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    main()

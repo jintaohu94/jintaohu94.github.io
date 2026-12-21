@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>步长的选取与数值解的稳定性</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M50.00 124.00 L340.00 124.00" stroke="#9d7549" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50.00 44.00 L53.62 49.78 L57.25 55.14 L60.88 60.12 L64.50 64.73 L68.12 69.02 L71.75 72.99 L75.38 76.68 L79.00 80.10 L82.62 83.27 L86.25 86.21 L89.88 88.94 L93.50 91.47 L97.12 93.82 L100.75 96.00 L104.38 98.03 L108.00 99.90 L111.62 101.65 L115.25 103.26 L118.88 104.76 L122.50 106.15 L126.12 107.44 L129.75 108.64 L133.38 109.75 L137.00 110.78 L140.62 111.73 L144.25 112.62 L147.88 113.44 L151.50 114.20 L155.12 114.91 L158.75 115.57 L162.38 116.18 L166.00 116.74 L169.62 117.27 L173.25 117.75 L176.88 118.20 L180.50 118.62 L184.12 119.01 L187.75 119.37 L191.38 119.71 L195.00 120.02 L198.62 120.30 L202.25 120.57 L205.88 120.82 L209.50 121.05 L213.12 121.26 L216.75 121.46 L220.38 121.64 L224.00 121.81 L227.62 121.97 L231.25 122.12 L234.88 122.25 L238.50 122.38 L242.12 122.50 L245.75 122.61 L249.38 122.71 L253.00 122.80 L256.62 122.89 L260.25 122.97 L263.88 123.04 L267.50 123.11 L271.12 123.18 L274.75 123.24 L278.38 123.29 L282.00 123.34 L285.62 123.39 L289.25 123.43 L292.88 123.47 L296.50 123.51 L300.12 123.55 L303.75 123.58 L307.38 123.61 L311.00 123.64 L314.62 123.66 L318.25 123.69 L321.88 123.71 L325.50 123.73 L329.12 123.75 L332.75 123.77 L336.38 123.79 L340.00 123.80" stroke="#246477" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50.00 44.00 L79.00 186.40 L108.00 75.33 L137.00 161.96 L166.00 94.39 L195.00 147.10 L224.00 105.98 L253.00 138.05 L282.00 113.04 L311.00 132.55 L340.00 117.33" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="50.00" cy="44.00" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="79.00" cy="186.40" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="108.00" cy="75.33" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="137.00" cy="161.96" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="166.00" cy="94.39" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="195.00" cy="147.10" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="224.00" cy="105.98" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="253.00" cy="138.05" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="282.00" cy="113.04" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="311.00" cy="132.55" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<circle cx="340.00" cy="117.33" r="5" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+</svg>

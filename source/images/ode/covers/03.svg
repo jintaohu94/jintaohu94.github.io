@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>经典四阶 Runge-Kutta 方法</title>
+<rect width="390" height="248" fill="#f3e4cf"/>
+<path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+<path d="M50.00 204.00 L53.62 203.98 L57.25 203.92 L60.88 203.82 L64.50 203.68 L68.12 203.50 L71.75 203.27 L75.38 203.00 L79.00 202.69 L82.62 202.34 L86.25 201.94 L89.88 201.50 L93.50 201.02 L97.12 200.48 L100.75 199.91 L104.38 199.29 L108.00 198.62 L111.62 197.90 L115.25 197.14 L118.88 196.33 L122.50 195.47 L126.12 194.56 L129.75 193.61 L133.38 192.60 L137.00 191.55 L140.62 190.45 L144.25 189.29 L147.88 188.09 L151.50 186.84 L155.12 185.53 L158.75 184.17 L162.38 182.76 L166.00 181.30 L169.62 179.79 L173.25 178.22 L176.88 176.60 L180.50 174.92 L184.12 173.20 L187.75 171.41 L191.38 169.58 L195.00 167.69 L198.62 165.74 L202.25 163.74 L205.88 161.68 L209.50 159.57 L213.12 157.40 L216.75 155.17 L220.38 152.89 L224.00 150.54 L227.62 148.15 L231.25 145.69 L234.88 143.18 L238.50 140.61 L242.12 137.98 L245.75 135.29 L249.38 132.54 L253.00 129.73 L256.62 126.87 L260.25 123.94 L263.88 120.95 L267.50 117.91 L271.12 114.80 L274.75 111.63 L278.38 108.40 L282.00 105.11 L285.62 101.76 L289.25 98.35 L292.88 94.88 L296.50 91.34 L300.12 87.74 L303.75 84.08 L307.38 80.36 L311.00 76.57 L314.62 72.72 L318.25 68.81 L321.88 64.84 L325.50 60.80 L329.12 56.69 L332.75 52.53 L336.38 48.30 L340.00 44.00" stroke="#246477" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50.00 204.00 L98.00 204.00" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="50.00" cy="204.00" r="6" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<path d="M147.00 231.36 L243.00 176.64" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="195.00" cy="204.00" r="6" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<path d="M147.00 137.92 L243.00 110.08" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="195.00" cy="124.00" r="6" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<path d="M292.00 99.20 L340.00 44.00" stroke="#c16440" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="340.00" cy="44.00" r="6" stroke="#f3e4cf" stroke-width="2.2" fill="#c16440"/>
+<path d="M195.00 124.00 L195.00 204.00" stroke="#c16440" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+</svg>

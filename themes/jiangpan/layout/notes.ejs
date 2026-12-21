@@ -17,6 +17,16 @@ for (const s of courses) {
   if (!subjects.has(s.subjectId)) subjects.set(s.subjectId,{id:s.subjectId, name:s.subject, groups:[]});
   subjects.get(s.subjectId).groups.push(s);
 }
+// Show parallel versions beside each other. Keep the original subject anchor
+// even when the guided courses are the only courses left in that subject.
+for (const guide of page.guides || []) {
+  const groups = courses.filter(s=>guide.courses.includes(s.id));
+  if (groups.length<2 || groups.some(s=>s.subjectId!==groups[0].subjectId)) continue;
+  const parent = subjects.get(groups[0].subjectId);
+  parent.groups = parent.groups.filter(s=>!groups.includes(s));
+  const id = parent.groups.length ? 'guide-'+groups[0].id : parent.id;
+  subjects.set(id,{id, name:parent.name+' · '+guide.name, groups, guide});
+}
 const other = sections.filter(s => !s.subject);
 if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系列',groups:other});
 %>
@@ -27,7 +37,11 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
   </div>
   <nav class="jump" aria-label="按学科浏览">
     <% for (const section of subjects.values()) { %>
-      <a href="#<%= section.id %>"><%= section.name %></a>
+      <% if (section.guide) { %>
+        <a href="<%= section.guide.url %>"><%= section.guide.title %> <%- icon('right',15) %></a>
+      <% } else { %>
+        <a href="#<%= section.id %>"><%= section.name %></a>
+      <% } %>
     <% } %>
   </nav>
   <% for (const {id,post} of moved) { %>
@@ -35,14 +49,14 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
   <% } %>
   <div class="subjects">
     <% for (const section of subjects.values()) { %>
-    <section class="subject-group<%= section.id==='other-series'?' other-series':'' %>" id="<%= section.id %>">
-      <h2><%= section.name %></h2>
+    <section class="subject-group<%= section.id==='other-series' || section.guide ? ' wide-notebooks':'' %>" id="<%= section.id %>">
+      <h2><%= section.name %><% if (section.guide) { %><a href="<%= section.guide.url %>">对照表与下载 <%- icon('right',15) %></a><% } %></h2>
       <div class="notebooks">
         <% for (const s of section.groups) { %>
         <section class="notebook" id="<%= s.id %>">
           <% for(const id of s.aliases || []) { %><span class="course-alias" id="<%= id %>"></span><% } %>
           <header>
-            <h3><%- icon(s.icon,22) %><a href="<%= local_url(s.entries[0].path) %>"><%= s.name %></a></h3>
+            <h3><%- icon(s.icon,22) %><a href="<%= local_url(s.entries[0].path) %>"><%= section.guide ? s.name.replace(section.guide.name+' · ','') : s.name %></a></h3>
             <small><%= s.entries.length %> 篇</small>
           </header>
           <% if (s.summary) { %><p><%= s.summary %></p><% } %>
