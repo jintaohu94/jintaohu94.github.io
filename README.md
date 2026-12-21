@@ -1,6 +1,6 @@
 # John的个人博客
 
-[访问博客](https://jintaohu94-star.github.io/) · [课程笔记](https://jintaohu94-star.github.io/notes/) · [摄影随记](https://jintaohu94-star.github.io/photos/) · [订阅](https://jintaohu94-star.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions)
+[访问博客](https://jintaohu94.github.io/) · [课程笔记](https://jintaohu94.github.io/notes/) · [摄影随记](https://jintaohu94.github.io/photos/) · [订阅](https://jintaohu94.github.io/atom.xml) · [查看发布进度](https://github.com/jintaohu94/jintaohu94.github.io/actions)
 
 John Hu 的个人博客。用 Hexo 8 和自制主题「江畔」生成，托管于 GitHub Pages。
 
@@ -60,7 +60,7 @@ git commit -m "发布《上海散步》"
 git push origin main
 ```
 
-推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 会重新构建、检查并部署 `public/`。在 [发布记录](https://github.com/jintaohu94-star/jintaohu94-star.github.io/actions) 查看进度。检查失败时，线上继续显示上一次成功的版本。
+推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 会重新构建、检查并部署 `public/`。在 [发布记录](https://github.com/jintaohu94/jintaohu94.github.io/actions) 查看进度。检查失败时，线上继续显示上一次成功的版本。
 
 **这是公开仓库。** `source/_drafts/` 默认不会被 Git 跟踪。未公开的图片也要单独保管。请勿提交令牌、账号配置、个人备份或未发表的材料。
 
@@ -80,7 +80,7 @@ git push origin main
 
 站内搜索按需读取本站生成的索引。文章讨论和友链申请进入同一个[留言板](source/guestbook/)，昵称可留空，发布后所有读者都能看到。请避免填写联系方式等隐私信息。
 
-[线上留言板](https://jintaohu94-star.github.io/guestbook/)、全站浏览量和红心由[独立的互动服务](interaction/README.md)保存。访客无需账号，点亮红心后可以再次点击取消。正常发布文章无需重新部署互动服务。
+[线上留言板](https://jintaohu94.github.io/guestbook/)、全站浏览量和红心由[独立的互动服务](interaction/README.md)保存。访客无需账号，点亮红心后可以再次点击取消。正常发布文章无需重新部署互动服务。
 
 本机预览使用独立的本地数据库，测试留言和统计不会随文章发布。运行 `npm test` 可用隔离数据验证。构建时还会检查每个页面都有同一个 HTTPS 互动服务地址。
 

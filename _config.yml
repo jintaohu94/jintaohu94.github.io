@@ -5,7 +5,7 @@ description: John Hu 的个人博客，记录计算数学、统计学习、编�
 author: John Hu
 language: zh-CN
 timezone: Asia/Shanghai
-url: https://jintaohu94-star.github.io
+url: https://jintaohu94.github.io
 root: /
 permalink: :year/:month/:day/:title/
 pretty_urls:

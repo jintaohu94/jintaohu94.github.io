@@ -10,7 +10,7 @@ comments: false
 cover: /assets/covers/markdown.svg
 ---
 
-在 GitHub 上打开[本文的 Markdown 源码](https://github.com/jintaohu94-star/jintaohu94-star.github.io/blob/main/source/_posts/Markdown-basic.md)，点击「Raw」即可查看原文，欢迎 fork 或 star。
+在 GitHub 上打开[本文的 Markdown 源码](https://github.com/jintaohu94/jintaohu94.github.io/blob/main/source/_posts/Markdown-basic.md)，点击「Raw」即可查看原文，欢迎 fork 或 star。
 
 - **Markdown和扩展Markdown简洁的语法**
 - **代码块高亮**

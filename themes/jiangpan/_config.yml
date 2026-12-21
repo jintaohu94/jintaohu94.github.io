@@ -1,5 +1,5 @@
-github: https://github.com/jintaohu94-star
-repo: https://github.com/jintaohu94-star/jintaohu94-star.github.io
+github: https://github.com/jintaohu94
+repo: https://github.com/jintaohu94/jintaohu94.github.io
 avatar: /images/avatar.jpg?v=791e27db4240
 since: 2020
 # 线上使用站主的互动服务。本机预览始终只读写本机数据库。
@@ -12,14 +12,14 @@ projects:
     image: /assets/covers/pendulum.svg
     description: 用 Jupyter Notebook 记录双摆、Hénon–Heiles 系统和 Fermi–Pasta–Ulam 模型的数值实验。
     tags: [Python, Jupyter Notebook, 计算数学]
-    url: https://github.com/jintaohu94-star/BsplineHKAN_MIRK
-    sample: https://github.com/jintaohu94-star/BsplineHKAN_MIRK/blob/main/Double_pendulum.ipynb
+    url: https://github.com/jintaohu94/BsplineHKAN_MIRK
+    sample: https://github.com/jintaohu94/BsplineHKAN_MIRK/blob/main/Double_pendulum.ipynb
     sample_label: 双摆实验
   - title: John的个人博客
     image: /assets/river-sunset-sm.webp
     description: 给自己的笔记与照片安个家。用 Markdown 写文章，用 KaTeX 排公式，也能按系列回看学习过程。
     tags: [Hexo, KaTeX, GitHub Pages]
-    url: https://github.com/jintaohu94-star/jintaohu94-star.github.io
+    url: https://github.com/jintaohu94/jintaohu94.github.io
     sample: /notes/
     sample_label: 浏览笔记
 # 交换友链后在下方填写站名、网址与简介。未确认的申请不会自动展示。

@@ -7,7 +7,7 @@ const os=require('node:os');
 const path=require('node:path');
 const {openLocal}=require('../interaction/local.cjs');
 const {handle}=require('../interaction/service.mjs');
-const origin='https://jintaohu94-star.github.io';
+const origin='https://jintaohu94.github.io';
 const visitor=crypto.randomUUID();
 const post=body=>({body,request:crypto.randomUUID()});
 

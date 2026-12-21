@@ -20,7 +20,7 @@
 
 [GitHub Pages](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages) 托管静态页面。项目提供一套可单独部署的 [Cloudflare Worker 和 SQLite Durable Object](https://developers.cloudflare.com/durable-objects/get-started/)。可在 Cloudflare 账户中检查资源用量与计费，确认后再部署。以下命令都在博客仓库根目录运行。
 
-1. 检查 [wrangler.jsonc](wrangler.jsonc) 的 `SITE_ORIGIN` 与公开站地址一致，结尾不带斜杠。目前是 `https://jintaohu94-star.github.io`。
+1. 检查 [wrangler.jsonc](wrangler.jsonc) 的 `SITE_ORIGIN` 与公开站地址一致，结尾不带斜杠。目前是 `https://jintaohu94.github.io`。
 2. 在准备好的 Cloudflare 账户下，用 Wrangler 登录并部署服务。
 
 ```sh

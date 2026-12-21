@@ -6,7 +6,7 @@ const { parse } = require('parse5');
 const { XMLValidator, XMLParser } = require('fast-xml-parser');
 const legacy = require('./legacy-paths.json');
 const legacyAnchors = require('./legacy-anchors.json');
-const base = 'https://jintaohu94-star.github.io';
+const base = 'https://jintaohu94.github.io';
 const root = path.join(__dirname, '..', 'public');
 // OneDrive can mark synced files as reparse points. Directory entries alone
 // can misclassify them as links. lstat identifies the file without following links.
@@ -32,7 +32,7 @@ const siteNames = new Set();
 const interactionOrigins = new Set();
 const html = [...files].filter(f=>f.endsWith('.html'));
 const secret = /(?:client[_-]secret["']?\s*[:=]\s*["']?[a-z0-9-]{12,}|gh[pousr]_[a-z0-9]{30,}|github_pat_[\w]{30,}|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----)/i;
-const unwanted = /(?:yoursite\.com|johnhu94\.github\.io|github\.com\/johnhu94(?:\/|["'])|(?:i|s2)\.loli\.net|_drafts\/|\.deploy_git| - 副本|[A-Z]:\\Users\\)/i;
+const unwanted = /(?:yoursite\.com|jintaohu94-star\.github\.io|github\.com\/jintaohu94-star\b|johnhu94\.github\.io|github\.com\/johnhu94(?:\/|["'])|(?:i|s2)\.loli\.net|_drafts\/|\.deploy_git| - 副本|[A-Z]:\\Users\\)/i;
 const asFile = pathname => decodeURIComponent(pathname).replace(/^\//, '').replace(/\/$/, '/index.html') || 'index.html';
 const asUrl = file => new URL('/'+file.replace(/index\.html$/,''), base).href;
 let imageCount=0, mathCount=0, codeCount=0;
