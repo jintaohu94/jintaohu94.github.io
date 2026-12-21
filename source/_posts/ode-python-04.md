@@ -1,7 +1,7 @@
 ---
-title: Python 04 · 非线性常微分方程的数值求解
+title: 用 Newton 迭代求解非线性初值问题（Python）
 date: 2026-12-21 17:42:09
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 在后退 Euler 的每一个时间步内求解非线性方程，检验 Newton 迭代的精度和代价。
 categories: Note
 tags:
@@ -135,18 +135,21 @@ print(data)
 
 t, u, ue, it, gap = solve(20)
 x = np.linspace(0, 1, 501)
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
-ax.tick_params(direction='in', top=True, right=True, labelsize=12)
-ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8])
-ax.set(xlim=(0, 1), ylim=(1, 1.8))
-ax.set_xlabel('t', fontsize=14)
-ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
-ax.plot(x, np.sqrt(1+2*x), '-', color='#0000FF', lw=1.18)
-ax.plot(t, u, '+', color='#FF0000', lw=1.33,
-        ms=7, mew=1.33, clip_on=False)
-ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=12)
+    ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8])
+    ax.set(xlim=(0, 1), ylim=(1, 1.8))
+    ax.set_xlabel('t', fontsize=14)
+    ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
+    ax.plot(x, np.sqrt(1+2*x), '-', color='#0000FF', lw=1.18)
+    ax.plot(t, u, '+', color='#FF0000', lw=1.33,
+            ms=7, mew=1.33, clip_on=False)
+    ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
+    plt.show()
 ```
 
 ## 输出结果

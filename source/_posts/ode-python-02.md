@@ -1,7 +1,7 @@
 ---
-title: Python 02 · 数值解的误差与收敛阶
+title: 网格加密与收敛阶估计（Python）
 date: 2026-12-21 17:42:05
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 加密网格，从最大节点误差和双对数图判断四种方法的收敛阶。
 categories: Note
 tags:
@@ -52,7 +52,7 @@ $$
 (1+h)u_{n+1}=u_n+h(t_{n+1}^2+t_{n+1}).
 $$
 
-先计算右端点 $b=t_{n+1}$ 处的 $g(b)=b^2+b$，再除以 $1+h$。这样每步只需一次除法。其余三列与第一节相同。
+先计算右端点 $b=t_{n+1}$ 处的 $g(b)=b^2+b$，再除以 $1+h$。这样每步只需一次除法。其余三列沿用《Euler 方法与梯形公式》中的算法。
 
 ## 由误差估计收敛阶
 
@@ -118,24 +118,31 @@ p[1:] = np.log(E[:-1]/E[1:]) / np.log(Ns[1:]/Ns[:-1])[:, None]
 data = np.column_stack((Ns, E, p))
 print(data)
 
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
-ax.tick_params(direction='in', top=True, right=True, labelsize=11)
-ax.set(xticks=[1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8], yticks=[-7, -6, -5, -4, -3, -2, -1])
-ax.set(xlim=(1, 2.8), ylim=(-7, -1))
-ax.set_xlabel('$log_{10} N$', fontsize=13)
-ax.set_ylabel('$log_{10} Error$', fontsize=13)
-ax.grid(True, color='#dddddd', lw=0.6)
-ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#0000FF', lw=1.15,
-        mfc='white', ms=6.5, mew=1.15, clip_on=False)
-ax.plot(np.log10(Ns), np.log10(E[:, 1]), '--s', color='#FF0000', lw=1.15,
-        mfc='white', ms=4, mew=1.15, clip_on=False)
-ax.plot(np.log10(Ns), np.log10(E[:, 2]), '-.d', color='#00735F', lw=1.15,
-        mfc='white', ms=6.5, mew=1.15, clip_on=False)
-ax.plot(np.log10(Ns), np.log10(E[:, 3]), ':^', color='#783C9C', lw=1.15,
-        mfc='white', ms=6.5, mew=1.15, clip_on=False)
-ax.legend(['Euler', 'Backward Euler', 'Trapezoidal', 'Improved Euler'], fancybox=False, framealpha=1, loc='lower left', fontsize=10)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+    'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+    'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+    'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+    'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=11)
+    ax.set(xticks=[1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8], yticks=[-7, -6, -5, -4, -3, -2, -1])
+    ax.set(xlim=(1, 2.8), ylim=(-7, -1))
+    ax.set_xlabel(r'$\log_{10} N$', fontsize=13)
+    ax.set_ylabel(r'$\log_{10} E_N$', fontsize=13)
+    ax.grid(True, color='#dddddd', lw=0.6)
+    ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#0000FF', lw=1.15,
+            mfc='white', ms=6.5, mew=1.15, clip_on=False)
+    ax.plot(np.log10(Ns), np.log10(E[:, 1]), '--s', color='#FF0000', lw=1.15,
+            mfc='white', ms=4, mew=1.15, clip_on=False)
+    ax.plot(np.log10(Ns), np.log10(E[:, 2]), '-.d', color='#00735F', lw=1.15,
+            mfc='white', ms=6.5, mew=1.15, clip_on=False)
+    ax.plot(np.log10(Ns), np.log10(E[:, 3]), ':^', color='#783C9C', lw=1.15,
+            mfc='white', ms=6.5, mew=1.15, clip_on=False)
+    ax.legend(['Euler', 'Backward Euler', 'Trapezoidal', 'Improved Euler'], fancybox=False, framealpha=1, loc='lower left', fontsize=10)
+    plt.show()
 ```
 
 ## 输出结果

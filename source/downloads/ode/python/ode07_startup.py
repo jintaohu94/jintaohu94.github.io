@@ -1,4 +1,4 @@
-"""07  多步法的起步方法与精度分析。直接运行可在 output/07 中查看图片和数据。"""
+"""起步误差与 Adams 方法的收敛阶。直接运行可在 output/07 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -66,15 +66,19 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
         'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
     })
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', '$log_{10} Error$',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], r'$\log_{10} N$', r'$\log_{10} E_N$',
                [1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8], [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1], 10.5, True)
     ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#FF0000', lw=1.2,
             mfc='white', ms=5.5, mew=1.2, clip_on=False)
@@ -88,26 +92,23 @@ def main(out_dir=None):
     save_plot(fig, out_dir, 'startup')
     t, V, ue = solve(20, False)
     _, W, _ = solve(20, True)
-    fig = new_figure()
-    ax = panel(fig, [0.15, 0.59, 0.79, 0.3], '', '$10^3 e_n$',
-               [0, 0.2, 0.4, 0.6, 0.8, 1], [-3, -2, -1, 0, 1], 9.5, True)
-    ax.set_title('Euler start', fontsize=11, pad=5)
-    ax.plot(t, 1e3*(V[:, 0]-ue), '-o', color='#FF0000', lw=1,
-            mfc='white', ms=4.7, mew=1, clip_on=False)
-    ax.plot(t, 1e3*(V[:, 1]-ue), '--+', color='#0000FF', lw=1,
-            ms=3.8, mew=1, clip_on=False)
-    ax.plot([0.1, 0.1], [-3,1], ':', color='#202635', lw=1.1)
-    ax.legend(['AB3', 'AM3'], loc='upper right', fontsize=8.5)
-    ax = panel(fig, [0.15, 0.125, 0.79, 0.3], 't', '$10^6 e_n$',
-               [0, 0.2, 0.4, 0.6, 0.8, 1], [-4, 0, 4, 8, 12, 16, 20], 9.5, True)
-    ax.set_title('RK4 start', fontsize=11, pad=5)
-    ax.plot(t, 1e6*(W[:, 0]-ue), '-o', color='#FF0000', lw=1,
-            mfc='white', ms=4.7, mew=1, clip_on=False)
-    ax.plot(t, 1e6*(W[:, 1]-ue), '--+', color='#0000FF', lw=1,
-            ms=3.8, mew=1, clip_on=False)
-    ax.plot([0.1, 0.1], [-4,20], ':', color='#202635', lw=1.1)
-    ax.legend(['AB3', 'AM3'], loc='center right', fontsize=8.5)
-    save_plot(fig, out_dir, 'history')
+    # 两种起步误差相差三个数量级，分别绘图并标出纵轴倍率。
+    runs = [
+        ('Euler start', V, 1e3, '$10^3 e_n$', [-3, -2, -1, 0, 1], 'lower right', 'history-euler'),
+        ('RK4 start', W, 1e6, '$10^6 e_n$', [-4, 0, 4, 8, 12, 16, 20], 'center right', 'history-rk4'),
+    ]
+    for name, values, scale, ylabel, ticks, loc, filename in runs:
+        fig = new_figure()
+        ax = panel(fig, [0.15, 0.155, 0.79, 0.735], 't', ylabel,
+                   [0, 0.2, 0.4, 0.6, 0.8, 1], ticks, 11, True)
+        ax.set_title(name, fontsize=14, pad=7)
+        ax.plot(t, scale*(values[:, 0]-ue), '-o', color='#FF0000', lw=1.2,
+                mfc='white', ms=5.5, mew=1.2, clip_on=False)
+        ax.plot(t, scale*(values[:, 1]-ue), '--+', color='#0000FF', lw=1.2,
+                ms=5, mew=1.2, clip_on=False)
+        ax.axvline(t[2], ls=':', color='#202635', lw=1.1)
+        ax.legend(['AB3', 'AM3'], loc=loc, fontsize=11)
+        save_plot(fig, out_dir, filename)
 
 
 def new_figure():

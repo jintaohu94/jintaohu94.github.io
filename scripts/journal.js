@@ -76,11 +76,14 @@ const seriesInfo = post => {
   const info = subject === (preset?.subject || '') ? preset : null;
   const id = info?.id || (subject || preset ? 'course-' + keyOf([subject,name]) : name);
   return {name, subject, id, subjectId:subject ? 'subject-' + keyOf(subject) : '',
-    icon:info?.icon || 'book', summary:info?.summary || ''};
+    numbered:info?.numbered !== false, icon:info?.icon || 'book', summary:info?.summary || ''};
 };
 helper('series_info', seriesInfo);
-// Titles identify the language in search and feeds. The course list already supplies it and the lesson number.
-helper('lesson_title', post => String(post.title).replace(/^(?:Lesson\s+\d+\s+|(?:MATLAB|Python) \d+ · )/i,''));
+// Search and feeds use the full title. The course heading already identifies the language.
+helper('lesson_title', post => String(post.title)
+  .replace(/^Lesson\s+\d+\s+/i,'')
+  .replace(/（(MATLAB|Python)）$/, (suffix, language) =>
+    post.series?.includes(language+' 编程与实验') ? '' : suffix));
 helper('series_list', posts => {
   const groups = new Map();
   for (const entry of posts.sort('date').toArray()) {

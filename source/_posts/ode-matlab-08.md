@@ -1,7 +1,7 @@
 ---
-title: MATLAB 08 · Adams 预估校正方法
+title: Adams 预估校正法的误差（MATLAB）
 date: 2026-12-21 17:42:16
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 MATLAB 实现四阶 Adams 预估校正法，比较校正次数对离散方程求解精度和整体误差的影响。
 categories: Note
 tags:
@@ -96,9 +96,9 @@ p = [NaN; log2(E(1:end-1,2)./E(2:end,2))];
 data = [Ns E D p];
 disp(data)
 
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.15 0.155 0.79 0.77],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',11);
+    'FontName','Times New Roman','FontSize',11);
 hold on
 xticks([0 1 2 3]); yticks([-14 -12 -10 -8 -6 -4 -2]);
 axis([0 3 -14 -2])
@@ -111,7 +111,7 @@ plot(ax,0:3,log10(D(2,:)),'--s','Color','#0000FF','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,0:3,log10(D(3,:)),'-.d','Color','#00735F','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'N = 8','N = 16','N = 32'},'Location','northeast', ...
+legend(ax,{'N = 8','N = 16','N = 32'},'FontName','Times New Roman','Location','northeast', ...
     'FontSize',10,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N)

@@ -1,4 +1,4 @@
-"""08  Adams 预估校正方法。直接运行可在 output/08 中查看图片和数据。"""
+"""Adams 预估校正法的误差。直接运行可在 output/08 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -68,15 +68,19 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
         'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
     })
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', '$log_{10} Error$',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], r'$\log_{10} N$', r'$\log_{10} E_N$',
                [0.9, 1.2, 1.5, 1.8, 2.1, 2.4], [-11, -10, -9, -8, -7, -6, -5, -4], 11, True)
     ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#FF0000', lw=1.2,
             mfc='white', ms=5.5, mew=1.2, clip_on=False)
@@ -88,7 +92,7 @@ def main(out_dir=None):
     save_plot(fig, out_dir, 'corrector')
 
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], 'Number of corrections', '$log_{10}$ Difference',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], 'Number of corrections', r'$\log_{10}$ Difference',
                [0, 1, 2, 3], [-14, -12, -10, -8, -6, -4, -2], 11, True)
     ax.plot(range(4), np.log10(D[0]), '-o', color='#FF0000', lw=1.2,
             mfc='white', ms=5.5, mew=1.2, clip_on=False)

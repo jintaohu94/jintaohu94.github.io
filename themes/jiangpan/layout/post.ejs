@@ -6,7 +6,7 @@
    const position = course ? course.entries.findIndex(p=>p.path===page.path) : -1;
    const groupURL = group && '/notes/#' + encodeURIComponent(group.id);
    const shortTitle = course && lesson_title(page);
-   const label = shortTitle && page.title.endsWith(' · '+shortTitle) ? page.title.slice(0, -shortTitle.length-3) : '';
+   const label = shortTitle && page.title.startsWith(shortTitle+'（') ? page.title.slice(shortTitle.length) : '';
 %>
 <div class="reader-grid">
   <article class="post">
@@ -16,7 +16,7 @@
         <% }else if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
         <% if(group){ %><%- icon('next',13) %><a href="<%= groupURL %>"><%= group.name %></a><% } %>
       </nav>
-      <h1<% if(page.title_id){ %> id="<%= page.title_id %>"<% } %>><% if(label){ %><span class="lesson-label"><%= label %><span> · </span></span><%= shortTitle %><% }else{ %><%= page.title %><% } %></h1>
+      <h1<% if(page.title_id){ %> id="<%= page.title_id %>"<% } %>><% if(label){ %><%= shortTitle %><span class="lesson-label"><%= label %></span><% }else{ %><%= page.title %><% } %></h1>
       <div class="meta">
         <time datetime="<%= date_stamp(page) %>"><%- icon('calendar',15) %> <%= date_stamp(page) %></time>
         <i></i><span><%- icon('clock',15) %> 约 <%= estimated_time(page) %> 分钟</span>

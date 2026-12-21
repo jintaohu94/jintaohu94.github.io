@@ -1,5 +1,5 @@
 <nav class="course-list" aria-label="课程目录">
   <% for(const [index,entry] of course.entries.entries()){ %>
-    <a href="<%= local_url(entry.path) %>"<%- index===position?' aria-current="page"':'' %>><span><%= String(index+1).padStart(2,'0') %></span><%= lesson_title(entry) %></a>
+    <a href="<%= local_url(entry.path) %>"<%- index===position?' aria-current="page"':'' %>><% if(course.numbered){ %><span><%= String(index+1).padStart(2,'0') %></span><% } %><%= lesson_title(entry) %></a>
   <% } %>
 </nav>

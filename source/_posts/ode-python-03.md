@@ -1,7 +1,7 @@
 ---
-title: Python 03 · 经典四阶 Runge-Kutta 方法
+title: 经典四阶 Runge-Kutta 方法（Python）
 date: 2026-12-21 17:42:07
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 计算四个阶段的斜率，画出节点误差，验证经典 Runge-Kutta 方法的四阶精度。
 categories: Note
 tags:
@@ -114,18 +114,21 @@ print(data)
 
 t, u, ue = solve(10)
 x = np.linspace(0, 1, 501)
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
-ax.tick_params(direction='in', top=True, right=True, labelsize=12)
-ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
-ax.set(xlim=(0, 1), ylim=(0, 0.7))
-ax.set_xlabel('t', fontsize=14)
-ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
-ax.plot(x, 1-np.exp(-x)+x**2-x, '-', color='#0000FF', lw=1.18)
-ax.plot(t, u, '+', color='#FF0000', lw=1.33,
-        ms=7, mew=1.33, clip_on=False)
-ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=12)
+    ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+    ax.set(xlim=(0, 1), ylim=(0, 0.7))
+    ax.set_xlabel('t', fontsize=14)
+    ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
+    ax.plot(x, 1-np.exp(-x)+x**2-x, '-', color='#0000FF', lw=1.18)
+    ax.plot(t, u, '+', color='#FF0000', lw=1.33,
+            ms=7, mew=1.33, clip_on=False)
+    ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
+    plt.show()
 ```
 
 ## 输出结果

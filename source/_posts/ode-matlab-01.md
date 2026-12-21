@@ -1,7 +1,7 @@
 ---
-title: MATLAB 01 · 简单的数值方法
+title: Euler 方法与梯形公式（MATLAB）
 date: 2026-12-21 08:00:00
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 从切线到预估校正，用 MATLAB 实现四种基本方法，比较同一初值问题上的数值解。
 categories: Note
 tags:
@@ -135,9 +135,9 @@ data = [t ue U];
 disp(data)
 
 x = linspace(0,1,501);
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.135 0.14 0.8 0.785],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',12);
+    'FontName','Times New Roman','FontSize',12);
 hold on
 xticks([0 0.2 0.4 0.6 0.8 1]); yticks([0 0.1 0.2 0.3 0.4 0.5 0.6 0.7]);
 axis([0 1 0 0.7])
@@ -146,7 +146,7 @@ ylabel('u','Rotation',0,'FontSize',14,'VerticalAlignment','middle');
 plot(ax,x,1-exp(-x)+x.^2-x,'-','Color','#0000FF','LineWidth',1.18);
 plot(ax,t,U(:,1),'+','Color','#FF0000','LineWidth',1.33, ...
     'MarkerSize',7,'Clipping','off');
-legend(ax,{'Exact','Numerical'},'Location','northwest', ...
+legend(ax,{'Exact','Numerical'},'FontName','Times New Roman','Location','northwest', ...
     'FontSize',11,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N)

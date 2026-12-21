@@ -62,7 +62,7 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
           <% if (s.summary) { %><p><%= s.summary %></p><% } %>
           <ol>
             <% for (const [idx,p] of s.entries.entries()){ %>
-            <li><a href="<%= local_url(p.path) %>"><span><%= String(idx+1).padStart(2,'0') %></span>
+            <li><a href="<%= local_url(p.path) %>"><% if(s.numbered){ %><span><%= String(idx+1).padStart(2,'0') %></span><% } %>
               <strong><%= s.subject ? lesson_title(p) : p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></strong><%- icon('right',16) %></a></li>
             <% } %>
           </ol>

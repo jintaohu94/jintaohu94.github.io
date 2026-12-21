@@ -1,7 +1,7 @@
 ---
-title: MATLAB 05 · 隐式 Runge-Kutta 方法
+title: 两级 Gauss 隐式 Runge-Kutta 方法（MATLAB）
 date: 2026-12-21 17:42:10
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 MATLAB 联立求解两级 Gauss 方法的阶段方程，与经典四阶 Runge-Kutta 方法比较。
 categories: Note
 tags:
@@ -95,9 +95,9 @@ data = [Ns E p];
 disp(data)
 
 [t,U,ue] = solve(10);
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.15 0.155 0.79 0.77],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',11);
+    'FontName','Times New Roman','FontSize',11);
 hold on
 xticks([0 0.2 0.4 0.6 0.8 1]); yticks([-2.5 -2 -1.5 -1 -0.5 0 0.5]);
 axis([0 1 -2.5 0.5])
@@ -108,7 +108,7 @@ plot(ax,t,1e6*(U(:,1)-ue),'-o','Color','#FF0000','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,t,1e6*(U(:,2)-ue),'--s','Color','#0000FF','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'Gauss','RK4'},'Location','southwest', ...
+legend(ax,{'Gauss','RK4'},'FontName','Times New Roman','Location','southwest', ...
     'FontSize',10,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N)

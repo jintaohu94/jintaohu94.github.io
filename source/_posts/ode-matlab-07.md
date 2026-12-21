@@ -1,7 +1,7 @@
 ---
-title: MATLAB 07 · 多步法的起步方法与精度分析
+title: 起步误差与 Adams 方法的收敛阶（MATLAB）
 date: 2026-12-21 17:42:14
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 固定 Adams 公式，只改变起步方法，用 MATLAB 观察三阶公式何时只能得到二阶结果。
 categories: Note
 tags:
@@ -96,14 +96,14 @@ p = [nan(1,size(E,2)); log(E(1:end-1,:)./E(2:end,:))./log(Ns(2:end)./Ns(1:end-1)
 data = [Ns E p S];
 disp(data)
 
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.15 0.155 0.79 0.77],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',10.5);
+    'FontName','Times New Roman','FontSize',10.5);
 hold on
 xticks([1 1.3 1.6 1.9 2.2 2.5 2.8]); yticks([-10 -9 -8 -7 -6 -5 -4 -3 -2 -1]);
 axis([1 2.8 -10 -1])
 xlabel('log_{10} N','FontSize',12.5);
-ylabel('log_{10} Error','FontSize',12.5);
+ylabel('log_{10} E_N','FontSize',12.5);
 grid on
 plot(ax,log10(Ns),log10(E(:,1)),'-o','Color','#FF0000','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
@@ -113,7 +113,7 @@ plot(ax,log10(Ns),log10(E(:,3)),'-.s','Color','#00735F','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,log10(Ns),log10(E(:,4)),':d','Color','#783C9C','LineWidth',1.35, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'AB3, Euler start','AM3, Euler start','AB3, RK4 start','AM3, RK4 start'},'Location','southwest', ...
+legend(ax,{'AB3, Euler start','AM3, Euler start','AB3, RK4 start','AM3, RK4 start'},'FontName','Times New Roman','Location','southwest', ...
     'FontSize',9.5,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N,useRK4)
@@ -170,11 +170,19 @@ end
 
 ### 沿时间方向看误差
 
-![两个起步点之后误差随时间的变化](/images/ode/matlab/07/history.png)
+取 $N=20$，记 $e_n=u_n-u(t_n)$。两幅图中的竖虚线都标在 $t_2=0.1$，这是起步阶段结束、开始用 Adams 公式递推的位置。
 
-取 $N=20$，竖虚线位于 $t_2=0.1$。记 $e_n=u_n-u(t_n)$，上图的纵坐标为 $10^3 e_n$，下图为 $10^6 e_n$。先看纵轴的倍率，再比较两幅图的误差大小。
+#### 用 Euler 方法起步
 
-Euler 起步的两条曲线在虚线处已经偏离真解约 $2.54\times10^{-3}$，随后逐渐靠近零线。换成 RK4 起步，同一位置的误差只有约 $7.79\times10^{-9}$，这时就能观察到 Adams 公式本身造成的误差。
+![Euler 起步后 AB3 与 AM3 的误差随时间变化](/images/ode/matlab/07/history-euler.png)
+
+纵轴画的是 $10^3 e_n$。在竖虚线处，两条曲线都已偏离真解约 $2.54\times10^{-3}$。此后误差逐渐减小，最大误差出现在起步阶段。
+
+#### 用 RK4 起步
+
+![RK4 起步后 AB3 与 AM3 的误差随时间变化](/images/ode/matlab/07/history-rk4.png)
+
+这里的纵轴换成了 $10^6 e_n$。同一位置的起步误差只有约 $7.79\times10^{-9}$。从下一步开始，两条曲线逐渐分开，便能看出 AB3 与 AM3 各自的离散误差。
 
 ### 实验收敛阶
 

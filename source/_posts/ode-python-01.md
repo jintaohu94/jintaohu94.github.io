@@ -1,7 +1,7 @@
 ---
-title: Python 01 · 简单的数值方法
+title: Euler 方法与梯形公式（Python）
 date: 2026-12-21 17:42:03
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 从切线到预估校正，用 Python 实现四种基本方法，比较同一初值问题上的数值解。
 categories: Note
 tags:
@@ -163,18 +163,21 @@ data = np.column_stack((t, ue, U))
 print(data)
 
 x = np.linspace(0, 1, 501)
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
-ax.tick_params(direction='in', top=True, right=True, labelsize=12)
-ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
-ax.set(xlim=(0, 1), ylim=(0, 0.7))
-ax.set_xlabel('t', fontsize=14)
-ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
-ax.plot(x, 1-np.exp(-x)+x**2-x, '-', color='#0000FF', lw=1.18)
-ax.plot(t, U[:, 0], '+', color='#FF0000', lw=1.33,
-        ms=7, mew=1.33, clip_on=False)
-ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.135, 0.14, 0.8, 0.785])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=12)
+    ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+    ax.set(xlim=(0, 1), ylim=(0, 0.7))
+    ax.set_xlabel('t', fontsize=14)
+    ax.set_ylabel('u', fontsize=14, rotation=0, labelpad=11, va='center')
+    ax.plot(x, 1-np.exp(-x)+x**2-x, '-', color='#0000FF', lw=1.18)
+    ax.plot(t, U[:, 0], '+', color='#FF0000', lw=1.33,
+            ms=7, mew=1.33, clip_on=False)
+    ax.legend(['Exact', 'Numerical'], fancybox=False, framealpha=1, loc='upper left', fontsize=11)
+    plt.show()
 ```
 
 ## 输出结果

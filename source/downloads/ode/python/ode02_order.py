@@ -1,4 +1,4 @@
-"""02  数值解的误差与收敛阶。直接运行可在 output/02 中查看图片和数据。"""
+"""网格加密与收敛阶估计。直接运行可在 output/02 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -52,15 +52,19 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
         'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
     })
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', '$log_{10} Error$',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], r'$\log_{10} N$', r'$\log_{10} E_N$',
                [1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8], [-7, -6, -5, -4, -3, -2, -1], 11, True)
     ax.plot(np.log10(Ns), np.log10(E[:, 0]), '-o', color='#0000FF', lw=1.15,
             mfc='white', ms=6.5, mew=1.15, clip_on=False)
@@ -74,7 +78,7 @@ def main(out_dir=None):
     save_plot(fig, out_dir, 'convergence')
 
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', 'Observed order',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], r'$\log_{10} N$', 'Observed order',
                [1.3, 1.6, 1.9, 2.2, 2.5, 2.8], [0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2], 11, True)
     ax.plot(np.log10(Ns[1:]), p[1:, 0], '-o', color='#0000FF', lw=1.15,
             mfc='white', ms=6.5, mew=1.15, clip_on=False)

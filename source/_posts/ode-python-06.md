@@ -1,7 +1,7 @@
 ---
-title: Python 06 · Adams 外插法与内插法
+title: Adams 外插法与内插法（Python）
 date: 2026-12-21 17:42:13
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 实现三步 Adams 外插法和二步 Adams 内插法，比较两种三阶公式的误差。
 categories: Note
 tags:
@@ -137,20 +137,27 @@ data = np.column_stack((Ns, E, p))
 print(data)
 
 t, U, ue = solve(10)
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
-ax.tick_params(direction='in', top=True, right=True, labelsize=11)
-ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[-2, 0, 2, 4, 6, 8, 10, 12, 14])
-ax.set(xlim=(0, 1), ylim=(-2, 14))
-ax.set_xlabel('t', fontsize=13)
-ax.set_ylabel('$10^5 (u_n-u(t_n))$', fontsize=13)
-ax.grid(True, color='#dddddd', lw=0.6)
-ax.plot(t, 1e5*(U[:, 0]-ue), '-o', color='#FF0000', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.plot(t, 1e5*(U[:, 1]-ue), '--s', color='#0000FF', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.legend(['AB3', 'AM3'], fancybox=False, framealpha=1, loc='upper left', fontsize=10)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+    'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+    'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+    'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+    'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=11)
+    ax.set(xticks=[0, 0.2, 0.4, 0.6, 0.8, 1], yticks=[-2, 0, 2, 4, 6, 8, 10, 12, 14])
+    ax.set(xlim=(0, 1), ylim=(-2, 14))
+    ax.set_xlabel('t', fontsize=13)
+    ax.set_ylabel('$10^5 (u_n-u(t_n))$', fontsize=13)
+    ax.grid(True, color='#dddddd', lw=0.6)
+    ax.plot(t, 1e5*(U[:, 0]-ue), '-o', color='#FF0000', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(t, 1e5*(U[:, 1]-ue), '--s', color='#0000FF', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.legend(['AB3', 'AM3'], fancybox=False, framealpha=1, loc='upper left', fontsize=10)
+    plt.show()
 ```
 
 ## 输出结果

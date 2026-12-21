@@ -1,5 +1,5 @@
 function ode07_startup(outDir)
-% 07  多步法的起步方法与精度分析
+% 起步误差与 Adams 方法的收敛阶
 % 直接运行即可。可以传入目录来指定 PNG 和 CSV 的保存位置。
 if nargin < 1
     outDir = fullfile(fileparts(mfilename('fullpath')),'output','07');
@@ -26,7 +26,7 @@ writetable(T,fullfile(outDir,'ode07_startup.csv'));
 
 % 输出插图
 fig = new_figure();
-ax = panel(fig,[0.15 0.155 0.79 0.77],'log_{10} N','log_{10} Error', ...
+ax = panel(fig,[0.15 0.155 0.79 0.77],'log_{10} N','log_{10} E_N', ...
     [1 1.3 1.6 1.9 2.2 2.5 2.8],[-10 -9 -8 -7 -6 -5 -4 -3 -2 -1],10.5,true);
 plot(ax,log10(Ns),log10(E(:,1)),'-o','Color','#FF0000','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
@@ -36,33 +36,33 @@ plot(ax,log10(Ns),log10(E(:,3)),'-.s','Color','#00735F','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,log10(Ns),log10(E(:,4)),':d','Color','#783C9C','LineWidth',1.35, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'AB3, Euler start','AM3, Euler start','AB3, RK4 start','AM3, RK4 start'},'Location','southwest', ...
+legend(ax,{'AB3, Euler start','AM3, Euler start','AB3, RK4 start','AM3, RK4 start'},'FontName','Times New Roman','Location','southwest', ...
     'FontSize',9.5,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 save_plot(fig,outDir,'startup');
 [t,V,ue] = solve(20,false);
 [~,W,~] = solve(20,true);
-fig = new_figure();
-ax = panel(fig,[0.15 0.59 0.79 0.3],'','10^3 e_n', ...
-    [0 0.2 0.4 0.6 0.8 1],[-3 -2 -1 0 1],9.5,true);
-title(ax,'Euler start','FontWeight','normal','FontSize',11);
-plot(ax,t,1e3*(V(:,1)-ue),'-o','Color','#FF0000','LineWidth',1, ...
-    'MarkerFaceColor','w','MarkerSize',4.7,'Clipping','off');
-plot(ax,t,1e3*(V(:,2)-ue),'--+','Color','#0000FF','LineWidth',1, ...
-    'MarkerSize',3.8,'Clipping','off');
-plot(ax,[0.1 0.1],[-3,1],':','Color','#202635','LineWidth',1.1);
-legend(ax,{'AB3','AM3'},'Location','northeast', ...
-    'FontSize',8.5,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
-ax = panel(fig,[0.15 0.125 0.79 0.3],'t','10^6 e_n', ...
-    [0 0.2 0.4 0.6 0.8 1],[-4 0 4 8 12 16 20],9.5,true);
-title(ax,'RK4 start','FontWeight','normal','FontSize',11);
-plot(ax,t,1e6*(W(:,1)-ue),'-o','Color','#FF0000','LineWidth',1, ...
-    'MarkerFaceColor','w','MarkerSize',4.7,'Clipping','off');
-plot(ax,t,1e6*(W(:,2)-ue),'--+','Color','#0000FF','LineWidth',1, ...
-    'MarkerSize',3.8,'Clipping','off');
-plot(ax,[0.1 0.1],[-4,20],':','Color','#202635','LineWidth',1.1);
-legend(ax,{'AB3','AM3'},'Location','east', ...
-    'FontSize',8.5,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
-save_plot(fig,outDir,'history');
+% 两种起步误差相差三个数量级，分别绘图并标出纵轴倍率。
+values = {V,W};
+names = {'Euler start','RK4 start'};
+scales = [1e3 1e6];
+labels = {'10^3 e_n','10^6 e_n'};
+ticks = {-3:1,-4:4:20};
+locations = {'southeast','east'};
+files = {'history-euler','history-rk4'};
+for j = 1:2
+    fig = new_figure();
+    ax = panel(fig,[0.15 0.155 0.79 0.735],'t',labels{j},0:0.2:1,ticks{j},11,true);
+    title(ax,names{j},'FontWeight','normal','FontSize',14);
+    Eplot = scales(j)*(values{j}-ue);
+    plot(ax,t,Eplot(:,1),'-o','Color','#FF0000','LineWidth',1.2, ...
+        'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
+    plot(ax,t,Eplot(:,2),'--+','Color','#0000FF','LineWidth',1.2, ...
+        'MarkerSize',5,'Clipping','off');
+    xline(ax,t(3),':','Color','#202635','LineWidth',1.1,'HandleVisibility','off');
+    legend(ax,{'AB3','AM3'},'FontName','Times New Roman','Location',locations{j}, ...
+        'FontSize',11,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
+    save_plot(fig,outDir,files{j});
+end
 end
 
 function [t,U,ue] = solve(N,useRK4)
@@ -99,12 +99,14 @@ end
 
 function fig = new_figure()
 % 4:3 画布，印刷尺寸与 600 dpi 输出配套
-fig = figure('Color','w','Tag','ODElesson','Units','pixels','Position',[80 80 560 420], ...
+fig = figure('Color','w','Tag','ODElesson', ...
+    'DefaultAxesFontName','Times New Roman','DefaultTextFontName','Times New Roman', ...
+    'Units','pixels','Position',[80 80 560 420], ...
     'PaperUnits','inches','PaperPosition',[0 0 35/6 35/8]);
 end
 
 function ax = panel(fig,pos,xname,yname,xs,ys,fs,showGrid)
-ax = axes('Parent',fig,'Position',pos,'FontName','Arial','FontSize',fs, ...
+ax = axes('Parent',fig,'Position',pos,'FontName','Times New Roman','FontSize',fs, ...
     'TickDir','in','Box','on','LineWidth',0.65,'XColor',[0.12 0.12 0.12], ...
     'YColor',[0.12 0.12 0.12],'GridAlpha',0.15,'Layer','top');
 hold(ax,'on');

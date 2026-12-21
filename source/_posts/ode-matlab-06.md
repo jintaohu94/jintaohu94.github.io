@@ -1,7 +1,7 @@
 ---
-title: MATLAB 06 · Adams 外插法与内插法
+title: Adams 外插法与内插法（MATLAB）
 date: 2026-12-21 17:42:12
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 MATLAB 实现三步 Adams 外插法和二步 Adams 内插法，比较两种三阶公式的误差。
 categories: Note
 tags:
@@ -101,9 +101,9 @@ data = [Ns E p];
 disp(data)
 
 [t,U,ue] = solve(10);
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.15 0.155 0.79 0.77],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',11);
+    'FontName','Times New Roman','FontSize',11);
 hold on
 xticks([0 0.2 0.4 0.6 0.8 1]); yticks([-2 0 2 4 6 8 10 12 14]);
 axis([0 1 -2 14])
@@ -114,7 +114,7 @@ plot(ax,t,1e5*(U(:,1)-ue),'-o','Color','#FF0000','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,t,1e5*(U(:,2)-ue),'--s','Color','#0000FF','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'AB3','AM3'},'Location','northwest', ...
+legend(ax,{'AB3','AM3'},'FontName','Times New Roman','Location','northwest', ...
     'FontSize',10,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N)

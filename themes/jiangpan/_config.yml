@@ -54,11 +54,13 @@ series:
   常微分方程数值解 · MATLAB 编程与实验:
     subject: 计算数学
     id: ode-matlab
+    numbered: false
     icon: function
     summary: 从 Euler 方法的第一步算起，用 MATLAB 检验误差、收敛阶和稳定性。
   常微分方程数值解 · Python 编程与实验:
     subject: 计算数学
     id: ode-python
+    numbered: false
     icon: chart
     summary: 用 NumPy 求解初值问题，用 Matplotlib 画出误差曲线和绝对稳定域。
   TeX 技巧:

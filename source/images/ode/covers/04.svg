@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>非线性常微分方程的数值求解</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>用 Newton 迭代求解非线性初值问题</title>
 <rect width="390" height="248" fill="#f3e4cf"/>
 <path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
 <path d="M50.00 163.00 L344.00 163.00" stroke="#9d7549" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />

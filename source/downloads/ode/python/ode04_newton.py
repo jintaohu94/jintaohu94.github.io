@@ -1,4 +1,4 @@
-"""04  非线性常微分方程的数值求解。直接运行可在 output/04 中查看图片和数据。"""
+"""用 Newton 迭代求解非线性初值问题。直接运行可在 output/04 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -62,8 +62,12 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
@@ -81,7 +85,7 @@ def main(out_dir=None):
     save_plot(fig, out_dir, 'newton')
 
     fig = new_figure()
-    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], '$log_{10} N$', '$log_{10} Error$',
+    ax = panel(fig, [0.15, 0.155, 0.79, 0.77], r'$\log_{10} N$', r'$\log_{10} E_N$',
                [1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8], [-3, -2.5, -2, -1.5, -1, -0.5], 11, True)
     ax.plot(np.log10(Ns), np.log10(E), '-o', color='#FF0000', lw=1.2,
             mfc='white', ms=5.5, mew=1.2, clip_on=False)

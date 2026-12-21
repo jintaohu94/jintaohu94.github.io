@@ -1,5 +1,5 @@
 function ode10_stepsize(outDir)
-% 10  步长的选取与数值解的稳定性
+% 步长的选择与数值稳定性
 % 直接运行即可。可以传入目录来指定 PNG 和 CSV 的保存位置。
 if nargin < 1
     outDir = fullfile(fileparts(mfilename('fullpath')),'output','10');
@@ -23,40 +23,28 @@ writetable(T,fullfile(outDir,'ode10_stepsize.csv'));
 
 % 输出插图
 x = linspace(0,3,601);
-fig = new_figure();
-ax = panel(fig,[0.119 0.595 0.345 0.31],'t','u', ...
-    [0 0.5 1 1.5],[0 0.5 1],9,false);
-title(ax,'h = 0.05','FontWeight','normal','FontSize',10.5);
-[t,U,~] = solve(60);
-keep = t<=1.5;
-plot(ax,x,exp(-10*x),'-','Color','#0000FF','LineWidth',1.1);
-plot(ax,t(keep),U(keep,1),'--+','Color','#FF0000','LineWidth',1.05, ...
-    'MarkerSize',4.5,'Clipping','off');
-ax = panel(fig,[0.595 0.595 0.345 0.31],'t','u', ...
-    [0 0.5 1 1.5],[-0.5 0 0.5 1],9,false);
-title(ax,'h = 0.15','FontWeight','normal','FontSize',10.5);
-[t,U,~] = solve(20);
-keep = t<=1.5;
-plot(ax,x,exp(-10*x),'-','Color','#0000FF','LineWidth',1.1);
-plot(ax,t(keep),U(keep,1),'--+','Color','#FF0000','LineWidth',1.05, ...
-    'MarkerSize',4.5,'Clipping','off');
-ax = panel(fig,[0.119 0.123 0.345 0.31],'t','u', ...
-    [0 1 2 3],[-1 0 1],9,false);
-title(ax,'h = 0.20','FontWeight','normal','FontSize',10.5);
-[t,U,~] = solve(15);
-keep = t<=3;
-plot(ax,x,exp(-10*x),'-','Color','#0000FF','LineWidth',1.1);
-plot(ax,t(keep),U(keep,1),'--+','Color','#FF0000','LineWidth',1.05, ...
-    'MarkerSize',4.5,'Clipping','off');
-ax = panel(fig,[0.595 0.123 0.345 0.31],'t','u', ...
-    [0 1 2 3],[-100 -50 0 50 100 150],9,false);
-title(ax,'h = 0.25','FontWeight','normal','FontSize',10.5);
-[t,U,~] = solve(12);
-keep = t<=3;
-plot(ax,x,exp(-10*x),'-','Color','#0000FF','LineWidth',1.1);
-plot(ax,t(keep),U(keep,1),'--+','Color','#FF0000','LineWidth',1.05, ...
-    'MarkerSize',4.5,'Clipping','off');
-save_plot(fig,outDir,'steps');
+% 用放大因子区分正衰减、交替衰减、等幅振荡和发散。
+counts = [60 20 15 12];
+right = [1.5 1.5 3 3];
+ys = {0:0.25:1, -0.5:0.25:1, -1:0.5:1, -100:50:150};
+for j = 1:numel(counts)
+    N = counts(j);
+    [t,U,~] = solve(N);
+    h = 3/N;
+    keep = t<=right(j);
+    fig = new_figure();
+    ax = panel(fig,[0.16 0.245 0.78 0.645],'t','u',linspace(0,right(j),7),ys{j},11,false);
+    title(ax,sprintf('Euler, h = %.2f',h),'FontWeight','normal','FontSize',14);
+    plot(ax,x,exp(-10*x),'-','Color','#0000FF','LineWidth',1.25);
+    plot(ax,t(keep),U(keep,1),'--+','Color','#FF0000','LineWidth',1.2, ...
+        'MarkerSize',6.5,'Clipping','off');
+    lg = legend(ax,{'Exact','Euler'},'FontName','Times New Roman','NumColumns',2, ...
+        'FontSize',10.5,'Box','off','AutoUpdate','off');
+    lg.Units = 'normalized';
+    lg.Position(1:2) = [0.55-lg.Position(3)/2 0.025];
+    save_plot(fig,outDir,strrep(sprintf('step-%.2f',h),'.','-'));
+end
+
 [t,U,~] = solve(12);
 fig = new_figure();
 ax = panel(fig,[0.15 0.155 0.79 0.77],'t','u', ...
@@ -68,7 +56,7 @@ plot(ax,t,U(:,3),'-.s','Color','#00735F','LineWidth',1.2, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
 plot(ax,t,U(:,4),':d','Color','#783C9C','LineWidth',1.25, ...
     'MarkerFaceColor','w','MarkerSize',5.5,'Clipping','off');
-legend(ax,{'Exact','Backward Euler','Trapezoidal','RK4'},'Location','northeast', ...
+legend(ax,{'Exact','Backward Euler','Trapezoidal','RK4'},'FontName','Times New Roman','Location','northeast', ...
     'FontSize',10,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 save_plot(fig,outDir,'comparison');
 end
@@ -90,12 +78,14 @@ end
 
 function fig = new_figure()
 % 4:3 画布，印刷尺寸与 600 dpi 输出配套
-fig = figure('Color','w','Tag','ODElesson','Units','pixels','Position',[80 80 560 420], ...
+fig = figure('Color','w','Tag','ODElesson', ...
+    'DefaultAxesFontName','Times New Roman','DefaultTextFontName','Times New Roman', ...
+    'Units','pixels','Position',[80 80 560 420], ...
     'PaperUnits','inches','PaperPosition',[0 0 35/6 35/8]);
 end
 
 function ax = panel(fig,pos,xname,yname,xs,ys,fs,showGrid)
-ax = axes('Parent',fig,'Position',pos,'FontName','Arial','FontSize',fs, ...
+ax = axes('Parent',fig,'Position',pos,'FontName','Times New Roman','FontSize',fs, ...
     'TickDir','in','Box','on','LineWidth',0.65,'XColor',[0.12 0.12 0.12], ...
     'YColor',[0.12 0.12 0.12],'GridAlpha',0.15,'Layer','top');
 hold(ax,'on');

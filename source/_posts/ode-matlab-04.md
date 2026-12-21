@@ -1,7 +1,7 @@
 ---
-title: MATLAB 04 · 非线性常微分方程的数值求解
+title: 用 Newton 迭代求解非线性初值问题（MATLAB）
 date: 2026-12-21 17:42:08
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 MATLAB 在后退 Euler 的每一个时间步内求解非线性方程，检验 Newton 迭代的精度和代价。
 categories: Note
 tags:
@@ -99,9 +99,9 @@ disp(data)
 
 [t,u,ue] = solve(20);
 x = linspace(0,1,501);
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.135 0.14 0.8 0.785],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',12);
+    'FontName','Times New Roman','FontSize',12);
 hold on
 xticks([0 0.2 0.4 0.6 0.8 1]); yticks([1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8]);
 axis([0 1 1 1.8])
@@ -110,7 +110,7 @@ ylabel('u','Rotation',0,'FontSize',14,'VerticalAlignment','middle');
 plot(ax,x,sqrt(1+2*x),'-','Color','#0000FF','LineWidth',1.18);
 plot(ax,t,u,'+','Color','#FF0000','LineWidth',1.33, ...
     'MarkerSize',7,'Clipping','off');
-legend(ax,{'Exact','Numerical'},'Location','northwest', ...
+legend(ax,{'Exact','Numerical'},'FontName','Times New Roman','Location','northwest', ...
     'FontSize',11,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,u,ue,it,gap] = solve(N)

@@ -1,7 +1,7 @@
 ---
-title: Python 08 · Adams 预估校正方法
+title: Adams 预估校正法的误差（Python）
 date: 2026-12-21 17:42:17
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 实现四阶 Adams 预估校正法，比较校正次数对离散方程求解精度和整体误差的影响。
 categories: Note
 tags:
@@ -138,22 +138,29 @@ p[1:] = np.log2(E[:-1, 1]/E[1:, 1])
 data = np.column_stack((Ns, E, D, p))
 print(data)
 
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
-ax.tick_params(direction='in', top=True, right=True, labelsize=11)
-ax.set(xticks=[0, 1, 2, 3], yticks=[-14, -12, -10, -8, -6, -4, -2])
-ax.set(xlim=(0, 3), ylim=(-14, -2))
-ax.set_xlabel('Number of corrections', fontsize=13)
-ax.set_ylabel('$log_{10}$ Difference', fontsize=13)
-ax.grid(True, color='#dddddd', lw=0.6)
-ax.plot(range(4), np.log10(D[0]), '-o', color='#FF0000', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.plot(range(4), np.log10(D[1]), '--s', color='#0000FF', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.plot(range(4), np.log10(D[2]), '-.d', color='#00735F', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.legend(['N = 8', 'N = 16', 'N = 32'], fancybox=False, framealpha=1, loc='upper right', fontsize=10)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+    'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+    'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+    'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+    'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=11)
+    ax.set(xticks=[0, 1, 2, 3], yticks=[-14, -12, -10, -8, -6, -4, -2])
+    ax.set(xlim=(0, 3), ylim=(-14, -2))
+    ax.set_xlabel('Number of corrections', fontsize=13)
+    ax.set_ylabel(r'$\log_{10}$ Difference', fontsize=13)
+    ax.grid(True, color='#dddddd', lw=0.6)
+    ax.plot(range(4), np.log10(D[0]), '-o', color='#FF0000', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(range(4), np.log10(D[1]), '--s', color='#0000FF', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(range(4), np.log10(D[2]), '-.d', color='#00735F', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.legend(['N = 8', 'N = 16', 'N = 32'], fancybox=False, framealpha=1, loc='upper right', fontsize=10)
+    plt.show()
 ```
 
 ## 输出结果

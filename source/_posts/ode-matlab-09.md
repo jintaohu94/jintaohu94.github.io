@@ -1,7 +1,7 @@
 ---
-title: MATLAB 09 · 常用数值方法绝对稳定域的绘制
+title: 六种单步法的绝对稳定域（MATLAB）
 date: 2026-12-21 17:42:18
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 在 MATLAB 中构造复平面网格，画出六种方法的绝对稳定域，沿负实轴读出步长限制。
 categories: Note
 tags:
@@ -79,26 +79,27 @@ for j = 1:6
 end
 disp(data)
 
-fig = figure('Color','w');
 x = linspace(-4,4,501);
 [X,Y] = meshgrid(x,x);
 Z = X + 1i*Y;
 methods = {'Euler','Backward Euler','Improved Euler','Trapezoidal','RK4','Gauss'};
-colormap(fig,[1 1 1; 0.80 0.88 1]);
 for j = 1:6
     [P,Q] = factors(Z,j);
     F = abs(P)-abs(Q);
-    ax = subplot(2,3,j);
+    fig = figure('Color','w','DefaultTextFontName','Times New Roman');
+    colormap(fig,[1 1 1; 0.80 0.88 1]);
+    ax = axes('Parent',fig,'Position',[0.25 0.16 0.54 0.72]);
     hold(ax,'on'); box(ax,'on');
-    set(ax,'FontName','Arial','FontSize',8,'TickDir','in')
-    xlabel('Re(z)'); ylabel('Im(z)');
+    set(ax,'FontName','Times New Roman','FontSize',11,'TickDir','in')
+    xlabel('Re(z)','FontSize',13); ylabel('Im(z)','FontSize',13);
     imagesc(ax,x,x,double(F<=0 & Q~=0),[0 1]);
     set(ax,'YDir','normal');
     axis(ax,[-4 4 -4 4]); axis(ax,'square');
+    xticks(-4:4); yticks(-4:4);
     xline(ax,0,':','Color','#777777','LineWidth',0.8);
     yline(ax,0,':','Color','#777777','LineWidth',0.8);
     contour(ax,X,Y,F,[0 0],'LineColor','#0000FF','LineWidth',1.15);
-    title(ax,methods{j},'FontSize',10,'FontWeight','normal');
+    title(ax,methods{j},'FontSize',14,'FontWeight','normal');
 end
 
 function [P,Q] = factors(z,j)
@@ -127,15 +128,43 @@ end
 
 ### 复平面上的绝对稳定域
 
-![六种单步法在复平面上的绝对稳定域](/images/ode/matlab/09/regions.png)
+浅蓝色表示 $|R(z)|\leqslant1$ 的区域，蓝线表示边界。各图取相同的横纵坐标范围，便于比较。对于无界的稳定域，着色部分还会向图框外延伸。
 
-浅蓝色是稳定区域。读图时可以先找三个容易核对的位置。
+#### 显式 Euler 方法
 
-- 显式 Euler 的圆盘在实轴上经过 $-2$ 和 $0$。
-- 后退 Euler 满足 $|1-z|\geqslant1$。图中以 $1$ 为圆心的白色开圆盘是被排除的区域。
-- 梯形公式满足 $|1+z/2|\leqslant|1-z/2|$。两边平方并相减，即得 $\operatorname{Re}z\leqslant0$。
+![显式 Euler 方法的稳定域是以负一为圆心的单位圆盘](/images/ode/matlab/09/region-euler.png)
 
-若稳定域包含整个左半平面，就称该方法为 A-稳定的。后退 Euler、梯形公式和两级 Gauss 方法都具有这一性质。图只截取了有限的窗口，超出边框的稳定区域仍会继续延伸。
+由 $|1+z|\leqslant1$ 可知，稳定域是以 $-1$ 为圆心、半径为 $1$ 的闭圆盘。圆周与实轴交于 $-2$ 和 $0$。
+
+#### 后退 Euler 方法
+
+![后退 Euler 方法的稳定域位于白色开圆盘之外](/images/ode/matlab/09/region-backward-euler.png)
+
+稳定条件变成 $|1-z|\geqslant1$。图中以 $1$ 为圆心的白色开圆盘被排除，圆周及其外部都属于稳定域。
+
+#### 改进 Euler 方法
+
+![改进 Euler 方法的绝对稳定域](/images/ode/matlab/09/region-improved-euler.png)
+
+沿实轴观察，稳定区间仍为 $[-2,0]$。沿直线 $\operatorname{Re}(z)=-1$ 观察，边界与这条直线相交于 $-1\pm\sqrt{3}\,\mathrm{i}$，比显式 Euler 方法向上下各伸出一截。
+
+#### 梯形公式
+
+![梯形公式的稳定域覆盖闭左半平面](/images/ode/matlab/09/region-trapezoidal.png)
+
+梯形公式的稳定条件为 $|1+z/2|\leqslant|1-z/2|$。两边平方并相减，即得 $\operatorname{Re}(z)\leqslant0$，边界恰好是虚轴。
+
+#### 经典四阶 Runge-Kutta 方法
+
+![经典 RK4 的绝对稳定域及其与负实轴的交点](/images/ode/matlab/09/region-rk4.png)
+
+经典 RK4 的稳定域沿负实轴越过了 $-2$，左端点约为 $-2.785294$。下面用放大因子核对这个交点。
+
+#### 两级 Gauss 方法
+
+![两级 Gauss 方法的稳定域覆盖闭左半平面](/images/ode/matlab/09/region-gauss.png)
+
+若稳定域包含整个左半平面，就称该方法为 A-稳定的。后退 Euler、梯形公式和两级 Gauss 方法都具有这一性质。
 
 以两级 Gauss 方法为例，记 $P=1+z/2+z^2/12$，$Q=1-z/2+z^2/12$。展开模的平方可得
 
@@ -143,7 +172,7 @@ $$
 |Q|^2-|P|^2=-2\operatorname{Re}(z)\left(1+\frac{|z|^2}{12}\right).
 $$
 
-因而当 $\operatorname{Re}(z)<0$ 时，$|Q|>|P|$，分母不会为零，且 $|R(z)|<1$。这也解释了为什么最后一幅图的着色区域恰好是左半平面。
+因而当 $\operatorname{Re}(z)<0$ 时，$|Q|>|P|$，分母不会为零，且 $|R(z)|<1$。当 $\operatorname{Re}(z)=0$ 时，$|R(z)|=1$。这就解释了两级 Gauss 方法的着色范围。
 
 ### 负实轴上的稳定区间
 
@@ -160,9 +189,11 @@ $$
 | -1 | 0.00000 | 0.50000 | 0.50000 | 0.33333 | 0.37500 | 0.36842 |
 | 0 | 1.00000 | 1.00000 | 1.00000 | 1.00000 | 1.00000 | 1.00000 |
 
-![显式和隐式方法沿负实轴的放大因子模](/images/ode/matlab/09/axis.png)
+#### 显式方法的步长限制
 
-上图是三个显式方法，下图是三个隐式方法。水平虚线表示 $|R(z)|=1$。显式 Euler 和改进 Euler 在负实轴上的稳定区间都是 $[-2,0]$，在复平面上的稳定域形状却不同。
+![显式 Euler、改进 Euler 与经典 RK4 在负实轴上的放大因子模](/images/ode/matlab/09/axis-explicit.png)
+
+水平虚线标出 $|R(z)|=1$。显式 Euler 和改进 Euler 在负实轴上的稳定区间都是 $[-2,0]$，在复平面上的稳定域形状却不同。
 
 对于经典 RK4，$z=-2.8$ 时 $|R(z)|=1.0224$，$z=-2.75$ 时约为 $0.9481$。在这两点之间，边界点满足
 
@@ -170,7 +201,13 @@ $$
 1+\frac z2+\frac{z^2}{6}+\frac{z^3}{24}=0,
 $$
 
-这是由 $R(z)=1$ 消去根 $z=0$ 得到的。求得左端点约为 $-2.785294$。因此对 $\lambda=-10$，若要求数值解衰减，经典 RK4 的步长上界约为 $0.278529$（取严格小于上界的步长），显式 Euler 应取 $0<h<0.2$。下一节直接计算数值解来检验这两个界限。
+这是由 $R(z)=1$ 消去根 $z=0$ 得到的。求得左端点约为 $-2.785294$。因此对 $\lambda=-10$，若要求数值解衰减，经典 RK4 的步长上界约为 $0.278529$（取严格小于上界的步长），显式 Euler 应取 $0<h<0.2$。
+
+#### 隐式方法在负实轴上的表现
+
+![后退 Euler、梯形公式与两级 Gauss 方法在负实轴上的放大因子模](/images/ode/matlab/09/axis-implicit.png)
+
+对这三种方法，$z<0$ 时的曲线都在 $|R(z)|=1$ 的虚线下方。取 $z=-2$ 时，梯形公式的放大因子恰好为零。换成 $z=-4$，它的模又增大到 $1/3$。因此，即使步长满足稳定性要求，数值解的衰减速度也可能与真解相差很大。
 
 ## 参考书目
 

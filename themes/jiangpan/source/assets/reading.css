@@ -54,6 +54,12 @@
 .crumb .icon { opacity:.7; }
 .crumb a:last-child { color:var(--accent); }
 .article-head h1 { margin: 17px 0 15px; }
+.lesson-label { display:inline-block; white-space:nowrap; font-size:.72em; color:var(--accent); }
+.article-head h1:has(.lesson-label), .reader-grid:has(.lesson-label) .course-list a { text-wrap:balance; }
+.post:has(.lesson-label) .prose p { text-wrap:pretty; }
+@media (min-width:850px) {
+  .article-head h1:has(.lesson-label) { font-size:clamp(28px,2.6vw,36px); }
+}
 .article-head .meta { column-gap: 15px; row-gap: 6px; font-size:14px; }
 .prose { font-size:17px; line-height:2; color:var(--ink); overflow-wrap:anywhere; }
 .prose > * { margin: 1.2em 0; }
@@ -97,10 +103,9 @@
 @media (max-width:600px) {
   .narrow:has(.lab-index) h1 { font-size:clamp(20px,6.3vw,30px); }
   .prose .lab-index h2 { font-size:clamp(19px,5.7vw,23px); }
-  .lab-index h2 small, .lesson-label { display:block; font:600 14px/1.7 var(--body); color:var(--accent); margin-bottom:4px; }
-  .lesson-label span, .article-head:has(.lesson-label) .meta i { display:none; }
+  .lesson-label { display:block; font:600 15px/1.7 var(--body); margin-top:5px; }
+  .article-head:has(.lesson-label) .meta i { display:none; }
   .article-head:has(.lesson-label) .meta { column-gap:12px; }
-  .article-head:has(.lesson-label) h1 { text-wrap:balance; }
   .prose .lab-index table, .lab-index tbody { display:block; }
   .lab-index tr { display:grid; grid-template-columns:1fr 1fr; gap:9px 12px; padding:15px 0; border-top:1px solid var(--line); }
   .prose .lab-index td { border:0; padding:0; width:auto; }

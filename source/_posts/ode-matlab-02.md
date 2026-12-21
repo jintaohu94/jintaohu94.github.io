@@ -1,7 +1,7 @@
 ---
-title: MATLAB 02 · 数值解的误差与收敛阶
+title: 网格加密与收敛阶估计（MATLAB）
 date: 2026-12-21 17:42:04
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 MATLAB 加密网格，从最大节点误差和双对数图判断四种方法的收敛阶。
 categories: Note
 tags:
@@ -52,7 +52,7 @@ $$
 (1+h)u_{n+1}=u_n+h(t_{n+1}^2+t_{n+1}).
 $$
 
-先计算右端点 $b=t_{n+1}$ 处的 $g(b)=b^2+b$，再除以 $1+h$。这样每步只需一次除法。其余三列与第一节相同。
+先计算右端点 $b=t_{n+1}$ 处的 $g(b)=b^2+b$，再除以 $1+h$。这样每步只需一次除法。其余三列沿用《Euler 方法与梯形公式》中的算法。
 
 ## 由误差估计收敛阶
 
@@ -90,14 +90,14 @@ p = [nan(1,size(E,2)); log(E(1:end-1,:)./E(2:end,:))./log(Ns(2:end)./Ns(1:end-1)
 data = [Ns E p];
 disp(data)
 
-figure('Color','w');
+figure('Color','w','DefaultTextFontName','Times New Roman');
 ax = axes('Position',[0.15 0.155 0.79 0.77],'Box','on','TickDir','in', ...
-    'FontName','Arial','FontSize',11);
+    'FontName','Times New Roman','FontSize',11);
 hold on
 xticks([1 1.3 1.6 1.9 2.2 2.5 2.8]); yticks([-7 -6 -5 -4 -3 -2 -1]);
 axis([1 2.8 -7 -1])
 xlabel('log_{10} N','FontSize',13);
-ylabel('log_{10} Error','FontSize',13);
+ylabel('log_{10} E_N','FontSize',13);
 grid on
 plot(ax,log10(Ns),log10(E(:,1)),'-o','Color','#0000FF','LineWidth',1.15, ...
     'MarkerFaceColor','w','MarkerSize',6.5,'Clipping','off');
@@ -107,7 +107,7 @@ plot(ax,log10(Ns),log10(E(:,3)),'-.d','Color','#00735F','LineWidth',1.15, ...
     'MarkerFaceColor','w','MarkerSize',6.5,'Clipping','off');
 plot(ax,log10(Ns),log10(E(:,4)),':^','Color','#783C9C','LineWidth',1.15, ...
     'MarkerFaceColor','w','MarkerSize',6.5,'Clipping','off');
-legend(ax,{'Euler','Backward Euler','Trapezoidal','Improved Euler'},'Location','southwest', ...
+legend(ax,{'Euler','Backward Euler','Trapezoidal','Improved Euler'},'FontName','Times New Roman','Location','southwest', ...
     'FontSize',10,'EdgeColor','#454545','LineWidth',0.6,'AutoUpdate','off');
 
 function [t,U,ue] = solve(N)

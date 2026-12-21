@@ -1,7 +1,7 @@
 ---
-title: Python 10 · 步长的选取与数值解的稳定性
+title: 步长的选择与数值稳定性（Python）
 date: 2026-12-21 17:42:21
-updated: 2026-12-21 18:15:51
+updated: 2026-12-21 21:27:51
 description: 用 Python 求解衰减方程，观察步长变化引起的单调衰减、交替振荡和数值发散。
 categories: Note
 tags:
@@ -98,31 +98,60 @@ print(data)
 
 x = np.linspace(0, 3, 601)
 t, U, _ = solve(12)
-fig = plt.figure(figsize=(35/6, 35/8))
-ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
-ax.tick_params(direction='in', top=True, right=True, labelsize=11)
-ax.set(xticks=[0, 0.5, 1, 1.5, 2, 2.5, 3], yticks=[-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1])
-ax.set(xlim=(0, 3), ylim=(-0.2, 1))
-ax.set_xlabel('t', fontsize=13)
-ax.set_ylabel('u', fontsize=13, rotation=0, labelpad=11, va='center')
-ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.2)
-ax.plot(t, U[:, 1], '--+', color='#FF0000', lw=1.25,
-        ms=7, mew=1.25, clip_on=False)
-ax.plot(t, U[:, 2], '-.s', color='#00735F', lw=1.2,
-        mfc='white', ms=5.5, mew=1.2, clip_on=False)
-ax.plot(t, U[:, 3], ':d', color='#783C9C', lw=1.25,
-        mfc='white', ms=5.5, mew=1.25, clip_on=False)
-ax.legend(['Exact', 'Backward Euler', 'Trapezoidal', 'RK4'], fancybox=False, framealpha=1, loc='upper right', fontsize=10)
-plt.show()
+with plt.rc_context({
+    'font.family': 'Times New Roman',
+}):
+    fig = plt.figure(figsize=(35/6, 35/8))
+    ax = fig.add_axes([0.15, 0.155, 0.79, 0.77])
+    ax.tick_params(direction='in', top=True, right=True, labelsize=11)
+    ax.set(xticks=[0, 0.5, 1, 1.5, 2, 2.5, 3], yticks=[-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1])
+    ax.set(xlim=(0, 3), ylim=(-0.2, 1))
+    ax.set_xlabel('t', fontsize=13)
+    ax.set_ylabel('u', fontsize=13, rotation=0, labelpad=11, va='center')
+    ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.2)
+    ax.plot(t, U[:, 1], '--+', color='#FF0000', lw=1.25,
+            ms=7, mew=1.25, clip_on=False)
+    ax.plot(t, U[:, 2], '-.s', color='#00735F', lw=1.2,
+            mfc='white', ms=5.5, mew=1.2, clip_on=False)
+    ax.plot(t, U[:, 3], ':d', color='#783C9C', lw=1.25,
+            mfc='white', ms=5.5, mew=1.25, clip_on=False)
+    ax.legend(['Exact', 'Backward Euler', 'Trapezoidal', 'RK4'], fancybox=False, framealpha=1, loc='upper right', fontsize=10)
+    plt.show()
 ```
 
 ## 输出结果
 
 ### 改变 Euler 方法的步长
 
-![显式 Euler 方法在四个步长下的数值解](/images/ode/python/10/steps.png)
+蓝线为真解，红色加号为显式 Euler 方法的数值解。每走一步，数值解都乘以 $R=1-10h$。观察 $R$ 的符号和绝对值，就能判断曲线是否穿过零线、振幅是否衰减。
 
-蓝线为真解，红色加号为显式 Euler 数值解。上排把横轴截到 $t=1.5$，便于看清开始几步。下排画到 $t=3$，纵坐标范围随振幅调整。
+#### 步长 0.05，保持正值并衰减
+
+![步长为 0.05 时显式 Euler 数值解从正侧趋近零](/images/ode/python/10/step-0-05.png)
+
+此时 $R=0.5$。数值解每走一步减半，始终为正。为看清前几步，图中只画到 $t=1.5$。
+
+#### 步长 0.15，交替衰减
+
+![步长为 0.15 时显式 Euler 数值解正负交替并逐渐衰减](/images/ode/python/10/step-0-15.png)
+
+此时 $R=-0.5$。振幅仍然每步减半，但符号随步数交替变化。对照同样长的时间区间 $[0,1.5]$，还能看出步长变大以后到达同一时刻所需的步数减少了。
+
+#### 步长 0.20，等幅振荡
+
+![步长为 0.20 时显式 Euler 数值解在正一和负一之间振荡](/images/ode/python/10/step-0-20.png)
+
+此时 $R=-1$，恰好落在稳定区间的端点。数值解在 $1$ 和 $-1$ 之间来回跳动，到 $t=3$ 时振幅仍为 $1$。
+
+#### 步长 0.25，振幅持续增大
+
+![步长为 0.25 时显式 Euler 数值解振荡发散](/images/ode/python/10/step-0-25.png)
+
+此时 $R=-1.5$，每一步的振幅都会变为上一步的 $1.5$ 倍。图中仍画到 $t=3$，纵轴范围已经明显扩大。
+
+#### 各步长下的终点值
+
+下表统一比较 $t=3$ 时的数值解，并补充了 $h=0.30$ 的结果。
 
 | $N$ | $h$ | $z$ | Euler 放大因子 | Euler 终值 |
 |---:|---:|---:|---:|---:|
@@ -132,13 +161,11 @@ plt.show()
 | 12 | 0.25 | -2.5 | -1.5 | 1.29746e+02 |
 | 10 | 0.30 | -3 | -2 | 1.02400e+03 |
 
-前两行最容易比较。$h=0.05$ 和 $h=0.15$ 的放大因子分别为 $0.5$ 和 $-0.5$。按步数看，振幅每步都减半。按实际时间看，达到同一时刻所走的步数不同，而且后一条曲线会穿过零线。
-
 取 $h=0.25$，到 $t=3$ 正好走了 12 步，故 $u_{12}=(-1.5)^{12}\approx129.7463$。真解此时仅为 $e^{-30}\approx9.36\times10^{-14}$。
 
 ### 固定步长，改换数值方法
 
-同样取 $h=0.25$，$z=-2.5$。将已经发散的显式 Euler 单独留在上图，另外三种方法放到同一个坐标系中比较。
+同样取 $h=0.25$，$z=-2.5$。显式 Euler 的数值解已经发散。把另外三种方法与真解画在同一个坐标系中，可以看清它们在最初几步的差别。
 
 ![步长为 0.25 时三种稳定方法的数值解与精确解](/images/ode/python/10/comparison.png)
 

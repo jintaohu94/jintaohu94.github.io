@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>数值解的误差与收敛阶</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" role="img"><title>网格加密与收敛阶估计</title>
 <rect width="390" height="248" fill="#f3e4cf"/>
 <path d="M50 44H340 M50 84H340 M50 124H340 M50 164H340 M50 204H340 M50 44V204 M108 44V204 M166 44V204 M224 44V204 M282 44V204 M340 44V204" stroke="#9d7549" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
 <path d="M50.00 44.00 L108.00 56.00 L166.00 68.00 L224.00 80.00 L282.00 92.00 L340.00 104.00" stroke="#246477" stroke-width="3.7" fill="none" stroke-linejoin="round" stroke-linecap="round" />

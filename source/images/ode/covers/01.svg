@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248">
+ <title>Euler 方法与梯形公式</title>
  <rect width="390" height="248" fill="#f3e4cf"/>
  <g stroke="#9d7549" stroke-width="1" opacity=".38" fill="none"><path d="M54 44h293M54 84h293M54 124h293M54 164h293M54 204h293M54 44v160m60-160v160m60-160v160m60-160v160m60-160v160"/></g>
  <path d="M54 204Q228 201 348 35" stroke="#246477" fill="none" stroke-width="5"/>

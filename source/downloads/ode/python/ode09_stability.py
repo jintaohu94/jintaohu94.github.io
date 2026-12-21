@@ -1,4 +1,4 @@
-"""09  常用数值方法绝对稳定域的绘制。直接运行可在 output/09 中查看图片和数据。"""
+"""六种单步法的绝对稳定域。直接运行可在 output/09 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -43,49 +43,52 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
         'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
     })
-    fig = new_figure()
     x = np.linspace(-4, 4, 501)
     X, Y = np.meshgrid(x, x)
     Z = X + 1j*Y
     methods = ['Euler', 'Backward Euler', 'Improved Euler', 'Trapezoidal', 'RK4', 'Gauss']
+    files = ['euler', 'backward-euler', 'improved-euler', 'trapezoidal', 'rk4', 'gauss']
     for j, method in enumerate(methods, 1):
         P, Q = factors(Z, j)
         F = np.abs(P)-np.abs(Q)
-        left = 0.083 + 0.319*((j-1) % 3)
-        bot = 0.59 - 0.46*((j-1)//3)
-        ticks = range(-4, 5, 2)
-        ax = panel(fig, [left, bot, 0.24, 0.32], 'Re(z)', 'Im(z)', ticks, ticks, 8, False)
+        fig = new_figure()
+        ticks = np.arange(-4, 5, 1)
+        ax = panel(fig, [0.25, 0.16, 0.54, 0.72], 'Re(z)', 'Im(z)', ticks, ticks, 11, False)
         inside = (F <= 0) & (Q != 0)
         ax.contourf(X, Y, inside.astype(float), [0.5, 1.5], colors=['#cce0ff'])
         ax.set_aspect('equal')
-        ax.axvline(0, ls=':', color='#898989', lw=0.75)
-        ax.axhline(0, ls=':', color='#898989', lw=0.75)
-        ax.contour(X, Y, F, [0], colors=['#0000FF'], linewidths=1.15)
-        ax.set_title(method, fontsize=10)
-    save_plot(fig, out_dir, 'regions')
+        ax.axvline(0, ls=':', color='#777777', lw=0.8)
+        ax.axhline(0, ls=':', color='#777777', lw=0.8)
+        ax.contour(X, Y, F, [0], colors=['#0000FF'], linewidths=1.3)
+        ax.set_title(method, fontsize=14, pad=7)
+        save_plot(fig, out_dir, 'region-' + files[j-1])
 
-    fig = new_figure()
     x = np.linspace(-4, 0, 801)
     styles = ['-', '--', '-.']
     colors = ['#0000FF', '#FF0000', '#00735F']
-    for i in range(2):
-        ys = range(6) if i == 0 else [0, 0.3, 0.6, 0.9, 1.2]
-        bot = [0.59, 0.13][i]
-        ax = panel(fig, [0.14, bot, 0.80, 0.34], 'z', '|R(z)|',
-                   np.linspace(-4, 0, 9), ys, 9.5, True)
+    for i, group in enumerate(['explicit', 'implicit']):
+        fig = new_figure()
+        ys = np.arange(6) if i == 0 else [0, 0.3, 0.6, 0.9, 1.2]
+        ax = panel(fig, [0.15, 0.155, 0.79, 0.735], 'z', '|R(z)|',
+                   np.linspace(-4, 0, 9), ys, 11, True)
+        ax.set_title(group.capitalize() + ' methods', fontsize=14, pad=7)
         for k, j in enumerate(range(i+1, 7, 2)):
             P, Q = factors(x, j)
-            ax.plot(x, np.abs(P/Q), styles[k], color=colors[k], lw=1.3, label=methods[j-1])
-        ax.legend(loc=['upper right', 'center left'][i], fontsize=8)
+            ax.plot(x, np.abs(P/Q), styles[k], color=colors[k], lw=1.4, label=methods[j-1])
+        ax.legend(loc=['upper right', 'center left'][i], fontsize=10.5)
         ax.axhline(1, ls=':', color='black', lw=0.9)
-    save_plot(fig, out_dir, 'axis')
+        save_plot(fig, out_dir, 'axis-' + group)
 
 
 def new_figure():

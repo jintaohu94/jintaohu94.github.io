@@ -1,4 +1,4 @@
-"""10  步长的选取与数值解的稳定性。直接运行可在 output/10 中查看图片和数据。"""
+"""步长的选择与数值稳定性。直接运行可在 output/10 中查看图片和数据。"""
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -41,48 +41,40 @@ def main(out_dir=None):
 
     # 输出插图
     plt.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
-        'mathtext.default': 'regular', 'axes.linewidth': 0.65,
+        'font.family': 'Times New Roman',
+        'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+        'mathtext.rm': 'Times New Roman', 'mathtext.it': 'Times New Roman:italic',
+        'mathtext.bf': 'Times New Roman:bold', 'mathtext.cal': 'Times New Roman',
+        'mathtext.sf': 'Times New Roman', 'mathtext.tt': 'Times New Roman',
+        'axes.linewidth': 0.65,
         'axes.edgecolor': '#262626', 'axes.labelcolor': '#202020',
         'xtick.color': '#202020', 'ytick.color': '#202020',
         'legend.fancybox': False, 'legend.framealpha': 1.0, 'legend.edgecolor': '#454545',
         'legend.fontsize': 10, 'legend.borderpad': 0.32, 'legend.labelspacing': 0.3,
     })
     x = np.linspace(0, 3, 601)
-    fig = new_figure()
-    ax = panel(fig, [0.119, 0.595, 0.345, 0.31], 't', 'u',
-               [0, 0.5, 1, 1.5], [0, 0.5, 1], 9, False)
-    ax.set_title('h = 0.05', fontsize=10.5, pad=5)
-    t, U, _ = solve(60)
-    keep = t <= 1.5
-    ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.1)
-    ax.plot(t[keep], U[keep, 0], '--+', color='#FF0000', lw=1.05,
-            ms=4.5, mew=1.05, clip_on=False)
-    ax = panel(fig, [0.595, 0.595, 0.345, 0.31], 't', 'u',
-               [0, 0.5, 1, 1.5], [-0.5, 0, 0.5, 1], 9, False)
-    ax.set_title('h = 0.15', fontsize=10.5, pad=5)
-    t, U, _ = solve(20)
-    keep = t <= 1.5
-    ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.1)
-    ax.plot(t[keep], U[keep, 0], '--+', color='#FF0000', lw=1.05,
-            ms=4.5, mew=1.05, clip_on=False)
-    ax = panel(fig, [0.119, 0.123, 0.345, 0.31], 't', 'u',
-               [0, 1, 2, 3], [-1, 0, 1], 9, False)
-    ax.set_title('h = 0.20', fontsize=10.5, pad=5)
-    t, U, _ = solve(15)
-    keep = t <= 3
-    ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.1)
-    ax.plot(t[keep], U[keep, 0], '--+', color='#FF0000', lw=1.05,
-            ms=4.5, mew=1.05, clip_on=False)
-    ax = panel(fig, [0.595, 0.123, 0.345, 0.31], 't', 'u',
-               [0, 1, 2, 3], [-100, -50, 0, 50, 100, 150], 9, False)
-    ax.set_title('h = 0.25', fontsize=10.5, pad=5)
-    t, U, _ = solve(12)
-    keep = t <= 3
-    ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.1)
-    ax.plot(t[keep], U[keep, 0], '--+', color='#FF0000', lw=1.05,
-            ms=4.5, mew=1.05, clip_on=False)
-    save_plot(fig, out_dir, 'steps')
+    # 用放大因子区分正衰减、交替衰减、等幅振荡和发散。
+    cases = [
+        (60, 1.5, [0, 0.25, 0.5, 0.75, 1]),
+        (20, 1.5, [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]),
+        (15, 3, [-1, -0.5, 0, 0.5, 1]),
+        (12, 3, [-100, -50, 0, 50, 100, 150]),
+    ]
+    for N, right, ys in cases:
+        t, U, _ = solve(N)
+        h = 3/N
+        keep = t <= right
+        fig = new_figure()
+        ax = panel(fig, [0.16, 0.245, 0.78, 0.645], 't', 'u',
+                   np.linspace(0, right, 7), ys, 11, False)
+        ax.set_title(f'Euler, h = {h:.2f}', fontsize=14, pad=7)
+        ax.plot(x, np.exp(-10*x), '-', color='#0000FF', lw=1.25)
+        ax.plot(t[keep], U[keep, 0], '--+', color='#FF0000', lw=1.2,
+                ms=6.5, mew=1.3, clip_on=False)
+        ax.legend(['Exact', 'Euler'], loc='lower center', bbox_to_anchor=(0.55, 0.006),
+                  bbox_transform=fig.transFigure, fontsize=10.5, ncol=2, frameon=False)
+        save_plot(fig, out_dir, f'step-{h:.2f}'.replace('.', '-'))
+
     t, U, _ = solve(12)
     fig = new_figure()
     ax = panel(fig, [0.15, 0.155, 0.79, 0.77], 't', 'u',
