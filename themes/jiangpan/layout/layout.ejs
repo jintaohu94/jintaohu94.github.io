@@ -48,7 +48,7 @@ const articles = post || ['archives','categories','tags','photos','notes'].inclu
       else document.documentElement.dataset.hue=document.documentElement.dataset.layout==='orbit'?'violet':'rose';
     } catch {}
   </script>
-  <% if(math){ %><link rel="stylesheet" href="/assets/katex/katex.min.css"><% } %>
+  <% if(math || post){ %><link rel="stylesheet" href="/assets/katex/katex.min.css"><% } %>
   <link rel="stylesheet" href="/assets/journal.css">
   <link rel="stylesheet" href="/assets/reading.css">
   <link rel="stylesheet" href="/assets/responsive.css">
@@ -58,8 +58,10 @@ const articles = post || ['archives','categories','tags','photos','notes'].inclu
   <link rel="stylesheet" href="/assets/edition.css">
   <% if(hero){ %><link rel="stylesheet" href="/assets/orbit.css"><% } %>
   <link rel="stylesheet" href="/assets/interaction.css">
+  <% if(post){ %><link rel="stylesheet" href="/assets/discussion.css"><% } %>
   <script defer src="/assets/journal.js"></script>
   <script defer src="/assets/interaction.js"></script>
+  <% if(post){ %><script defer src="/assets/discussion.js"></script><% } %>
   <% if(hero){ %><script defer src="/assets/orbit.js"></script><% } %>
   <% if(here==='guestbook'){ %><script defer src="/assets/guestbook.js"></script><% } %>
 </head>

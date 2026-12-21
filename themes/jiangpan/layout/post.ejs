@@ -5,7 +5,6 @@
    const course = group?.subject ? group : null;
    const position = course ? course.entries.findIndex(p=>p.path===page.path) : -1;
    const groupURL = group && '/notes/#' + encodeURIComponent(group.id);
-   const discussion = '/guestbook/?post=' + encodeURIComponent(page.title);
 %>
 <div class="reader-grid">
   <article class="post">
@@ -19,6 +18,7 @@
       <div class="meta">
         <time datetime="<%= date_stamp(page) %>"><%- icon('calendar',15) %> <%= date_stamp(page) %></time>
         <i></i><span><%- icon('clock',15) %> 约 <%= estimated_time(page) %> 分钟</span>
+        <i></i><a href="#discussion"><%- icon('message',15) %> 讨论</a>
         <% for (const tag of page.tags.toArray()) { %>
         <i></i><a href="<%= local_url(tag.path) %>"># <%= tag_label(tag.name) %></a>
         <% } %>
@@ -36,7 +36,7 @@
     <% } %>
     <div class="prose" id="article-body"><%- page.content %></div>
     <div class="post-end">
-      <a href="<%= discussion %>"><%- icon('message',18) %> 留言讨论</a>
+      <a href="#discussion"><%- icon('message',18) %> 参与讨论</a>
       <button type="button" class="only-js" id="copy-url"><%- icon('link',17) %> <span>复制链接</span></button>
     </div>
     <% if(course){ const before=course.entries[position-1], after=course.entries[position+1]; %>
@@ -50,6 +50,7 @@
       <% if(page.prev){ %><a href="<%= local_url(page.prev.path) %>" class="newer"><span>较新一篇 <%- icon('right',15) %></span><b><%= page.prev.title %></b></a><% } %>
     </nav>
     <% } %>
+    <%- partial('parts/discussion') %>
   </article>
   <aside class="reader-side">
     <div class="stick">

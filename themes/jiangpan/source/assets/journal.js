@@ -307,6 +307,7 @@
   copyCard?.addEventListener('click', () => copy($('#blog-card').textContent.trim(), $('span',copyCard)));
 
   const bar = $('#reading-progress');
+  const discussion = $('#discussion');
   const toTop = $('.to-top');
   const outline = $$('.outline a').map(link => ({ link, node:document.getElementById(decodeURIComponent(link.hash.slice(1))) })).filter(s => s.node);
   let pending = false;
@@ -316,7 +317,8 @@
     requestAnimationFrame(() => {
       toTop.hidden = window.scrollY < 600;
       if (bar) {
-        const total = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const end = discussion ? discussion.getBoundingClientRect().top + window.scrollY : doc.scrollHeight;
+        const total = Math.max(1, end - window.innerHeight);
         bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / total)) + ')';
         const active = outline.filter(e => e.node.getBoundingClientRect().top < 140).at(-1);
         for (const item of outline) {

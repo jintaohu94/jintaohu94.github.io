@@ -78,7 +78,9 @@ git push origin main
 | [渲染与索引](scripts/) | Markdown、KaTeX、站内搜索、Atom 与站点地图 |
 | [发布检查](tools/verify.cjs) | 保护[已公开的历史路径](tools/legacy-paths.json)和[页内书签](tools/legacy-anchors.json) |
 
-站内搜索按需读取本站生成的索引。文章讨论和友链申请进入同一个[留言板](source/guestbook/)，昵称可留空，发布后所有读者都能看到。请避免填写联系方式等隐私信息。
+站内搜索按需读取本站生成的索引。每篇文章末尾都有独立的「文章讨论」，可以匿名评论、回复或选填昵称。支持 Markdown、LaTeX 公式和发送前预览。行内公式可用 `$x^2$` 或 `\(x^2\)`，独立公式另起一行，用 `$$…$$` 或 `\[…\]` 包裹。请勿填写联系方式等隐私信息。
+
+新文章自动显示讨论区。原文章头部的 `comments: false` 仅属于旧版评论系统，现有讨论按文章的固定网址区分。更新旧文时请保留日期和文件名。原有留言和友链申请保留在[留言板](source/guestbook/)。用「管理留言」按编号隐藏或恢复评论和留言。
 
 [线上留言板](https://jintaohu94.github.io/guestbook/)、全站浏览量和红心由[独立的互动服务](interaction/README.md)保存。访客无需账号，点亮红心后可以再次点击取消。正常发布文章无需重新部署互动服务。
 

@@ -5,6 +5,16 @@ const validId = s => typeof s === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[
 const utf8 = new TextEncoder();
 const minute = 60_000;
 const maxBody = 4096;
+const discussionLimit = 2000;
+
+// Match the permanent article URL, including case, even for URL-encoded Chinese slugs.
+function articleKey(value) {
+  if(typeof value!=='string' || value.length>3000) return null;
+  try {
+    const key=decodeURIComponent(value).normalize('NFC');
+    return /^\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:0[1-9]|[12]\d|3[01])\/(?!\.{1,2}\/)[^/\\\p{Cc}]{1,255}\/$/u.test(key) ? key : null;
+  } catch { return null; }
+}
 
 export function init(db) {
   const q = db.rows;
@@ -18,7 +28,12 @@ export function init(db) {
   q(`CREATE TABLE IF NOT EXISTS messages (
        id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL,
        created INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0,
-       request TEXT NOT NULL UNIQUE)`);
+       request TEXT NOT NULL UNIQUE, post TEXT NOT NULL DEFAULT '', reply_to INTEGER)`);
+  // A blank key keeps pre-existing guestbook messages in the guestbook.
+  const columns=q('PRAGMA table_info(messages)').map(c=>c.name);
+  if(!columns.includes('post')) q("ALTER TABLE messages ADD COLUMN post TEXT NOT NULL DEFAULT ''");
+  if(!columns.includes('reply_to')) q('ALTER TABLE messages ADD COLUMN reply_to INTEGER');
+  q('CREATE INDEX IF NOT EXISTS thread_messages ON messages(post,hidden,id)');
   q('CREATE INDEX IF NOT EXISTS visible_messages ON messages(hidden,id)');
   q('CREATE INDEX IF NOT EXISTS messages_created ON messages(created)');
   return q('SELECT salt FROM site WHERE id=1')[0].salt;
@@ -29,8 +44,8 @@ async function fingerprint(salt, key) {
   return Array.from(new Uint8Array(blob),byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
-async function readJSON(request) {
-  if(!request.body || Number(request.headers.get('Content-Length')) > maxBody) return null;
+async function readJSON(request,limit) {
+  if(!request.body || Number(request.headers.get('Content-Length')) > limit) return null;
   const reader=request.body.getReader();
   const decoder=new TextDecoder('utf-8',{fatal:true});
   let size=0, raw='';
@@ -39,7 +54,7 @@ async function readJSON(request) {
       const {value,done}=await reader.read();
       if(done) break;
       size+=value.byteLength;
-      if(size>maxBody){ await reader.cancel(); return null; }
+      if(size>limit){ await reader.cancel(); return null; }
       raw+=decoder.decode(value,{stream:true});
     }
     const data=JSON.parse(raw+decoder.decode());
@@ -58,11 +73,15 @@ function stats(q,visitor) {
     EXISTS(SELECT 1 FROM hearts WHERE visitor=?) AS liked FROM site WHERE id=1`,visitor);
   return {...data,liked:Boolean(data.liked)};
 }
-function messages(q,before) {
-  const data=q(`SELECT id,name,body,created FROM messages
-    WHERE hidden=0 AND id<? ORDER BY id DESC LIMIT ?`,before,pageSize+1);
+function messages(q,post,before=Number.MAX_SAFE_INTEGER) {
+  const data=post ? q(`SELECT m.id,m.name,m.body,m.created,m.reply_to AS replyTo,
+        p.name AS replyName,p.body AS replyBody
+      FROM messages m LEFT JOIN messages p ON p.id=m.reply_to AND p.post=m.post AND p.hidden=0
+      WHERE m.post=? AND m.hidden=0 AND m.id<? ORDER BY m.id DESC LIMIT ?`,post,before,pageSize+1)
+    : q(`SELECT id,name,body,created FROM messages
+      WHERE post='' AND hidden=0 AND id<? ORDER BY id DESC LIMIT ?`,before,pageSize+1);
   const items=data.slice(0,pageSize);
-  const {total}=q('SELECT COUNT(*) AS total FROM messages WHERE hidden=0')[0];
+  const {total}=q('SELECT COUNT(*) AS total FROM messages WHERE post=? AND hidden=0',post)[0];
   return {items,total,next:data.length>pageSize ? items.at(-1).id : null};
 }
 
@@ -84,11 +103,16 @@ export async function handle(request, {db,salt,origin,network,moderationKey,now=
       'Access-Control-Allow-Methods':'POST, GET, OPTIONS',
       'Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'3600'}});
   }
-  if(url.pathname==='/api/messages' && method==='GET'){
+  const op=url.pathname;
+  const discussion=op==='/api/discussions';
+  const writing=discussion || op==='/api/messages';
+  if(writing && method==='GET'){
+    const post=discussion ? articleKey(url.searchParams.get('post')) : '';
+    if(post===null) return fail(400,'请指定文章地址。');
     const cursor=url.searchParams.get('before');
     const before=cursor===null ? Number.MAX_SAFE_INTEGER : Number(cursor);
     if(!Number.isSafeInteger(before) || before<1) return fail(400,'无效的分页位置。');
-    return reply(messages(q,before));
+    return reply(messages(q,post,before));
   }
   if(method!=='POST') return fail(405,'请求方式不支持。');
   const moderate=url.pathname==='/api/moderate';
@@ -98,7 +122,7 @@ export async function handle(request, {db,salt,origin,network,moderationKey,now=
   }else if(caller!==origin) return fail(403,'只接受来自本站的提交。');
   if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
     return fail(415,'仅支持 JSON。');
-  const data=await readJSON(request);
+  const data=await readJSON(request,discussion ? 16384 : maxBody);
   if(!data) return fail(400,'内容过长或格式有误。');
   if(moderate){
     if(!Number.isSafeInteger(data.id) || data.id<=0 || typeof data.hidden!=='boolean')
@@ -106,28 +130,38 @@ export async function handle(request, {db,salt,origin,network,moderationKey,now=
     const [row]=q('UPDATE messages SET hidden=? WHERE id=? RETURNING id',Number(data.hidden),data.id);
     return row ? reply({id:row.id,hidden:data.hidden}) : fail(404,'未找到留言。');
   }
-  const op=url.pathname;
-  if(!['/api/messages','/api/like','/api/view','/api/status'].includes(op)) return fail(404,'没有这个接口。');
+  if(!writing && !['/api/like','/api/view','/api/status'].includes(op)) return fail(404,'没有这个接口。');
   const bucket=await fingerprint(salt,op+'|'+network);
   const rateError=()=>fail(429,'操作太快了，请稍等一分钟再试。');
 
-  if(op==='/api/messages'){
+  if(writing){
+    const post=discussion ? articleKey(data.post) : '';
+    const replyTo=data.replyTo??null;
+    const limit=discussion ? discussionLimit : 300;
+    if(post===null || (!discussion && data.post!=null)) return fail(400,'请检查文章地址。');
+    if(replyTo!==null && (!discussion || !Number.isSafeInteger(replyTo) || replyTo<=0))
+      return fail(400,'回复编号有误。');
     if(typeof data.body!=='string' || typeof (data.name??'')!=='string' || data.website || !validId(data.request))
       return fail(400,'请检查留言内容。');
     const name=(data.name||'').normalize('NFC').trim();
     const body=data.body.replace(/\r\n?/g,'\n').trim();
-    if(!body || !/[^\s\p{Cf}]/u.test(body) || body.length>300 || name.length>20 ||
+    if(!body || !/[^\s\p{Cf}]/u.test(body) || body.length>limit || name.length>20 ||
       /[\p{Cc}\p{Cf}]/u.test(name) || /[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(body))
-      return fail(400,'请填写 1 到 300 个字，昵称不超过 20 个字。');
+      return fail(400,'请填写 1 到 '+limit+' 个字符，昵称不超过 20 个字符。');
     return db.transaction(()=>{
       if(limited(q,bucket,now,5)) return rateError();
-      const existing=q('SELECT id,body,name,hidden FROM messages WHERE request=?',data.request)[0];
-      if(existing) return !existing.hidden && existing.body===body && existing.name===name
-        ? reply(messages(q,Number.MAX_SAFE_INTEGER)) : fail(409,'请刷新后再试。');
-      if(q('SELECT id FROM messages WHERE body=? AND created>? LIMIT 1',body,now-2*minute).length)
+      const existing=q('SELECT post,reply_to,body,name,hidden FROM messages WHERE request=?',data.request)[0];
+      if(existing) return !existing.hidden && existing.body===body && existing.name===name &&
+          existing.post===post && existing.reply_to===replyTo
+        ? reply(messages(q,post)) : fail(409,'请刷新后再试。');
+      if(replyTo!==null && !q('SELECT id FROM messages WHERE id=? AND post=? AND hidden=0',replyTo,post).length)
+        return fail(409,'原评论已不可见，请取消回复后重试。');
+      if(q('SELECT id FROM messages WHERE post=? AND reply_to IS ? AND body=? AND created>? LIMIT 1',
+           post,replyTo,body,now-2*minute).length)
         return fail(409,'刚刚收到过相同的留言，请勿重复发送。');
-      q('INSERT INTO messages(name,body,created,request) VALUES(?,?,?,?)',name,body,now,data.request);
-      return reply(messages(q,Number.MAX_SAFE_INTEGER),201);
+      q('INSERT INTO messages(name,body,created,request,post,reply_to) VALUES(?,?,?,?,?,?)',
+        name,body,now,data.request,post,replyTo);
+      return reply(messages(q,post),201);
     });
   }
 

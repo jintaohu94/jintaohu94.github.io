@@ -1,0 +1,52 @@
+<section id="discussion" class="discussion" aria-labelledby="discussion-title" data-renderer="<%= discussion_script() %>">
+  <div class="discussion-heading">
+    <h2 id="discussion-title">文章讨论 <small id="discussion-total"></small></h2>
+    <button type="button" class="only-js" id="discussion-refresh"><%- icon('refresh',15) %> 刷新</button>
+  </div>
+  <form id="comment-form" method="post" action="/api/discussions" class="only-js" autocomplete="off">
+    <div id="comment-reply" hidden>
+      <span></span><button type="button" id="cancel-reply"><%- icon('close',15) %> 取消回复</button>
+    </div>
+    <div class="composer">
+      <div class="comment-bar">
+        <div role="group" aria-label="讨论编辑方式">
+          <button type="button" id="comment-write" aria-pressed="true" aria-controls="comment-text"><%- icon('edit',16) %> 编辑</button>
+          <button type="button" id="comment-preview" aria-pressed="false" aria-controls="comment-result"><%- icon('eye',17) %> 预览</button>
+        </div>
+        <div role="group" aria-label="Markdown 快捷插入" class="comment-formats">
+          <button type="button" data-format="bold" title="加粗" aria-label="加粗"><strong>B</strong></button>
+          <button type="button" data-format="quote" title="引用" aria-label="引用">❞</button>
+          <button type="button" data-format="code" title="代码" aria-label="插入代码">&lt;/&gt;</button>
+          <button type="button" data-format="inline" title="行内公式" aria-label="插入行内公式"><%- icon('function',19) %></button>
+          <button type="button" data-format="block" title="独立公式" aria-label="插入独立公式">∑</button>
+        </div>
+      </div>
+      <label for="comment-text" class="visually-hidden">撰写评论，支持 Markdown 和 LaTeX 公式</label>
+      <textarea id="comment-text" name="body" rows="5" required disabled maxlength="2000" aria-describedby="comment-hints comment-counter" placeholder="写下你的想法，或粘贴一段 Markdown…"></textarea>
+      <div id="comment-result" class="prose comment-content" role="region" aria-label="评论预览" hidden></div>
+      <div class="comment-help">
+        <details id="comment-hints">
+          <summary>Markdown 与公式示例 <%- icon('down',13) %></summary>
+          <div class="comment-examples">
+            <span>行内公式</span><code>令 $f(x)=x^2$</code>
+            <span>独立一行</span><code>$$\int_0^1 x^2\,dx=\frac{1}{3}$$</code>
+            <span>文字格式</span><code>**加粗**、`代码`、[链接](https://example.org)</code>
+          </div>
+          <p>也支持 <code>\(…\)</code> 和 <code>\[…\]</code>。选中文字后点上方的公式按钮即可套用。</p>
+        </details>
+        <span id="comment-counter">0 / 2000</span>
+      </div>
+    </div>
+    <div class="comment-actions">
+      <label for="comment-name"><%- icon('user',17) %><input id="comment-name" type="text" name="name" placeholder="昵称（留空即匿名）" aria-label="昵称（选填）" maxlength="20" disabled></label>
+      <label class="visually-hidden" aria-hidden="true">此项留空<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <small id="comment-notice">免登录，评论公开可见</small>
+      <button type="submit" disabled><%- icon('send',16) %> <span>发表评论</span></button>
+    </div>
+    <p id="comment-status" role="status"></p>
+  </form>
+  <noscript>启用 JavaScript 后即可查看和参与本文讨论。</noscript>
+  <p id="discussion-status" role="status" class="only-js">正在读取讨论…</p>
+  <div id="discussion-list"></div>
+  <button id="discussion-more" type="button" hidden>查看更多评论 <%- icon('down',15) %></button>
+</section>

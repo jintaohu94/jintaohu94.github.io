@@ -10,6 +10,10 @@ const {handle}=require('../interaction/service.mjs');
 const origin='https://jintaohu94.github.io';
 const visitor=crypto.randomUUID();
 const post=body=>({body,request:crypto.randomUUID()});
+const article='/2023/10/19/SLM_2/';
+const another='/2023/10/18/SlM_1/';
+const comments=slug=>'discussions?post='+encodeURIComponent(slug);
+const comment=(body,slug=article)=>({...post(body),post:slug});
 
 function fixture(t,filename=':memory:'){
   const storage=openLocal(filename);
@@ -98,4 +102,88 @@ test('Only the designated website can submit JSON. Reject empty, huge and automa
   assert.equal((await request('messages?before=-4')).code,400);
   assert.equal((await request('messages')).value.total,0);
   assert.equal((await request('messages',post('中'.repeat(300)))).code,201);
+});
+
+test('Upgrade keeps guestbook entries and counters, including across restarts',async t=>{
+  const folder=fs.mkdtempSync(path.join(os.tmpdir(),'journal-upgrade-'));
+  const file=path.join(folder,'old.sqlite');
+  const {DatabaseSync}=require('node:sqlite');
+  const old=new DatabaseSync(file);
+  old.exec(`CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL,
+    body TEXT NOT NULL, created INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, request TEXT NOT NULL UNIQUE);
+    INSERT INTO messages VALUES (9,'读者','旧留言',100,0,'one'),(10,'','隐藏',101,1,'two');
+    CREATE TABLE site (id INTEGER PRIMARY KEY, views INTEGER NOT NULL, salt TEXT NOT NULL);
+    INSERT INTO site VALUES(1,123,'old-site-salt');`);
+  old.close();
+  const f=fixture(t,file);
+  assert.deepEqual((await f.request('messages')).value.items,[{id:9,body:'旧留言',name:'读者',created:100}]);
+  assert.equal((await f.request(comments(article))).value.total,0);
+  assert.equal((await f.request('like',{visitor,liked:true})).value.likes,1);
+  const sent=await f.request('discussions',comment('公式 $x^2$'));
+  assert.equal(sent.value.items[0].id,11);
+  f.close();
+  const again=fixture(t,file);
+  assert.deepEqual((await again.request('status',{visitor})).value,{views:123,likes:1,liked:true});
+  assert.equal((await again.request('messages')).value.total,1);
+  assert.deepEqual((await again.request(comments(article))).value,sent.value);
+  again.close();
+  fs.unlinkSync(file);
+  fs.rmdirSync(folder);
+});
+
+test('Markdown source, replies, moderation and retries stay in the right article',async t=>{
+  const {request}=fixture(t);
+  const note={...comment('**求证**\n\n$$\n\\sum_{i=1}^n i=\\frac{n(n+1)}2\n$$'),name:'John'};
+  const first=await request('discussions',note);
+  assert.equal(first.code,201);
+  assert.equal(first.value.items[0].body,note.body);
+  assert.deepEqual((await request('discussions',note)).value,first.value);
+  assert.equal((await request('discussions',{...note,post:another})).code,409);
+  assert.equal((await request('discussions',comment(note.body,another))).code,201);
+  assert.equal((await request('discussions',{...comment('串帖',another),replyTo:1})).code,409);
+  assert.equal((await request('messages')).value.total,0);
+  const send=data=>request('discussions',data,{network:'reply'});
+  const nested={...comment('试试把数列倒过来相加。'),replyTo:1};
+  const response=await send(nested);
+  assert.equal(response.value.items[0].replyName,'John');
+  assert.equal(response.value.items[0].replyBody,note.body);
+  assert.equal((await send(nested)).value.total,2);
+  assert.equal((await send({...nested,replyTo:null})).code,409);
+  const moderate=hidden=>request('moderate',{id:1,hidden},{admin:true});
+  await moderate(true);
+  const hidden=(await request(comments(article))).value;
+  assert.equal(hidden.total,1);
+  assert.equal(hidden.items[0].replyBody,null);
+  assert.equal(hidden.items[0].replyName,null);
+  assert.equal((await send({...comment('hidden'),replyTo:1})).code,409);
+  await moderate(false);
+  assert.equal((await request(comments(article))).value.items[0].replyBody,note.body);
+  assert.equal((await request(comments(another))).value.total,1);
+});
+
+test('Discussion keys, limits, Chinese slugs and pagination',async t=>{
+  const {request}=fixture(t);
+  for(const invalid of [null,'','/guestbook/','/2020/10/10/../','/2020/10/10/a%2Fb/','/2020/10/10/%xy/']){
+    assert.equal((await request(comments(invalid))).code,400);
+    assert.equal((await request('discussions',comment('x',invalid))).code,400);
+  }
+  assert.equal((await request('messages',comment('x'))).code,400);
+  for(const invalid of [comment('文'.repeat(2001)),{...comment('bot'),website:'x'},{...comment('hi'),replyTo:-1}])
+    assert.equal((await request('discussions',invalid)).code,400);
+  const key='/2026/12/01/数学笔记/';
+  for(let n=0;n<12;n++){
+    const data=comment(n?'第 '+n+' 条':'式'.repeat(2000),encodeURI(key));
+    assert.equal((await request('discussions',data,{network:String(n)})).code,201);
+  }
+  const first=(await request(comments(key))).value;
+  assert.equal(first.total,12);
+  assert.equal(first.items.length,10);
+  const second=(await request(comments(key)+'&before='+first.next)).value;
+  assert.deepEqual(second.items.map(i=>i.id),[2,1]);
+  assert.equal(second.next,null);
+  assert.equal((await request(comments(article))).value.total,0);
+  for(let n=0;n<6;n++){
+    const r=await request('discussions',comment('message '+n,n%2?article:another),{network:'many'});
+    assert.equal(r.code,n===5?429:201);
+  }
 });

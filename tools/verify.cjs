@@ -123,7 +123,24 @@ for (const file of files) {
   assert(withTag('h1').length===1 && withTag('main').length===1,'Expected one h1 and main: '+file);
   assert(withTag('meta').some(el=>el.a.name==='description' && el.a.content), 'Description missing: '+file);
   assert(!text.includes('katex-error') && !text.includes('undefined/'), 'Rendering error: '+file);
-  if(anchors.has('article-body')) posts.add(file);
+  if(anchors.has('article-body')) {
+    posts.add(file);
+    const panel=withTag('section').find(el=>el.a.id==='discussion');
+    const form=withTag('form').find(el=>el.a.id==='comment-form');
+    assert(panel && withTag('a').some(el=>el.a.href==='#discussion') &&
+      form?.a.action==='/api/discussions' && form.a.method==='post' &&
+      withTag('textarea').some(el=>el.a.id==='comment-text' && el.a.maxlength==='2000') &&
+      withTag('input').some(el=>el.a.id==='comment-name' && el.a.required===undefined) &&
+      anchors.has('comment-preview') && anchors.has('discussion-list'),
+      'Missing anonymous article discussion: '+file);
+    const lib=panel?.a['data-renderer'];
+    assert(/^\/assets\/markdown\/discussion-[a-f0-9]{12}\.js$/.test(lib) &&
+      files.has('assets/markdown/LICENSE.txt') &&
+      withTag('link').some(el=>el.a.href==='/assets/katex/katex.min.css') &&
+      withTag('script').some(el=>/^\/assets\/discussion\.js\?v=[a-f0-9]{12}$/.test(el.a.src)),
+      'Missing discussion assets: '+file);
+    if(lib) checkReference(file,lib,true);
+  }
 }
 for (const [file, anchors] of Object.entries(legacyAnchors)) {
   for (const id of anchors) assert(ids.get(file)?.has(id), 'Missing legacy bookmark: '+file+'#'+id);
@@ -167,5 +184,6 @@ if(errors.length){
 } else {
   console.log('Checked '+html.length+' pages, '+legacy.length+' legacy URLs, '+posts.size+' published articles, '+references.length+' local references.');
   console.log('Verified '+Object.values(legacyAnchors).flat().length+' legacy bookmarks.');
+  console.log('Verified anonymous Markdown discussions on '+posts.size+' articles.');
   console.log('Found '+imageCount+' article images, '+mathCount+' formulas, '+codeCount+' code blocks. Search, sitemap and Atom feed agree.');
 }

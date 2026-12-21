@@ -160,6 +160,31 @@ hexo.extend.generator.register('reading-tools', locals => {
   ];
 });
 
+// Serve the locked browser builds from the blog. Only the discussion editor
+// and non-empty threads request this bundle, never the article's initial render.
+const discussionLibraries = [
+  require.resolve('markdown-it/browser'),
+  path.join(path.dirname(require.resolve('katex')), 'katex.min.js'),
+  path.join(path.dirname(require.resolve('@mdit/plugin-katex')), 'cdn.umd.js')
+];
+const discussionJS = discussionLibraries.map(file => fs.readFileSync(file, 'utf8')
+  .replace(/^\/\/# sourceMappingURL=.*$/gm, '')).join('\n;\n');
+const discussionPath = 'assets/markdown/discussion-' +
+  createHash('sha256').update(discussionJS).digest('hex').slice(0,12) + '.js';
+helper('discussion_script', () => '/' + discussionPath);
+hexo.extend.generator.register('discussion-markdown', () => {
+  const notices = ['markdown-it','entities','linkify-it','mdurl','punycode.js','uc.micro',
+    '@mdit/plugin-katex','@mdit/plugin-tex','@mdit/helper','katex'].map(name => {
+    const dir=path.join(hexo.base_dir,'node_modules',name);
+    const file=fs.readdirSync(dir).find(f=>/^LICENSE(?:-MIT)?(?:\.txt)?$/i.test(f));
+    return name+'\n'+fs.readFileSync(path.join(dir,file),'utf8');
+  });
+  return [
+    {path:discussionPath, data:discussionJS},
+    {path:'assets/markdown/LICENSE.txt', data:notices.join('\n\n')}
+  ];
+});
+
 hexo.extend.generator.register('math-fonts', () => {
   const dist = path.dirname(require.resolve('katex'));
   const css = fs.readFileSync(path.join(dist,'katex.min.css'), 'utf8')
