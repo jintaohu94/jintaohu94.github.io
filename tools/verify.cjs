@@ -215,4 +215,3 @@ if(errors.length){
   console.log('Verified anonymous Markdown discussions on '+posts.size+' articles.');
   console.log('Found '+imageCount+' article images, '+mathCount+' formulas, '+codeCount+' code blocks. Search, sitemap and Atom feed agree.');
 }
-

@@ -55,4 +55,3 @@ tag_generator:
   order_by: -date
 theme: jiangpan
 deploy: {}
-
