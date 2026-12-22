@@ -1,6 +1,7 @@
 ---
 title: Runge-Kutta 方法的基本思想与二阶公式
-date: 2026-12-22 07:41:36
+date: 2026-12-11 07:41:36
+permalink: /2026/12/22/ode-theory-06/
 updated: 2026-12-22 07:41:36
 description: 用二元 Taylor 展开构造二阶 Runge-Kutta 公式族，证明带参数的三阶段公式至少二阶。
 categories: Note
@@ -24,13 +25,17 @@ Euler 法只取一步起点的斜率。若再估计区间内另一点的斜率�
 
 ## 用若干斜率近似平均斜率
 
-把单步法写成 $u_{n+1}=u_n+h\Phi(t_n,u_n,h)$。Runge-Kutta 方法用若干次函数计算的加权和构造增量函数，
+> **定义　Runge-Kutta 方法的阶段数**
+>
+> 把单步法写成 $u_{n+1}=u_n+h\Phi(t_n,u_n,h)$。Runge-Kutta 方法用若干次函数计算的加权和构造增量函数，
+>
+> $$
+> \Phi=\sum_{i=1}^s C_iK_i.
+> $$
+>
+> $K_i$ 表示斜率，$s$ 称为方法的级数，即阶段数。
 
-$$
-\Phi=\sum_{i=1}^s C_iK_i.
-$$
-
-$K_i$ 表示斜率，$s$ 称为方法的级数，即阶段数。下面先考虑显式两级格式，
+下面先考虑显式两级格式，
 
 $$
 \begin{aligned}

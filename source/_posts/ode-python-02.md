@@ -1,6 +1,7 @@
 ---
 title: 网格加密与收敛阶估计（Python）
-date: 2026-12-21 17:42:05
+date: 2026-11-19 17:42:05
+permalink: /2026/12/21/ode-python-02/
 updated: 2026-12-22 07:41:48
 description: 用 Python 加密网格，从最大节点误差和双对数图判断四种方法的收敛阶。
 categories: Note
@@ -40,11 +41,15 @@ $$
 u(t)=1-e^{-t}+t^2-t.
 $$
 
-仍用 Euler 方法、后退 Euler 方法、梯形公式和改进 Euler 方法。上一节画出了每个节点上的偏差。现在把每一条误差曲线用一个数概括，
+仍用 Euler 方法、后退 Euler 方法、梯形公式和改进 Euler 方法。
 
-$$
-E_N=\max_{0\leqslant n\leqslant N}|u_n-u(t_n)|,\qquad h=\frac1N.
-$$
+> **定义　最大绝对误差**
+>
+> 上一节画出了每个节点上的偏差。现在把每一条误差曲线用一个数概括，
+>
+> $$
+> E_N=\max_{0\leqslant n\leqslant N}|u_n-u(t_n)|,\qquad h=\frac1N.
+> $$
 
 每次加密都要在**当前网格**上重算真解。若直接把两个长度不同的数值解数组相减，数组下标相同的元素通常并不对应同一时刻。
 

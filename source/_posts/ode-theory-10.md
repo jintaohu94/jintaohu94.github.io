@@ -1,6 +1,7 @@
 ---
 title: 常用的线性多步公式
-date: 2026-12-22 07:41:40
+date: 2026-12-15 07:41:40
+permalink: /2026/12/22/ode-theory-10/
 updated: 2026-12-22 07:41:40
 description: 推导 Adams 外插和内插公式，逐项验证 Milne 公式，并比较四种四阶公式的主误差系数。
 categories: Note
@@ -36,7 +37,9 @@ $$
 w_j=\int_0^1\prod_{i\ne j}\frac{s-s_i}{s_j-s_i}\,\mathrm ds.
 $$
 
-只用已知节点时，对积分区间做的是外插，称为 Adams-Bashforth 公式，简记为 AB。把新节点 $s=1$ 也包括进来时，称为 Adams-Moulton 公式，简记为 AM。以下缩写后的数字表示方法的阶数。
+> **定义　Adams 外插与内插公式**
+>
+> 只用已知节点时，对积分区间做的是外插，称为 Adams-Bashforth 公式，简记为 AB。把新节点 $s=1$ 也包括进来时，称为 Adams-Moulton 公式，简记为 AM。以下缩写后的数字表示方法的阶数。
 
 ### 三阶公式
 

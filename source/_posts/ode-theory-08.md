@@ -1,6 +1,7 @@
 ---
 title: 一般 Runge-Kutta 方法与 Butcher 表
-date: 2026-12-22 07:41:38
+date: 2026-12-13 07:41:38
+permalink: /2026/12/22/ode-theory-08/
 updated: 2026-12-22 07:41:38
 description: 从阶段值写出 Butcher 表，通过配点和 Lagrange 插值构造两级 Gauss 方法并验证四阶条件。
 categories: Note
@@ -24,15 +25,17 @@ cover: /images/ode/theory/08/cover.svg
 
 ## 阶段值和阶段斜率
 
-设 $s$ 为阶段数，$A=(a_{ij})_{s\times s}$，$b=(b_i)$，$c=(c_i)$。用 $Y_i$ 表示一步内部的阶段值，$K_i$ 表示相应斜率，则
-
-$$
-\begin{aligned}
-Y_i&=u_n+h\sum_{j=1}^s a_{ij}K_j,\qquad i=1,\ldots,s,\\
-K_i&=f(t_n+c_i h,Y_i),\\
-u_{n+1}&=u_n+h\sum_{i=1}^s b_i K_i.
-\end{aligned}
-$$
+> **定义　阶段值与阶段斜率**
+>
+> 设 $s$ 为阶段数，$A=(a_{ij})_{s\times s}$，$b=(b_i)$，$c=(c_i)$。用 $Y_i$ 表示一步内部的阶段值，$K_i$ 表示相应斜率，则
+>
+> $$
+> \begin{aligned}
+> Y_i&=u_n+h\sum_{j=1}^s a_{ij}K_j,\qquad i=1,\ldots,s,\\
+> K_i&=f(t_n+c_i h,Y_i),\\
+> u_{n+1}&=u_n+h\sum_{i=1}^s b_i K_i.
+> \end{aligned}
+> $$
 
 消去 $Y_i$ 得斜率形式
 

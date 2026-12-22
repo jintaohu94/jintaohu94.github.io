@@ -1,6 +1,7 @@
 ---
 title: Euler 方法与梯形公式（MATLAB）
-date: 2026-12-21 08:00:00
+date: 2026-11-16 08:00:00
+permalink: /2026/12/21/ode-matlab-01/
 updated: 2026-12-22 07:41:48
 description: 从切线到预估校正，用 MATLAB 实现四种基本方法，比较同一初值问题上的数值解。
 categories: Note
@@ -34,11 +35,13 @@ u(0)=u_0.
 \end{cases}
 $$
 
-设 $f$ 连续，并且关于 $u$ 满足 Lipschitz 条件
-
-$$
-|f(t,u_1)-f(t,u_2)|\leqslant L|u_1-u_2|.
-$$
+> **定义　Lipschitz 条件**
+>
+> 设 $f$ 连续，并且关于 $u$ 满足 Lipschitz 条件
+>
+> $$
+> |f(t,u_1)-f(t,u_2)|\leqslant L|u_1-u_2|.
+> $$
 
 把区间 $[0,T]$ 等分成 $N$ 份，步长为 $h=T/N$，节点为 $t_n=nh$。我们用 $u_n$ 表示 $u(t_n)$ 的近似值，已知 $u_0$，依次计算 $u_1,u_2,\ldots,u_N$。
 

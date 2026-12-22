@@ -1,6 +1,7 @@
 ---
 title: 两级 Gauss 隐式 Runge-Kutta 方法（MATLAB）
-date: 2026-12-21 17:42:10
+date: 2026-11-24 17:42:10
+permalink: /2026/12/21/ode-matlab-05/
 updated: 2026-12-22 07:41:48
 description: 用 MATLAB 联立求解两级 Gauss 方法的阶段方程，与经典四阶 Runge-Kutta 方法比较。
 categories: Note

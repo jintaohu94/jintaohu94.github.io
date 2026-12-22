@@ -58,7 +58,10 @@ const articles = post || ['archives','categories','tags','photos','notes'].inclu
   <link rel="stylesheet" href="/assets/edition.css">
   <% if(hero){ %><link rel="stylesheet" href="/assets/orbit.css"><% } %>
   <link rel="stylesheet" href="/assets/interaction.css">
-  <% if(post){ %><link rel="stylesheet" href="/assets/discussion.css"><% } %>
+  <% if(post){ %><link rel="stylesheet" href="/assets/discussion.css"><% if(ode_lecture(page)){ %>
+  <link rel="preload" href="/assets/ode-song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/ode-lecture.css">
+  <script defer src="/assets/ode-lecture.js"></script><% } %><% } %>
   <script defer src="/assets/journal.js"></script>
   <script defer src="/assets/interaction.js"></script>
   <% if(post){ %><script defer src="/assets/discussion.js"></script><% } %>

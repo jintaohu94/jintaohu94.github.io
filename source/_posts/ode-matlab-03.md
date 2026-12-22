@@ -1,6 +1,7 @@
 ---
 title: 经典四阶 Runge-Kutta 方法（MATLAB）
-date: 2026-12-21 17:42:06
+date: 2026-11-20 17:42:06
+permalink: /2026/12/21/ode-matlab-03/
 updated: 2026-12-22 07:41:48
 description: 用 MATLAB 计算四个阶段的斜率，画出节点误差，验证经典 Runge-Kutta 方法的四阶精度。
 categories: Note

@@ -1,6 +1,7 @@
 ---
 title: Euler 方法及其推导
-date: 2026-12-22 07:41:32
+date: 2026-12-07 07:41:32
+permalink: /2026/12/22/ode-theory-02/
 updated: 2026-12-22 07:41:32
 description: 从 Taylor 展开、数值积分和差商三条途径推导显式与后退 Euler 方法，并作出 Euler 折线。
 categories: Note
@@ -32,11 +33,13 @@ $$
 \boxed{u_{n+1}=u_n+h f(t_n,u_n)}.
 $$
 
-以各数值点为顶点连接而成的折线称为 Euler 折线。把它写成分段函数，在 $[t_n,t_{n+1}]$ 上有
-
-$$
-u_h(t)=u_n+(t-t_n)f(t_n,u_n).
-$$
+> **定义　Euler 折线**
+>
+> 以各数值点为顶点连接而成的折线称为 Euler 折线。把它写成分段函数，在 $[t_n,t_{n+1}]$ 上有
+>
+> $$
+> u_h(t)=u_n+(t-t_n)f(t_n,u_n).
+> $$
 
 ![Euler 折线及经过各数值节点的积分曲线](/images/ode/theory/02/polygon.png)
 

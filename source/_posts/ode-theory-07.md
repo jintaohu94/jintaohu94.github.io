@@ -1,6 +1,7 @@
 ---
 title: 三阶与四阶 Runge-Kutta 方法
-date: 2026-12-22 07:41:37
+date: 2026-12-12 07:41:37
+permalink: /2026/12/22/ode-theory-07/
 updated: 2026-12-22 07:41:37
 description: 推导三阶条件，检验三种经典三阶公式，并用阶段展开证明经典四阶 Runge-Kutta 公式的阶数。
 categories: Note

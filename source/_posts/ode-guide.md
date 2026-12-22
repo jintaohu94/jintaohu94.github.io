@@ -1,6 +1,7 @@
 ---
 title: 常微分方程数值解 · 总目录
-date: 2026-12-21 07:59:59
+date: 2026-11-15 07:59:59
+permalink: /2026/12/21/ode-guide/
 updated: 2026-12-21 23:37:45
 description: 从 Euler 法的第一步出发，串联 17 篇理论笔记和 10 组 MATLAB、Python 对照实验，按方法查找公式推导、例题、程序与数据。
 categories: Note

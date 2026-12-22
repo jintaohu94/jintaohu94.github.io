@@ -1,0 +1,219 @@
+/* Lecture typography for the ODE notes. Leave KaTeX's own math alphabets intact. */
+@font-face {
+  font-family:"Lecture Song";
+  src:url("ode-song.woff2") format("woff2");
+  font-weight:200 900;
+  font-display:swap;
+  unicode-range:U+2000-201F,U+2026,U+3000-30FF,U+3400-9FFF,U+FF00-FFEF;
+}
+.ode-lesson {
+  --lecture-serif:"Times New Roman", "Liberation Serif", "Lecture Song", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --lecture-ui:system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --chapter:#305f9f;
+  --definition:#14744c;
+  --theorem:#ac5119;
+  --proposition:#17739a;
+  --lecture-size:18px;
+  grid-template-columns:minmax(0,732px) minmax(208px,254px);
+  gap:clamp(46px,5.4vw,84px);
+}
+[data-theme="dark"] .ode-lesson {
+  --chapter:#9ebbfa;
+  --definition:#79dfaf;
+  --theorem:#ffb377;
+  --proposition:#80d5f7;
+}
+main.wrap > .ode-lesson:first-child { margin-top:clamp(24px,3.3vw,48px); }
+.ode-lesson .article-head { margin-bottom:1.28rem; padding-bottom:1.18rem; }
+.ode-lesson .crumb { gap:4px 7px; font:14px/1.75 var(--lecture-ui); }
+.ode-lesson .article-head h1 {
+  font:700 clamp(30px,2.65vw,36px)/1.4 var(--lecture-serif);
+  margin:15px 0 12px; text-wrap:balance;
+}
+.ode-lesson .article-head .meta { font:13px/1.85 var(--lecture-ui); gap:5px 13px; }
+.ode-lesson .article-head .meta a { display:inline-flex; align-items:center; gap:5px; }
+.ode-lesson .lesson-label { font:500 .54em/1.4 var(--lecture-ui); }
+.ode-lesson .prose {
+  font:400 var(--lecture-size)/1.92 var(--lecture-serif);
+  line-break:strict; word-break:normal; text-autospace:normal;
+}
+.ode-lesson .prose > p { margin:.84em 0; text-wrap:pretty; }
+.ode-lesson .prose > p:first-child { color:var(--sub); margin-top:0; }
+.ode-lesson .prose > :is(p,ul,ol):has(+ .katex-block) { margin-bottom:.2em; }
+.ode-lesson .prose > .katex-block + p { margin-top:.2em; }
+.ode-lesson .prose .ode-links {
+  margin:1em 0 1.5em;
+  font:14px/1.65 var(--lecture-ui); color:var(--muted);
+}
+.ode-lesson .prose .ode-links p { font:inherit; gap:3px 0; align-items:center; }
+.ode-lesson .ode-links :is(a,span) { display:inline-flex; align-items:center; text-decoration:none; padding-block:4px; }
+.ode-lesson .ode-links :is(a,span) + :is(a,span)::before {
+  content:""; flex:none; height:.9em; border-left:1px solid var(--line); margin-inline:1em;
+}
+.ode-lesson .ode-links a:hover { text-decoration:underline; }
+.ode-lesson .prose :is(h2,h3,h4) { font-family:var(--lecture-serif); font-weight:700; text-wrap:pretty; }
+.ode-lesson .prose h2 { font-size:1.4em; color:var(--chapter); margin:1.72em 0 .6em; }
+.ode-lesson .prose h3 { font-size:1.16em; margin:1.5em 0 .5em; }
+.ode-lesson .prose h4 { font-size:1.04em; margin:1.3em 0 .5em; }
+.ode-lesson .prose :is(h2,h3,h4) + p { margin-top:.6em; }
+.ode-lesson .prose .ode-links + h2 { margin-top:1.12em; }
+.ode-lesson .prose strong { font-weight:700; }
+.ode-lesson .prose .proof-start > strong:first-child { color:var(--theorem); }
+.ode-lesson .prose :is(ul,ol) { margin:.65em 0; padding-left:1.65em; }
+.ode-lesson .prose li + li { margin-top:.32em; }
+.ode-lesson .prose li > a:first-child[href*="/ode-"] { margin-right:.5em; }
+.ode-lesson .prose li::marker { color:var(--chapter); font-family:var(--lecture-serif); }
+/* Equations retain a common baseline and font size inside and outside statements. */
+.ode-lesson .prose .katex { font-size:1.04em; }
+.ode-lesson .prose .katex-block { margin:.35em 0; }
+.ode-lesson .prose .katex-display {
+  font-size:1em; margin:0 auto; padding:.42em .12em; max-width:100%;
+  scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+}
+.ode-lesson .prose .katex-display > .katex { font-size:1.04em; }
+.ode-lesson .prose .katex .cjk_fallback { font-family:var(--lecture-serif); }
+.ode-lesson .prose .katex-display > .katex > .katex-html { white-space:nowrap; }
+/* A scroll indicator remains visible even with overlay scrollbars on phones. */
+.ode-lesson .equation-break { display:block; height:.47em; }
+.ode-lesson .katex-block:has(> .wide-equation) { position:relative; padding-bottom:6px; }
+.ode-lesson .katex-block:has(> .wide-equation)::after {
+  content:""; position:absolute; inset:auto 0 1px; height:2px; border-radius:1px;
+  background:linear-gradient(var(--chapter),var(--chapter)) var(--eq-position,0%) 0 / var(--eq-width) 100% no-repeat var(--line);
+}
+.ode-lesson .wide-equation:focus-visible { outline:1px solid var(--chapter); outline-offset:1px; }
+/* The thin frame, floating label and corner mark mirror the author's ElegantBook notes. */
+.ode-lesson .statement {
+  --tone:var(--definition);
+  position:relative; padding:0 1.24em .92em;
+  margin:2.15em 0 1.55em; border-radius:6px;
+  border:1px solid color-mix(in srgb,var(--tone) 76%,var(--paper));
+  background:color-mix(in srgb,var(--tone) 5%,var(--nav-panel));
+}
+.ode-lesson .statement.theorem { --tone:var(--theorem); }
+.ode-lesson .statement:is(.proposition,.corollary) { --tone:var(--proposition); }
+.ode-lesson .statement::after {
+  content:"♣" / ""; color:var(--tone); font:17px/1 "Times New Roman",serif;
+  position:absolute; bottom:5px; right:8px;
+}
+.ode-lesson .statement.theorem::after { content:"♡" / ""; }
+.ode-lesson .statement:is(.proposition,.corollary)::after { content:"♠" / ""; }
+.ode-lesson .statement-name {
+  display:table; max-width:100%; position:relative; top:-.94em; margin:0 0 -.43em -.3em;
+  background:var(--tone); color:#fff; padding:.2em .88em .22em;
+  font:700 .91em/1.5 var(--lecture-serif); border-radius:2px; text-wrap:balance;
+}
+[data-theme="dark"] .ode-lesson .statement-name { color:#161720; }
+.ode-lesson .statement .katex-block { margin:.13em 0; }
+.ode-lesson .statement .katex-display { padding-block:.43em; }
+.ode-lesson .statement > p:not(.statement-name,.katex-block) + p:not(.katex-block) { margin-top:.5em; }
+.ode-lesson .statement > ol { margin-bottom:0; }
+.ode-lesson .statement > :last-child { margin-bottom:0; }
+.ode-lesson .statement + .statement { margin-top:2.4em; }
+.ode-lesson .statement + h3 { margin-top:1em; }
+/* Scientific figures, three-rule data tables and source code. */
+.ode-lesson .lesson-figure { width:min(100%,600px); margin:1.55em auto; }
+.ode-lesson .lesson-figure img { margin:0 auto; border-radius:3px; }
+.ode-lesson .lesson-figure figcaption {
+  color:var(--sub); text-align:center; text-wrap:balance;
+  font:400 .89em/1.7 var(--lecture-serif); margin:.68em 0 0;
+}
+.ode-lesson .lesson-figure figcaption span { font-weight:700; color:var(--chapter); margin-right:.8em; }
+.ode-lesson .prose > table {
+  border:0; border-block:1.4px solid var(--sub); font-size:.94em;
+  line-height:1.58; max-width:100%; width:fit-content; margin:1.6em auto;
+  font-variant-numeric:tabular-nums; scrollbar-width:thin;
+}
+.ode-lesson .prose > table :is(th,td) { border:none; padding:.48em 1em; }
+.ode-lesson .prose > table th { font-weight:650; background:transparent; border-bottom:1px solid var(--sub); }
+.ode-lesson .prose > table tbody tr:nth-child(even) { background:color-mix(in srgb,var(--ink) 3%,transparent); }
+.ode-lesson .code-block { border-radius:5px; border-color:var(--line); }
+.ode-lesson .code-block pre { font:15px/1.68 Consolas,var(--mono); tab-size:4; }
+.ode-lesson .code-tools { font-family:var(--lecture-ui); }
+.ode-lesson .prose > hr { margin:1.6em 0 1.25em; }
+.ode-lesson .post-end { margin-top:2.2em; }
+/* Show the current article outline before the full course. */
+.lecture-menus { display:none; }
+.ode-lesson .reader-side { min-width:0; }
+.ode-lesson .reader-side .stick { top:32px; max-height:calc(100vh - 56px); padding:0 12px 8px 1px; }
+.ode-lesson .section-heading {
+  display:flex; align-items:center; justify-content:space-between;
+  font:700 18px/1.45 var(--lecture-serif); margin:0 0 15px;
+}
+.ode-lesson .section-heading small { font:14px/1.5 var(--numbers); color:var(--muted); }
+.ode-lesson .reader-side nav { padding-left:0; }
+.ode-lesson .reader-side nav a {
+  font:14px/1.55 var(--lecture-ui); color:var(--sub);
+  margin:0 0 0 -1px; padding:6px 0 6px 16px; border-left:2px solid transparent;
+}
+.ode-lesson .reader-side nav a[aria-current] {
+  color:var(--chapter) !important; border-color:currentColor; font-weight:600;
+}
+.ode-lesson .reader-side .toc ol a { font-size:13px; color:var(--muted); padding-block:4px; }
+.ode-lesson .lesson-syllabus { margin-top:1.25rem; border-top:1px solid var(--line); }
+.ode-lesson summary {
+  cursor:pointer; display:flex; align-items:center; gap:8px; list-style:none;
+  font:500 14px/1.5 var(--lecture-ui); color:var(--sub); min-height:46px;
+}
+.ode-lesson summary::-webkit-details-marker { display:none; }
+.ode-lesson summary .icon-down { margin-left:auto; }
+.ode-lesson details[open] > summary .icon-down { transform:rotate(180deg); }
+.ode-lesson summary:hover { color:var(--chapter); }
+@media (max-width:1080px) {
+  .ode-lesson { grid-template-columns:minmax(0,1fr) 215px; gap:38px; }
+}
+@media (max-width:900px) {
+  .ode-lesson { grid-template-columns:minmax(0,732px); gap:0; }
+  .ode-lesson .article-head { margin-bottom:0; }
+  .lecture-menus { display:grid; grid-template-columns:1fr 1fr; margin:0 0 20px; border-bottom:1px solid var(--line); }
+  .ode-lesson .compact-toc { display:block; padding:0; border:0; background:none; margin:0; min-width:0; }
+  .ode-lesson .compact-toc summary { padding:0 12px; }
+  .ode-lesson .compact-toc + .compact-toc summary { padding-left:20px; }
+  .ode-lesson .compact-toc:first-child summary { padding-left:0; }
+  .ode-lesson .compact-toc summary::after { content:none; }
+  .ode-lesson .compact-toc nav { width:200%; margin:0 0 .9rem; }
+  .ode-lesson .compact-toc:last-child nav { margin-left:-100%; }
+  .ode-lesson .compact-toc nav a { padding:8px 0; margin:0; color:var(--sub); }
+}
+@media (max-width:720px) {
+  .ode-lesson { --lecture-size:17px; }
+  .ode-lesson .prose { line-height:1.86; }
+  .ode-lesson .article-head { padding-bottom:12px; }
+  .ode-lesson .article-head h1 { font-size:clamp(25px,6.8vw,30px); margin:13px 0 11px; }
+  .ode-lesson .crumb { font-size:13px; gap:3px 5px; }
+  .ode-lesson .article-head .meta { font-size:13px; gap:4px 10px; }
+  .ode-lesson .article-head .meta i { display:none; }
+  .ode-lesson .prose h2 { font-size:1.32em; }
+  .ode-lesson .statement { padding-inline:.9em; }
+  .ode-lesson .statement-name { margin-left:0; }
+  .ode-lesson .prose .ode-links { font-size:14px; }
+  .ode-lesson .prose .ode-links p { gap:4px 14px; }
+  .ode-lesson .prose .ode-links p > span { display:none; }
+  .ode-lesson .ode-links :is(a,span) + :is(a,span)::before { content:none; }
+  .ode-lesson .prose > .katex-block { margin-inline:-2.2vw; }
+  .ode-lesson .prose .katex-display { padding-inline:0; }
+  .ode-lesson .prose .katex { font-size:1em; }
+  .ode-lesson .prose .katex-display > .katex { font-size:1em; }
+  .ode-lesson .prose > table :is(td,th) { padding:.43em .72em; }
+  .ode-lesson .code-block pre { font-size:14px; padding:14px; }
+}
+@media (max-width:460px) {
+  .ode-lesson .prose li > a:first-child[href*="/ode-"] { display:block; width:fit-content; margin:0; }
+  .ode-lesson .prose .ode-links p:has(> a:nth-of-type(4)):not(:has(> span)) {
+    display:grid; grid-template-columns:auto 1fr; gap:2px 1.8em;
+  }
+}
+@media (max-width:355px) {
+  .ode-lesson { --lecture-size:16.5px; }
+  .ode-lesson .statement { padding-inline:.7em; }
+  .ode-lesson .statement-name { font-size:14px; padding-inline:.55em; }
+  .ode-lesson .prose .ode-links p { column-gap:12px; }
+}
+@media print {
+  .ode-lesson { display:block; --lecture-size:11.5pt; }
+  .ode-lesson :is(.ode-links,.lecture-menus,.crumb,.meta a,.meta i) { display:none; }
+  .ode-lesson :is(.statement,.lesson-figure,.katex-block) { break-inside:avoid; }
+  .ode-lesson .statement { background:transparent; }
+  .ode-lesson .statement .statement-name { color:var(--tone); background:white; border:1px solid currentColor; }
+  .ode-lesson .prose > table { white-space:normal; }
+  .ode-lesson .equation-break, .ode-lesson .katex-block:has(> .wide-equation)::after { display:none; }
+}

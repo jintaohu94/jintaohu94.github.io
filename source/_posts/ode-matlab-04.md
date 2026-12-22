@@ -1,6 +1,7 @@
 ---
 title: 用 Newton 迭代求解非线性初值问题（MATLAB）
-date: 2026-12-21 17:42:08
+date: 2026-11-22 17:42:08
+permalink: /2026/12/21/ode-matlab-04/
 updated: 2026-12-22 07:41:48
 description: 用 MATLAB 在后退 Euler 的每一个时间步内求解非线性方程，检验 Newton 迭代的精度和代价。
 categories: Note

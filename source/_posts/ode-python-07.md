@@ -1,6 +1,7 @@
 ---
 title: 起步误差与 Adams 方法的收敛阶（Python）
-date: 2026-12-21 17:42:15
+date: 2026-11-29 17:42:15
+permalink: /2026/12/21/ode-python-07/
 updated: 2026-12-22 07:41:48
 description: 固定 Adams 公式，只改变起步方法，用 Python 观察三阶公式何时只能得到二阶结果。
 categories: Note
@@ -60,7 +61,9 @@ $$
 
 ### 为什么先看第二个起步值
 
-定义 $S_N=|u_2-u(2h)|$，并在包含起步点的整个网格上取最大误差 $E_N$。显然 $E_N\geqslant S_N$。
+> **定义　起步误差和最大误差**
+>
+> 定义 $S_N=|u_2-u(2h)|$，并在包含起步点的整个网格上取最大误差 $E_N$。显然 $E_N\geqslant S_N$。
 
 本题从零出发，用 Euler 方法计算得到
 

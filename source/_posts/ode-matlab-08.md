@@ -1,6 +1,7 @@
 ---
 title: Adams 预估校正法的误差（MATLAB）
-date: 2026-12-21 17:42:16
+date: 2026-11-30 17:42:16
+permalink: /2026/12/21/ode-matlab-08/
 updated: 2026-12-22 07:41:48
 description: 用 MATLAB 实现四阶 Adams 预估校正法，比较校正次数对离散方程求解精度和整体误差的影响。
 categories: Note

@@ -1,6 +1,7 @@
 ---
 title: 用 Newton 迭代求解非线性初值问题（Python）
-date: 2026-12-21 17:42:09
+date: 2026-11-23 17:42:09
+permalink: /2026/12/21/ode-python-04/
 updated: 2026-12-22 07:41:48
 description: 用 Python 在后退 Euler 的每一个时间步内求解非线性方程，检验 Newton 迭代的精度和代价。
 categories: Note

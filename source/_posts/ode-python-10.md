@@ -1,6 +1,7 @@
 ---
 title: 步长的选择与数值稳定性（Python）
-date: 2026-12-21 17:42:21
+date: 2026-12-05 17:42:21
+permalink: /2026/12/21/ode-python-10/
 updated: 2026-12-22 07:41:48
 description: 用 Python 求解衰减方程，观察步长变化引起的单调衰减、交替振荡和数值发散。
 categories: Note

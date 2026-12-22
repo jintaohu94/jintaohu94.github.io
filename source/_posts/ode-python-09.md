@@ -1,6 +1,7 @@
 ---
 title: 六种单步法的绝对稳定域（Python）
-date: 2026-12-21 17:42:19
+date: 2026-12-03 17:42:19
+permalink: /2026/12/21/ode-python-09/
 updated: 2026-12-22 07:41:48
 description: 在 Python 中构造复平面网格，画出六种方法的绝对稳定域，沿负实轴读出步长限制。
 categories: Note

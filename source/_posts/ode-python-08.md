@@ -1,6 +1,7 @@
 ---
 title: Adams 预估校正法的误差（Python）
-date: 2026-12-21 17:42:17
+date: 2026-12-01 17:42:17
+permalink: /2026/12/21/ode-python-08/
 updated: 2026-12-22 07:41:48
 description: 用 Python 实现四阶 Adams 预估校正法，比较校正次数对离散方程求解精度和整体误差的影响。
 categories: Note

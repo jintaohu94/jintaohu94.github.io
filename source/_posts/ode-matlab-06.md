@@ -1,6 +1,7 @@
 ---
 title: Adams 外插法与内插法（MATLAB）
-date: 2026-12-21 17:42:12
+date: 2026-11-26 17:42:12
+permalink: /2026/12/21/ode-matlab-06/
 updated: 2026-12-22 07:41:48
 description: 用 MATLAB 实现三步 Adams 外插法和二步 Adams 内插法，比较两种三阶公式的误差。
 categories: Note

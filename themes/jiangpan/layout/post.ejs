@@ -1,4 +1,5 @@
 <% const cat = cat_of(page);
+   const lecture = ode_lecture(page);
    const tocHTML = toc(outline_source(page.content), {list_number:false, max_depth:4});
    const groupId = page.series && series_info(page).id;
    const group = groupId && series_list(site.posts).find(s=>s.id===groupId);
@@ -9,14 +10,20 @@
    const shortTitle = course && lesson_title(page);
    const label = shortTitle && page.title.startsWith(shortTitle+'（') ? page.title.slice(shortTitle.length) : '';
 %>
-<div class="reader-grid<%= hasIntro ? ' guided-reader' : '' %>">
+<div class="reader-grid<%= hasIntro ? ' guided-reader' : '' %><%= lecture ? ' ode-lesson' : '' %>">
   <article class="post">
     <header class="article-head">
-      <nav class="crumb" aria-label="当前位置"><a href="/">首页</a><%- icon('next',13) %>
+      <% if(lecture){ %>
+      <nav class="crumb" aria-label="当前位置">
+        <a href="/notes/">课程笔记</a><%- icon('next',13) %>
+        <a href="/notes/#<%= course.subjectId %>"><%= course.subject %></a><%- icon('next',13) %>
+        <a href="<%= groupURL %>"><%= course.name %></a>
+      </nav>
+      <% }else{ %><nav class="crumb" aria-label="当前位置"><a href="/">首页</a><%- icon('next',13) %>
         <% if(course){ %><a href="/notes/">课程笔记</a><%- icon('next',13) %><a href="/notes/#<%= course.subjectId %>"><%= course.subject %></a>
         <% }else if(cat){ %><a href="<%= local_url(cat.path) %>"><%= cat_label(cat.name) %></a><% }else{ %><a href="/archives/">归档</a><% } %>
         <% if(group){ %><%- icon('next',13) %><a href="<%= groupURL %>"><%= group.name %></a><% } %>
-      </nav>
+      </nav><% } %>
       <h1<% if(page.title_id){ %> id="<%= page.title_id %>"<% } %>><% if(label){ %><%= shortTitle %><span class="lesson-label"><%= label %></span><% }else{ %><%= page.title %><% } %></h1>
       <div class="meta">
         <time datetime="<%= date_stamp(page) %>"><%- icon('calendar',15) %> <%= date_stamp(page) %></time>
@@ -27,6 +34,18 @@
         <% } %>
       </div>
     </header>
+    <% if(lecture){ %>
+    <div class="lecture-menus">
+      <details class="compact-toc" name="lecture-menu">
+        <summary><%- icon('page',15) %><%= page.course_intro ? '本篇目录' : '本节目录' %><%- icon('down',14) %></summary>
+        <nav aria-label="文章内导航"><%- tocHTML %></nav>
+      </details>
+      <details class="compact-toc" name="lecture-menu">
+        <summary><%- icon('book',15) %>课程目录<%- icon('down',14) %></summary>
+        <%- partial('parts/course-list',{course,position}) %>
+      </details>
+    </div>
+    <% }else{ %>
     <% if(course){ %>
     <details class="compact-toc">
       <summary>课程目录 · <%= page.course_intro ? '导读' : (hasIntro ? position : position+1)+' / '+(course.entries.length-(hasIntro ? 1 : 0)) %></summary>
@@ -34,10 +53,11 @@
     </details>
     <% } %>
     <% if (tocHTML) { %><details class="compact-toc"><summary>文章目录</summary><nav aria-label="文章内导航"><%- tocHTML %></nav></details><% } %>
+    <% } %>
     <% if(page.historical){ %>
     <aside class="dated">写于 <%= page.date.format('YYYY') %> 年。文中的版本、价格和外部资源可能已变化，旧下载地址仅作记录。安装软件请使用官方渠道。</aside>
     <% } %>
-    <div class="prose" id="article-body"><%- page.content %></div>
+    <div class="prose" id="article-body"><%- lecture ? lecture_body(page.content) : page.content %></div>
     <div class="post-end">
       <a href="#discussion"><%- icon('message',18) %> 参与讨论</a>
       <button type="button" class="only-js" id="copy-url"><%- icon('link',17) %> <span>复制链接</span></button>
@@ -57,6 +77,16 @@
   </article>
   <aside class="reader-side">
     <div class="stick">
+      <% if(lecture){ %>
+        <h2 class="section-heading"><%= page.course_intro ? '本篇目录' : '本节目录' %>
+          <small><%= page.course_intro ? '导读' : (hasIntro ? position : position+1)+' / '+(course.entries.length-(hasIntro ? 1 : 0)) %></small>
+        </h2>
+        <nav aria-label="文章目录" class="outline"><%- tocHTML %></nav>
+        <details class="lesson-syllabus">
+          <summary><%- icon('book',16) %>课程目录<%- icon('down',15) %></summary>
+          <%- partial('parts/course-list',{course,position}) %>
+        </details>
+      <% }else{ %>
       <% if(course){ %>
         <h2><a href="<%= groupURL %>"><%= course.name %></a></h2>
         <%- partial('parts/course-list',{course,position}) %>
@@ -73,6 +103,7 @@
       <% }else if(!course){ %>
         <h2>继续阅读</h2>
         <nav><a href="/notes/">课程笔记</a><a href="/photos/">摄影随记</a><a href="/archives/">文章归档</a></nav>
+      <% } %>
       <% } %>
     </div>
   </aside>

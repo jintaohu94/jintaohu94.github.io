@@ -1,6 +1,7 @@
 ---
 title: 六种单步法的绝对稳定域（MATLAB）
-date: 2026-12-21 17:42:18
+date: 2026-12-02 17:42:18
+permalink: /2026/12/21/ode-matlab-09/
 updated: 2026-12-22 07:41:48
 description: 在 MATLAB 中构造复平面网格，画出六种方法的绝对稳定域，沿负实轴读出步长限制。
 categories: Note
