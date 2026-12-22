@@ -1,3 +1,8 @@
+/* Noto Serif SC 700, subset from serif.woff2 and ode-song.woff2 for post titles. */
+@font-face {
+  font-family:"Jiangpan Story SC"; src:url(story-titles.woff2) format("woff2");
+  font-weight:700; font-display:swap; unicode-range:U+3000-9FFF,U+FF00-FFEF;
+}
 [data-layout=sunset] .orbit-front,
 [data-layout=orbit] .sunset-front { display:none; }
 [data-layout=orbit] .with-hero {
@@ -196,6 +201,7 @@
 }
 .short-list time,.timecode { font:13px/1.5 var(--numbers); color:var(--muted); font-variant-numeric:tabular-nums; }
 .short-list b { font:700 15px/1.65 var(--title); }
+.writing .lead-story h3,.writing .short-list b { font-family:"Jiangpan Story SC",var(--title); }
 .short-list span {
   color:var(--muted); font-size:13px; overflow:hidden; display:-webkit-box;
   -webkit-line-clamp:2; -webkit-box-orient:vertical;
