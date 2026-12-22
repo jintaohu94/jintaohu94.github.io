@@ -1,7 +1,7 @@
 ---
 title: Lesson 14 无监督学习概论
 date: 2026-12-22 11:39:12
-updated: 2026-12-22 11:51:16
+updated: 2026-12-22 13:44:35
 description: 拿掉鸢尾花的品种标签，还能从四个测量值中看出什么？用主成分分析、K 均值和高斯混合模型分别观察投影、分组和归属概率。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_14/cover.svg
 3. 数据也可以是一批文章或一张图。话题分析关心哪些词经常共同出现，链接分析关心结点之间的连接能反映出怎样的结构。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch13-unsupervised-learning.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch13-unsupervised-learning.py)
 
 上一节给鸢尾花补上了花瓣长、宽两列。这一次把 150 朵花都取出来，保留四个测量值，去掉最后的品种标签。
 

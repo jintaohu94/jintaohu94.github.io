@@ -1,7 +1,7 @@
 ---
 title: Lesson 9 提升方法
 date: 2026-12-22 11:31:35
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 一个阈值分不开的十个点，为什么三个阈值合起来就能分开？逐轮计算 AdaBoost 的样本权重、分类器系数和训练误差。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_9/cover.svg
 3. 用指数损失衡量分类结果，按前向分步法每次加入一项，可以推导出基本分类器的系数和样本权重的更新公式。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch08-adaboost.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch08-adaboost.py)
 
 ## 例 8.1　一个阈值能分对几个点？
 
@@ -257,4 +259,4 @@ $$
 
 尽量小。把 $r_{mi}=y_i-F_{m-1}(x_i)$ 看作新的输出，就得到用一棵回归树拟合残差的做法。装袋法可以分别在各个自助抽样集上训练模型，提升树的这一步则必须先知道前面几棵树的预测结果。
 
-> 例 8.1 与鸢尾花实验取自《统计学习方法》第 8 章[章节代码](https://github.com/wzyonggege/statistical-learning-method)。
+> 十个样本对应《统计学习方法》例 8.1，鸢尾花实验沿用第 8 章学习笔记中的算例。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

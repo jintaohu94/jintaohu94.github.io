@@ -1,7 +1,7 @@
 ---
 title: Lesson 12 条件随机场
 date: 2026-12-22 11:36:48
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 三个位置各有两个标记，一共八条路径。把其中一条的得分算到 3.2，再用枚举和前向递推求出它的条件概率。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_12/cover.svg
 3. 将所有可能路径的权重相加，可以求得归一化因子。前向、后向算法用来求概率，维特比算法用来求得分最高的一条路径。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch11-crf.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch11-crf.py)
 
 在隐马尔可夫模型中，我们既规定了从一个盒子转到另一个盒子的概率，又规定了每个盒子里红球和白球所占的比例。做标注时，如果只关心看到这些颜色以后，最可能的盒子序列是什么，能否直接计算 $P(Y\mid X)$？
 
@@ -291,4 +293,4 @@ $$
 
 第一项由训练标记直接计数，第二项是模型下的特征期望。对只依赖单个位置或相邻位置的特征，可以通过前向、后向概率求这个期望，再用梯度法或拟牛顿法更新参数。
 
-> 例 11.1、例 11.2 沿用《统计学习方法》第 11 章笔记中的矩阵。[原笔记列出的程序参考](https://blog.csdn.net/GrinAndBearIt/article/details/79229803)。
+> 两组矩阵对应《统计学习方法》例 11.1、例 11.2。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

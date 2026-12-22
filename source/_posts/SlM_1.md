@@ -1,7 +1,7 @@
 ---
 title: Lesson 1 概论
 date: 2023-10-18 08:00:00
-updated: 2023-10-25 10:13:40
+updated: 2026-12-22 13:44:35
 description: 给正弦曲线加一点噪声，再用不同次数的多项式拟合，观察最小二乘法、过拟合与正则化之间的关系。
 categories: Note
 tags:
@@ -20,6 +20,8 @@ cover: /assets/covers/fitting.svg
 5. 分类问题、标注问题和回归问题都是监督学习的重要问题。本书中介绍的统计学习方法包括感知机、$k$近邻法、朴素贝叶斯法、决策树、逻辑斯谛回归与最大熵模型、支持向量机、提升方法、EM算法、隐马尔可夫模型和条件随机场。这些方法是主要的分类、标注以及回归方法。它们又可以归类为生成方法与判别方法。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch01-polynomial-fitting.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch01-polynomial-fitting.py)
 
 ## <span id="使用最小二乘法拟和曲线"></span>使用最小二乘法拟合曲线
 

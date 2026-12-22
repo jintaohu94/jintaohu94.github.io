@@ -1,7 +1,7 @@
 ---
 title: Lesson 5 朴素贝叶斯法
 date: 2026-12-22 11:23:42
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 已知花瓣长 1.3 厘米，怎样判断它更像哪一种鸢尾花？从贝叶斯公式推到对数后验，用四个测量值核对手写分类器和 GaussianNB。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_5/cover.svg
 3. 在 0-1 损失下，将样本分给后验概率最大的类，可以使给定这个样本的条件风险最小。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch04-naive-bayes.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch04-naive-bayes.py)
 
 上一节只量了鸢尾花的萼片。这次再量一下花瓣，得到一组数据
 
@@ -239,4 +241,4 @@ plt.show()
 
 若改做文本分类，特征为词出现的次数，可以考虑 `MultinomialNB`。若只记一个词在文中有没有出现，则可以考虑 `BernoulliNB`。三种模型的差别在于对特征分布所作的假设。
 
-> 本节沿用《统计学习方法》第 4 章[配套程序](https://github.com/wzyonggege/statistical-learning-method)中的鸢尾花算例。
+> 本节采用《统计学习方法》第 4 章学习笔记中的鸢尾花算例。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

@@ -1,7 +1,7 @@
 ---
 title: Lesson 13 监督学习方法总结
 date: 2026-12-22 11:38:06
-updated: 2026-12-22 11:51:16
+updated: 2026-12-22 13:44:35
 description: 把感知机、近邻法、决策树、支持向量机和序列模型放在一起，按问题、模型、策略与算法对照，再用同一组分数比较四种损失。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_13/cover.svg
 3. 回到《概论》中讲的模型、策略和算法。模型规定可以学到什么函数，策略规定按什么标准比较，算法说明这个标准怎样落实到计算中。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch12-supervised-learning.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch12-supervised-learning.py)
 
 前面几篇反复用同一批鸢尾花做实验。有的程序只分错一朵，有的得到了 100% 的准确率。把这些结果直接排个名合不合适？先把各节所用的输入、输出和学习方法理一遍，最后再把它们放在相同的样本划分上试一次。
 

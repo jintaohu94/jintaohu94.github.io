@@ -1,7 +1,7 @@
 ---
 title: Python 绘图
 date: 2023-10-18 09:00:00
-updated: 2023-10-19 13:27:42
+updated: 2026-12-22 13:44:35
 description: 同一组平方数，画成折线、散点和渐变色会有什么不同？用 Matplotlib 设置坐标轴、配色与图片导出。
 categories: Note
 tags:
@@ -16,6 +16,8 @@ cover: /assets/covers/plot.svg
 下面是python的绘图的简单介绍：
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/appendix-matplotlib.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/appendix-matplotlib.py)
 
 ## 用折线图表示平方数
 

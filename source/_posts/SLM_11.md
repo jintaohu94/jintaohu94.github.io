@@ -1,7 +1,7 @@
 ---
 title: Lesson 11 隐马尔可夫模型
 date: 2026-12-22 11:33:41
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 看到红、白、红、白四个球，怎样反推取球的盒子？用前向、后向和维特比算法分别计算观测概率、状态后验与最优路径。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_11/cover.svg
 3. 当训练样本中只给出观测序列时，把状态序列作为隐变量，用 EM 算法估计参数，就得到 Baum–Welch 算法。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch10-hmm.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch10-hmm.py)
 
 上一节每次重新掷硬币 $A$ 来决定用 $B$ 还是 $C$。现在把硬币换成三个装有红球和白球的盒子，下一次从哪个盒子取球，要看这一次选中了哪个盒子。每次取出一个球，记下颜色再放回去。
 
@@ -320,4 +322,4 @@ print(f"更新前 {p2:.9f}，更新后 {p_new:.9f}")
 
 一共取球 8 次，盒子之间只发生 7 次转移，两个分母的求和上限因此相差 1。上述程序只演示一次更新。序列很长时，直接连乘会出现数值下溢，可以在每个时刻做缩放并保留缩放系数，或改在对数域中递推。
 
-> 两组参数和观测序列来自《统计学习方法》习题 10.1、10.2。[原笔记列出的程序参考](https://blog.csdn.net/tudaodiaozhale)。
+> 两组参数和观测序列来自《统计学习方法》习题 10.1、10.2。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

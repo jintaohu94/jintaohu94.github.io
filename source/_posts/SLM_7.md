@@ -1,7 +1,7 @@
 ---
 title: Lesson 7 逻辑斯谛回归与最大熵模型
 date: 2026-12-22 11:28:07
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 同一条分类直线还能告诉我们什么？用鸢尾花计算分类概率，再用 14 条天气记录说明特征约束怎样决定最大熵模型。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_7/cover.svg
 3. 两者都可以写成对数线性模型。前面用到的萼片长度可以作为数值特征，“天气为阴且适合外出”也可以写成一个取 0 或 1 的特征函数。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch06-logistic-maxent.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch06-logistic-maxent.py)
 
 在 $k$ 近邻法中，我们取了一朵萼片长 6.0 厘米、宽 3.0 厘米的花，三个近邻都属于第 1 类。如果把萼片宽度增加一点，预测的把握会怎样变化？
 
@@ -308,4 +310,4 @@ for eps in (0.02, 0.10):
 
 各列依次为 $\varepsilon$、迭代次数、预测 `no` 和 `yes` 的概率。两次都判断为 `yes`，给出的概率却不同。再看原始记录，阴天只出现过四次，接近 1 的计算结果并不能说明今后遇到阴天就一定外出。
 
-> 鸢尾花与天气记录沿用《统计学习方法》第 6 章的[配套算例](https://github.com/wzyonggege/statistical-learning-method)。
+> 鸢尾花与天气记录沿用《统计学习方法》第 6 章学习笔记中的算例。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

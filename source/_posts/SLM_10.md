@@ -1,7 +1,7 @@
 ---
 title: Lesson 10 EM 算法及其推广
 date: 2026-12-22 11:32:52
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 只记下十次抛硬币的结果，能反推出三枚硬币各自的正面概率吗？从两组初值手算 E 步和 M 步，解释相同似然背后的不同解。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_10/cover.svg
 3. 每次迭代后观测数据的似然不会减小。仅凭似然不再变化，还不能判定找到了唯一的一组参数。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch09-em.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch09-em.py)
 
 ## 三枚硬币
 
@@ -302,4 +304,4 @@ plt.show()
 
 程序给方差设置了一个很小的下限，防止某个成分只贴住一个数据点时方差趋于 0。若把初始的两个均值、方差和权重都设成相同的值，两个成分会怎样变化？从 E 步开始看，每个样本的两份权重完全相等，下一轮仍然无法把它们分开。
 
-> 三硬币实验的数据和两组初值沿用《统计学习方法》第 9 章的[配套程序](https://github.com/wzyonggege/statistical-learning-method)。
+> 三硬币实验的观测数据和两组初值沿用《统计学习方法》第 9 章学习笔记中的设置。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

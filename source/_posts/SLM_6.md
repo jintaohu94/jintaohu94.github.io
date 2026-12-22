@@ -1,7 +1,7 @@
 ---
 title: Lesson 6 决策树
 date: 2026-12-22 11:25:06
-updated: 2026-12-22 11:53:25
+updated: 2026-12-22 13:44:35
 description: 15 条贷款申请记录里，先问年龄、工作还是住房？逐列计算信息增益，按 ID3 长出一棵树，再看剪枝会改变哪些判断。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_6/cover.svg
 3. 训练样本分得越细，每个叶结点中的样本就越少。生成树以后还要考虑，保留一个分支所减少的误差是否值得增加这部分复杂度。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch05-decision-tree.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch05-decision-tree.py)
 
 ## 例 5.1　先问哪一个问题？
 
@@ -280,4 +282,4 @@ plt.show()
 
 `max_depth` 在树生长时限制深度。若要比较生成以后再剪去子树的结果，可以考察 `ccp_alpha`，它使用按样本权重归一化的叶结点不纯度，数值不能直接套用前面按人数计算的 3。
 
-> 例 5.1、例 5.3 采用《统计学习方法》第 5 章的贷款申请表，数据见[章节代码](https://github.com/wzyonggege/statistical-learning-method)。
+> 例 5.1 和例 5.3 中的 15 条贷款申请记录取自《统计学习方法》第 5 章。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

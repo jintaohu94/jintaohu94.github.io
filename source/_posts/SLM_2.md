@@ -1,7 +1,7 @@
 ---
 title: Lesson 2 感知机
 date: 2023-10-19 08:00:00
-updated: 2023-10-19 08:00:00
+updated: 2026-12-22 13:44:35
 description: 从鸢尾花的萼片长度和宽度出发，用一条直线分开两类样本，再比较手写感知机与 scikit-learn 的结果。
 categories: Note
 tags:
@@ -40,6 +40,8 @@ $$
 当训练数据集线性可分时，感知机学习算法存在无穷多个解，其解由于不同的初值或不同的迭代顺序而可能有所不同。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch02-perceptron.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch02-perceptron.py)
 
 ## 二分类模型
 

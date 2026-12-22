@@ -1,7 +1,7 @@
 ---
 title: Lesson 8 支持向量机
 date: 2026-12-22 11:29:04
-updated: 2026-12-22 11:51:17
+updated: 2026-12-22 13:44:35
 description: 两类鸢尾花之间可以画出许多条直线，哪一条留出的间隔最大？从点到直线的距离推到对偶问题，手写 SMO 并标出支持向量。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_8/cover.svg
 3. 对偶问题中，训练样本以内积的形式出现。用核函数代替内积，可以在原来的输入空间得到非线性的分类边界。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch07-svm.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch07-svm.py)
 
 学感知机时，同一批点换一个训练次序，可能得到另一条分类直线。若有许多条直线都能把样本分开，我们还可以再提一个要求，让最近的点离这条直线尽可能远。
 
@@ -299,4 +301,4 @@ plt.show()
 
 换成高斯核以后，这次测试多分错了一朵花。要比较两种核，还应在训练集上选择 $C$ 和 $\gamma$，再用保留的样本检验。
 
-> 鸢尾花实验参考《统计学习方法》第 7 章的[章节代码](https://github.com/wzyonggege/statistical-learning-method)。
+> 鸢尾花实验沿用《统计学习方法》第 7 章学习笔记中的数据。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)

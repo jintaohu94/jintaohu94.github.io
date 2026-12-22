@@ -1,7 +1,7 @@
 ---
 title: Lesson 4 k 近邻法
 date: 2026-12-22 11:23:01
-updated: 2026-12-22 11:53:36
+updated: 2026-12-22 13:44:35
 description: 换一种距离，最近的点会变吗？从三个点的距离算起，用三个近邻判断鸢尾花的品种，再看 kd 树为什么要回溯。
 categories: Note
 tags:
@@ -18,6 +18,8 @@ cover: /images/SLM_4/cover.svg
 3. 搜索近邻时可以逐点计算距离，也可以先把训练样本存入 kd 树，查询时利用距离排除一部分区域。
 
 <!-- more -->
+
+> [统计学习方法第二版学习手册](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook) · [Jupyter Notebook](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/notebooks/ch03-knn.ipynb) · [Python 脚本](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/scripts/ch03-knn.py)
 
 在《感知机》一节，我们用萼片的长度和宽度把两种鸢尾花画在了平面上。上一篇又用 Matplotlib 画了散点图。现在往图上加一个点 $(6.0,3.0)$，先不画分类直线，只看它附近的几朵花，能不能判断它的品种？
 
@@ -294,4 +296,4 @@ print("与逐点搜索一致", idx3[0, 0] == brute.argmin())
 
 逐点搜索需要计算 40 万个距离。这一次树只做了 146 次距离计算，就找到了同一个样本。这个数随点的分布、维数和叶结点的大小而变，不能直接当成运行时间的加速倍数。只查一次还要计入建树的开销，多次查询同一批数据时才可以反复利用已建好的树。
 
-> 例 3.1、例 3.2 取自《统计学习方法》第 3 章。程序参考[章节代码](https://github.com/wzyonggege/statistical-learning-method)，按同一组训练样本重新计算。
+> 例 3.1 和例 3.2 取自李航《统计学习方法》第 3 章。距离与近邻搜索结果均用本篇程序重新计算。 [算例来源](https://github.com/jintaohu94/statistical-learning-methods-2e-handbook/blob/main/REFERENCES.md)
