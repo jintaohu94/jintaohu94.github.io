@@ -96,6 +96,10 @@ for (const file of files) {
   const title=withTag('title')[0]?.node.childNodes[0]?.value;
   assert(name && title?.endsWith(name),'Site title missing or inconsistent: '+file);
   if(file==='index.html'){
+    for(const weight of [400,700]){
+      const font = text.match(new RegExp('/(assets/story-sc-'+weight+'-[a-f0-9]{12}\\.woff2)'))?.[1];
+      assert(font && files.has(font), 'Missing generated home font for weight '+weight);
+    }
     const heading=withTag('h1').find(el=>el.a.id==='blog-name');
     assert(heading?.node.childNodes[0]?.value===name,'Missing or incorrect home masthead');
     assert(withTag('audio').length===3 && withTag('audio').every(el=>el.a.src?.startsWith('/assets/voice-') && el.a.preload==='none'), 'Missing or preloaded voice notes');

@@ -1,3 +1,6 @@
+Jiangpan Story SC is a subset of Noto Serif SC (weights 400 and 700).
+© 2017-2023 Adobe (http://www.adobe.com/).
+
 Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

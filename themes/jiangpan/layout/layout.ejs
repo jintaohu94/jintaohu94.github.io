@@ -37,6 +37,17 @@ const articles = post || ['archives','categories','tags','photos','notes'].inclu
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="<%= config.title %>">
   <link rel="preload" as="font" type="font/woff2" href="/assets/hand.woff2" crossorigin>
+  <% if(page.__index || post || articles || here==='projects'){ %>
+  <style>
+    <% for(const font of story_fonts(hero)){ %>
+    @font-face {
+      font-family:"Jiangpan Story SC"; font-weight:<%= font.weight %>; font-display:swap;
+      src:url("/<%= font.path %>") format("woff2");
+      unicode-range:U+3000-9FFF,U+F900-FAFF,U+FE10-FE4F,U+FF00-FFEF,U+20000-323AF;
+    }
+    <% } %>
+  </style>
+  <% } %>
   <script>
     document.documentElement.className='js';
     try {

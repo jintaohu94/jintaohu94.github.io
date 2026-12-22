@@ -1,7 +1,6 @@
 <%
 const [latest,...others] = site.posts.sort('-date').limit(4).toArray();
 const audioNotes = voice_notes(site.posts);
-const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
 %>
 <div class="orbit-front">
   <div class="opening">
@@ -50,9 +49,9 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
   <div class="journal-columns">
     <section class="writing" aria-labelledby="writing">
       <h2 class="column-name" id="writing">最新文章<span></span></h2>
-      <% if(latest){ %>
+      <% if(latest){ const story = home_story(latest); %>
       <article class="lead-story">
-        <a class="net" href="<%= local_url(latest.path) %>" aria-label="阅读《<%= titleOf(latest) %>》">
+        <a class="net" href="<%= story.href %>" aria-label="<%= story.guide ? '打开' + story.title : '阅读《' + story.title + '》' %>">
           <img class="ink-art" src="/assets/ink-notes.webp" alt="" width="800" height="800">
           <svg class="sketch-trace" viewBox="0 0 2048 2048" aria-hidden="true">
             <path pathLength="1" d="M624 484C498 371 384 360 436 499S557 692 609 568C674 412 857 285 818 462S704 664 623 485Z"/>
@@ -61,19 +60,22 @@ const titleOf = p => [p.title,p.topic].filter(Boolean).join(' · ');
           </svg>
         </a>
         <div>
-          <p class="dateline"><%= latest.series || cat_label(cat_of(latest)?.name) || '最新文章' %> · <time datetime="<%= date_stamp(latest) %>"><%= latest.date.format('YYYY.MM.DD') %></time></p>
-          <h3><a href="<%= local_url(latest.path) %>"><%= titleOf(latest) %></a></h3>
-          <p class="synopsis"><%= intro(latest) %></p>
-          <a class="ink-link" href="<%= local_url(latest.path) %>">阅读全文 <%- icon('right',16) %></a>
+          <p class="dateline"><%= story.section %> · <time datetime="<%= date_stamp(latest) %>"><%= latest.date.format('YYYY.MM.DD') %></time></p>
+          <h3><a href="<%= story.href %>"><%= story.title %></a></h3>
+          <p class="synopsis"><%= story.description %></p>
+          <div class="story-actions">
+            <a class="ink-link" href="<%= story.href %>"><%= story.action %> <%- icon('right',16) %></a>
+            <% if(story.guide){ %><a class="ink-link guide-link" href="<%= story.guide %>">使用教程</a><% } %>
+          </div>
         </div>
       </article>
       <% } %>
       <div class="short-list">
-        <% for(const p of others){ %>
-        <a href="<%= local_url(p.path) %>">
+        <% for(const p of others){ const story = home_story(p); %>
+        <a href="<%= story.href %>">
           <time datetime="<%= date_stamp(p) %>"><%= p.date.format('MM-DD') %></time>
-          <b><%= titleOf(p) %></b>
-          <span><%= intro(p) %></span>
+          <b><%= story.title %></b>
+          <span><%= story.description %></span>
         </a>
         <% } %>
       </div>

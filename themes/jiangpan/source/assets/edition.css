@@ -57,6 +57,13 @@
 .brand span { font:400 clamp(19px,1.86vw,25px)/1.25 var(--hand); letter-spacing:-.02em; }
 .switching-theme *, .switching-theme *::before, .switching-theme *::after { transition:none !important; }
 .community :is(h1,h2) { font-family:var(--title); }
+.writing .lead-story h3, .writing .short-list b, .home .entry h2,
+.article-head h1, .timeline .archive-title, .community .project h2 {
+  font-family:"Jiangpan Story SC",var(--title);
+  font-weight:700;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
 .palette .pop { min-width:177px; max-height:calc(100dvh - 88px); overflow:auto; overscroll-behavior:contain; }
 .palette small { display:block; font:12px/1.4 var(--body); color:var(--muted); margin:7px 10px 3px; }
 .palette button+small { padding-top:10px; border-top:1px solid var(--line); }

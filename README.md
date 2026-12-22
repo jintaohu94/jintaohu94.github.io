@@ -18,6 +18,10 @@ npm start
 
 手绘首页的大图支持点亮信号、拖动右侧波形调频，也可用键盘左右键调频。左栏自动选取最新的四篇文章，点击书桌插画进入最新文章。右栏按[朗读清单](themes/jiangpan/voices.json)展示三段上海随记。点击小船可播放或暂停当前一段，拖动列表里的波形可调整进度，点击标题查看原文。朗读根据随记日期与摘要在本机用 [MeloTTS](https://huggingface.co/myshell-ai/MeloTTS-Chinese) 合成。
 
+在[主题配置](themes/jiangpan/_config.yml)的项目下填写 `post`，值为对应文章的网址名，如 `brain-atlas`。两套首页会用项目名和一句话简介，点击标题或配图打开项目，「使用教程」链接到原文。其他文章沿用原来的跳转方式。
+
+每次生成时，[标题字体脚本](scripts/story-font.js)会用 `tools/fonts/` 中的 Noto Serif SC 字库提取文章标题、副标题、项目名和手绘首页最新文章摘要所需的字。新文章自动更新字库和缓存地址。字体许可见 [OFL](themes/jiangpan/source/assets/noto-serif-sc-LICENSE.txt)。
+
 ## 写一篇文章
 
 1. 运行 `npm run draft -- shanghai-walk`，编辑 `source/_drafts/shanghai-walk.md`。请把示例短名换成这篇文章独有的文件名。标题、文件名、分类和标签都支持中文。

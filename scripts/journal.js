@@ -64,6 +64,18 @@ helper('cat_label', value => label('categories', value));
 helper('tag_label', value => label('tags', value));
 helper('cat_of', category);
 helper('intro', getSummary);
+// Project posts open the tool from the home page. The post keeps its own permalink.
+helper('home_story', post => {
+  const project = hexo.theme.config.projects?.find(item => item.post && item.post === post.slug);
+  return {
+    section: post.series || label('categories', category(post)?.name) || '最新文章',
+    title: project?.title || [post.title, post.topic].filter(Boolean).join(' · '),
+    href: project?.url || clean(post.path),
+    description: project?.description || getSummary(post),
+    action: project ? (project.sample_label || '打开项目') : '阅读全文',
+    guide: project ? clean(post.path) : null
+  };
+});
 helper('date_stamp', dateStamp);
 const recordings = JSON.parse(fs.readFileSync(path.join(hexo.base_dir,'themes/jiangpan/voices.json'),'utf8'));
 helper('voice_notes', posts => {

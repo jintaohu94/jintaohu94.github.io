@@ -6,7 +6,9 @@
   <div class="project-grid">
     <% for(const item of theme.projects){ const outside=item.sample?.startsWith('https://'); %>
     <article class="sheet project">
+      <% if(item.post){ %><a href="<%= item.url %>" aria-label="<%= item.title %>"><% } %>
       <img src="<%= item.image %>" width="600" height="235" alt="">
+      <% if(item.post){ %></a><% } %>
       <div class="project-body">
         <h2><a href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%= item.title %></a></h2>
         <p><%= item.description %></p>

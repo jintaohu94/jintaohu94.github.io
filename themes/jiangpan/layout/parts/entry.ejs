@@ -1,21 +1,26 @@
-<% const cat=cat_of(p); %>
+<% const cat=cat_of(p), story=home_story(p); %>
 <article class="panel entry">
   <div class="entry-copy">
-    <h2><a href="<%= local_url(p.path) %>"><%= p.title %><% if(p.topic){ %> · <%= p.topic %><% } %></a></h2>
+    <h2><a href="<%= story.href %>"><%= story.title %></a></h2>
     <div class="meta">
       <time datetime="<%= date_stamp(p) %>"><%- icon('calendar',15) %><%= date_stamp(p) %></time>
       <% if(cat){ %><a class="subject" href="<%= local_url(cat.path) %>"><%- icon('folder',16) %><%= cat_label(cat.name) %></a><% } %>
-      <span class="read-time"><%- icon('clock',15) %><%= estimated_time(p) %> 分钟</span>
+      <% if(!story.guide){ %><span class="read-time"><%- icon('clock',15) %><%= estimated_time(p) %> 分钟</span><% } %>
     </div>
-    <p><%= intro(p) %></p>
+    <p><%= story.description %></p>
     <div class="pills">
-      <% if(p.series){ const seriesId=series_info(p).id; %>
-      <a href="/notes/#<%= encodeURIComponent(seriesId) %>"><%= p.series %></a>
+      <% if(story.guide){ %>
+        <a href="<%= story.href %>"><%= story.action %> →</a>
+        <a href="<%= story.guide %>">使用教程</a>
+      <% } else { %>
+        <% if(p.series){ const seriesId=series_info(p).id; %>
+        <a href="/notes/#<%= encodeURIComponent(seriesId) %>"><%= p.series %></a>
+        <% } %>
+        <% for(const tag of p.tags.toArray()){ %><a href="<%= local_url(tag.path) %>"><%= tag_label(tag.name) %></a><% } %>
       <% } %>
-      <% for(const tag of p.tags.toArray()){ %><a href="<%= local_url(tag.path) %>"><%= tag_label(tag.name) %></a><% } %>
     </div>
   </div>
-  <a class="thumb" href="<%= local_url(p.path) %>" tabindex="-1" aria-hidden="true">
+  <a class="thumb" href="<%= story.href %>" tabindex="-1" aria-hidden="true">
     <img width="390" height="248" src="<%= cover_small(p.cover) %>" loading="lazy" decoding="async" alt="">
   </a>
 </article>
