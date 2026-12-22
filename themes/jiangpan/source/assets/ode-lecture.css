@@ -27,7 +27,7 @@ main.wrap > .ode-lesson:first-child { margin-top:clamp(24px,3.3vw,48px); }
 .ode-lesson .article-head { margin-bottom:1.28rem; padding-bottom:1.18rem; }
 .ode-lesson .crumb { gap:4px 7px; font:14px/1.75 var(--lecture-ui); }
 .ode-lesson .article-head h1 {
-  font:700 clamp(30px,2.65vw,36px)/1.4 var(--lecture-serif);
+  font:700 clamp(30px,2.65vw,36px)/1.4 var(--story-title);
   margin:15px 0 12px; text-wrap:balance;
 }
 .ode-lesson .article-head .meta { font:13px/1.85 var(--lecture-ui); gap:5px 13px; }
@@ -51,7 +51,7 @@ main.wrap > .ode-lesson:first-child { margin-top:clamp(24px,3.3vw,48px); }
   content:""; flex:none; height:.9em; border-left:1px solid var(--line); margin-inline:1em;
 }
 .ode-lesson .ode-links a:hover { text-decoration:underline; }
-.ode-lesson .prose :is(h2,h3,h4) { font-family:var(--lecture-serif); font-weight:700; text-wrap:pretty; }
+.ode-lesson .prose :is(h2,h3,h4) { text-wrap:pretty; }
 .ode-lesson .prose h2 { font-size:1.4em; color:var(--chapter); margin:1.72em 0 .6em; }
 .ode-lesson .prose h3 { font-size:1.16em; margin:1.5em 0 .5em; }
 .ode-lesson .prose h4 { font-size:1.04em; margin:1.3em 0 .5em; }
@@ -137,7 +137,7 @@ main.wrap > .ode-lesson:first-child { margin-top:clamp(24px,3.3vw,48px); }
 .ode-lesson .reader-side .stick { top:32px; max-height:calc(100vh - 56px); padding:0 12px 8px 1px; }
 .ode-lesson .section-heading {
   display:flex; align-items:center; justify-content:space-between;
-  font:700 18px/1.45 var(--lecture-serif); margin:0 0 15px;
+  font:700 18px/1.45 var(--story-title); margin:0 0 15px;
 }
 .ode-lesson .section-heading small { font:14px/1.5 var(--numbers); color:var(--muted); }
 .ode-lesson .reader-side nav { padding-left:0; }

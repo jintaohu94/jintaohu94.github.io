@@ -14,6 +14,7 @@
 :root {
   --hand:Georgia,"Jiangpan Hand","STKaiti","KaiTi",var(--title);
   --title:Georgia,"Jiangpan Serif","Jiangpan Titles","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --story-title:"Jiangpan Story SC",var(--title);
   --song:Georgia,"Jiangpan Song","Songti SC","Noto Serif CJK SC","SimSun",serif;
   --nav-font:var(--body);
   --spread:min(1160px,91%);
@@ -58,8 +59,9 @@
 .switching-theme *, .switching-theme *::before, .switching-theme *::after { transition:none !important; }
 .community :is(h1,h2) { font-family:var(--title); }
 .writing .lead-story h3, .writing .short-list b, .home .entry h2,
+.reader-grid .prose :is(h1,h2,h3,h4,h5,h6), .reader-side h2, .discussion-heading h2,
 .article-head h1, .timeline .archive-title, .community .project h2 {
-  font-family:"Jiangpan Story SC",var(--title);
+  font-family:var(--story-title);
   font-weight:700;
   overflow-wrap:anywhere;
   text-wrap:balance;

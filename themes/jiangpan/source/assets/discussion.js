@@ -2,7 +2,7 @@
 (() => {
   const area=document.querySelector('#discussion');
   const $=selector=>area.querySelector(selector);
-  const {api,available,local,unavailable}=window.journalInteractions;
+  const {api,available,local,unavailable,requestId}=window.journalInteractions;
   const post=new URL(document.querySelector('link[rel="canonical"]').href).pathname;
   const form=$('#comment-form'), field=$('#comment-text'), nickname=$('#comment-name');
   const editor=$('#comment-write'), preview=$('#comment-preview'), result=$('#comment-result');
@@ -211,7 +211,7 @@
     if(busy || !field.value.trim()) return;
     ++sequence;
     busy=more.disabled=refresh.disabled=true;
-    request??=crypto.randomUUID();
+    request??=requestId();
     controls();
     status.textContent='';
     try{

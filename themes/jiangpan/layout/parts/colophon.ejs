@@ -1,13 +1,17 @@
 <footer class="wrap footer colophon">
   <p class="byline">© <%= theme.since %>–<%= new Date().getFullYear() %> <a href="/about/"><%= config.author %></a> <span>·</span> <%= config.title %></p>
-  <div class="visitor-actions only-js" aria-label="博客互动" role="group">
-    <% if(currentPath!=='/404.html'){ %>
-    <span class="visits" title="全站累计浏览次数"><%- icon('eye',17) %> 浏览 <span id="view-total">—</span></span>
+  <div class="visitor-actions" aria-label="博客互动" role="group">
+    <% if(currentPath!=='/404.html'){ const counts = published_counts(); %>
+    <span class="visits" title="全站累计浏览次数"><%- icon('eye',17) %> 浏览 <span id="view-total"><%= counts?.views ?? '—' %></span></span>
     <button type="button" class="appreciate" aria-pressed="false" aria-label="喜欢这个博客" title="喜欢这个博客" disabled>
-      <%- icon('heart',18) %> <span id="like-total">—</span>
+      <%- icon('heart',18) %> <span id="like-total"><%= counts?.likes ?? '—' %></span>
     </button>
+    <span class="counts-info"<%- counts ? '' : ' hidden' %>>
+      <span role="status" class="counts-state"><%= counts ? '发布时统计' : '' %></span>
+      <button type="button" class="counts-retry" hidden>重新加载</button>
+    </span>
     <% } %>
-    <a href="/archives/" class="surprise" title="随机打开一篇文章"><%- icon('shuffle',16) %> 随机读一篇</a>
+    <a href="/archives/" class="surprise only-js" title="随机打开一篇文章"><%- icon('shuffle',16) %> 随机读一篇</a>
     <span role="status" class="reaction-note"></span>
   </div>
   <nav aria-label="页脚导航">

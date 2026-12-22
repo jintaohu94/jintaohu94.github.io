@@ -11,6 +11,8 @@
 .visitor-actions { position:relative; flex-wrap:wrap; justify-content:center; gap:6px 19px; color:var(--sub); }
 .visitor-actions :is(.visits,button,a) { min-height:40px; gap:6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .appreciate { position:relative; min-width:46px; padding:0 4px; justify-content:center; }
+.counts-info { display:flex; order:1; align-items:center; justify-content:center; gap:8px; color:var(--muted); }
+.counts-info .counts-retry { color:var(--display-accent); text-decoration:underline; text-underline-offset:3px; }
 .icon-heart { color:#d64054; fill:#ed5365; stroke-width:1.45; }
 [data-theme=dark] .icon-heart { color:#ff8398; fill:#ff748b; }
 .appreciate[aria-pressed=true],.appreciate:enabled:hover { color:#c7314e; }
@@ -18,7 +20,7 @@
 .appreciate[aria-pressed=true] .icon { fill:currentColor; transform:scale(1.12); }
 .appreciate[aria-pressed=true]::after { content:""; position:absolute; left:11px; bottom:3px; width:4px; height:4px; background:currentColor; border-radius:50%; }
 .appreciate:not(:disabled):hover .icon { transform:scale(1.18); }
-.appreciate:disabled { cursor:default; }
+.appreciate:disabled { cursor:default; color:inherit; opacity:1; }
 .appreciate.pop-heart .icon { animation:heartbeat .58s ease; }
 .appreciate.pop-heart::before { content:"♥"; position:absolute; left:9px; top:1px; opacity:0; color:#ee526c; animation:fly-heart .8s ease-out; }
 .reaction-note { position:absolute; bottom:98%; color:var(--display-accent); padding:1px 5px; font:13px/1.5 var(--body); text-align:center; }
@@ -26,7 +28,9 @@
 @keyframes fly-heart { 12% { opacity:1; } 100% { transform:translate(9px,-29px) scale(.65); opacity:0; } }
 @media(max-width:1060px) {
   .colophon { justify-content:center; flex-direction:column; padding-top:20px; gap:7px; }
-  .visitor-actions { order:-1; margin-bottom:3px; }
+  .visitor-actions { order:-1; width:100%; margin-bottom:3px; }
+  .visitor-actions :is(.visits,.appreciate,.surprise) { min-height:44px; font-size:14px; }
+  .counts-info { flex-basis:100%; }
 }
 @media(max-width:430px) {
   .colophon { font-size:12px; padding-bottom:45px; }

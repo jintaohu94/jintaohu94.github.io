@@ -89,7 +89,12 @@ for (const file of files) {
       'Expected an HTTPS interaction origin: '+file);
     assert(withTag('script').some(s=>/^\/assets\/interaction\.js\?v=[a-f0-9]{12}$/.test(s.a.src)),
       'Missing versioned interaction script: '+file);
-    if(file!=='404.html') assert(text.includes('id="like-total"') && text.includes('id="view-total"'), 'Missing footer counts: '+file);
+    if(file!=='404.html'){
+      const actions=withTag('div').find(el=>el.a.class?.split(/\s+/).includes('visitor-actions'));
+      assert(actions && !actions.a.class.includes('only-js') && text.includes('id="like-total"') &&
+        text.includes('id="view-total"') && withTag('button').some(el=>el.a.class==='counts-retry'),
+        'Missing visible footer counts or retry button: '+file);
+    }
   }
   const name=withTag('meta').find(el=>el.a.property==='og:site_name')?.a.content;
   siteNames.add(name);
@@ -146,6 +151,8 @@ for (const file of files) {
   assert(!text.includes('katex-error') && !text.includes('undefined/'), 'Rendering error: '+file);
   if(anchors.has('article-body')) {
     posts.add(file);
+    const storyFont=text.match(/\/(assets\/story-sc-700-[a-f0-9]{12}\.woff2)/)?.[1];
+    assert(storyFont && files.has(storyFont), 'Missing article heading font: '+file);
     const panel=withTag('section').find(el=>el.a.id==='discussion');
     const form=withTag('form').find(el=>el.a.id==='comment-form');
     assert(panel && withTag('a').some(el=>el.a.href==='#discussion') &&

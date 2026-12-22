@@ -39,7 +39,7 @@ const articles = post || ['archives','categories','tags','photos','notes'].inclu
   <link rel="preload" as="font" type="font/woff2" href="/assets/hand.woff2" crossorigin>
   <% if(page.__index || post || articles || here==='projects'){ %>
   <style>
-    <% for(const font of story_fonts(hero)){ %>
+    <% for(const font of story_fonts(hero, post)){ %>
     @font-face {
       font-family:"Jiangpan Story SC"; font-weight:<%= font.weight %>; font-display:swap;
       src:url("/<%= font.path %>") format("woff2");

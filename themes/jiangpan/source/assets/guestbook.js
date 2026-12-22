@@ -10,7 +10,7 @@
   const note=$('#load-note');
   const more=$('#more-messages');
   const refresh=$('#reload-messages');
-  const {api,available,local,unavailable}=window.journalInteractions;
+  const {api,available,local,unavailable,requestId}=window.journalInteractions;
   if(!available){
     note.textContent=unavailable;
     $('#posting-note').textContent='服务连接后就可以在这里留言。';
@@ -95,7 +95,7 @@
     ++seq;
     more.disabled=refresh.disabled=true;
     lock(true);
-    request ??= crypto.randomUUID();
+    request ??= requestId();
     status.textContent='正在发送…';
     try{
       const data=await api('messages',{

@@ -20,7 +20,7 @@ npm start
 
 在[主题配置](themes/jiangpan/_config.yml)的项目下填写 `post`，值为对应文章的网址名，如 `brain-atlas`。两套首页会用项目名和一句话简介，点击标题或配图打开项目，「使用教程」链接到原文。其他文章沿用原来的跳转方式。
 
-每次生成时，[标题字体脚本](scripts/story-font.js)会用 `tools/fonts/` 中的 Noto Serif SC 字库提取文章标题、副标题、项目名和手绘首页最新文章摘要所需的字。新文章自动更新字库和缓存地址。字体许可见 [OFL](themes/jiangpan/source/assets/noto-serif-sc-LICENSE.txt)。
+每次生成时，[标题字体脚本](scripts/story-font.js)会用 `tools/fonts/` 中的 Noto Serif SC 字库提取文章标题、副标题、项目名和手绘首页最新文章摘要所需的字。文章页单独加载包含正文各级标题的字体。新文章自动更新字库和缓存地址。字体许可见 [OFL](themes/jiangpan/source/assets/noto-serif-sc-LICENSE.txt)。
 
 ## 写一篇文章
 
@@ -87,6 +87,8 @@ git push origin main
 新文章自动显示讨论区。原文章头部的 `comments: false` 仅属于旧版评论系统，现有讨论按文章的固定网址区分。更新旧文时请保留日期和文件名。原有留言和友链申请保留在[留言板](source/guestbook/)。用「管理留言」按编号隐藏或恢复评论和留言。
 
 [线上留言板](https://jintaohu94.github.io/guestbook/)、全站浏览量和红心由[独立的互动服务](interaction/README.md)保存。访客无需账号，点亮红心后可以再次点击取消。正常发布文章无需重新部署互动服务。
+
+GitHub Pages 构建时通过 `/api/status` 读取一次全站公开浏览量和喜欢数，不增加计数。页脚在实时请求成功后更新数字并启用点赞。若网络异常，页脚会标明「发布时统计」或「上次加载的统计」，也可点「重新加载」。如果构建时也无法取得统计，发布照常进行，页脚会提示重试。
 
 本机预览使用独立的本地数据库，测试留言和统计不会随文章发布。运行 `npm test` 可用隔离数据验证。构建时还会检查每个页面都有同一个 HTTPS 互动服务地址。
 
