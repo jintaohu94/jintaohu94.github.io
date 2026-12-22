@@ -27,6 +27,7 @@ const assert = (ok, message) => { if (!ok) errors.push(message); };
 const ids = new Map();
 const references = [];
 const posts = new Set();
+const atlas = 'brain-atlas/index.html';
 const community = ['projects/index.html','friends/index.html','guestbook/index.html'];
 const siteNames = new Set();
 const interactionOrigins = new Set();
@@ -49,7 +50,7 @@ function checkReference(file, raw, asset = false) {
   const dest = asFile(address.pathname);
   references.push({file, dest, hash:decodeURIComponent(address.hash.slice(1))});
 }
-for (const file of [...legacy, ...community, '404.html', 'photos/index.html', 'search.json','robots.txt','sitemap.xml','atom.xml']) {
+for (const file of [...legacy, ...community, atlas, '404.html', 'photos/index.html', 'search.json','robots.txt','sitemap.xml','atom.xml']) {
   assert(files.has(file), 'Missing route: '+file);
 }
 for (const file of files) {
@@ -71,11 +72,25 @@ for (const file of files) {
   walk(parse(text));
   const withTag = tag => nodes.filter(el=>el.tag===tag);
   const interactionOrigin = withTag('html')[0]?.a['data-interactions'] || '';
-  interactionOrigins.add(interactionOrigin);
-  assert(/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(interactionOrigin),
-    'Expected an HTTPS interaction origin: '+file);
-  assert(withTag('script').some(s=>/^\/assets\/interaction\.js\?v=[a-f0-9]{12}$/.test(s.a.src)),
-    'Missing versioned interaction script: '+file);
+  if(file===atlas){
+    // The standalone viewer has its own UI and loads only local scripts, in dependency order.
+    const scripts=['three.min','atlas-data','atlas-volume','detail-data','surface','app'];
+    assert(!interactionOrigin && withTag('script').map(s=>s.a.src).join(',')===
+      scripts.map(name=>'assets/'+name+'.js').join(','), 'Unexpected atlas dependencies');
+    assert(withTag('link').some(l=>l.a.rel==='stylesheet' && l.a.href==='assets/app.css') &&
+      ['stage','levels','search','learn','info'].every(id=>nodes.some(el=>el.a.id===id)),
+      'Incomplete atlas interface');
+    assert(withTag('a').some(a=>a.a.href==='assets/LICENSE-three.txt') &&
+      text.includes('Louis Collins') && text.includes('atlas.brainnetome.org/download.html'),
+      'Missing atlas attribution');
+  } else {
+    interactionOrigins.add(interactionOrigin);
+    assert(/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(interactionOrigin),
+      'Expected an HTTPS interaction origin: '+file);
+    assert(withTag('script').some(s=>/^\/assets\/interaction\.js\?v=[a-f0-9]{12}$/.test(s.a.src)),
+      'Missing versioned interaction script: '+file);
+    if(file!=='404.html') assert(text.includes('id="like-total"') && text.includes('id="view-total"'), 'Missing footer counts: '+file);
+  }
   const name=withTag('meta').find(el=>el.a.property==='og:site_name')?.a.content;
   siteNames.add(name);
   const title=withTag('title')[0]?.node.childNodes[0]?.value;
@@ -90,6 +105,9 @@ for (const file of files) {
       'Missing controls or versioned script for the interactive illustration');
     for(const dest of community) assert(withTag('a').some(el=>el.a.href==='/'+dest.replace(/index\.html$/,'')), 'Missing home link: '+dest);
   }
+  if(file==='projects/index.html'){
+    assert(withTag('a').some(el=>el.a.href==='/brain-atlas/'), 'Missing project link to atlas');
+  }
   if(file==='guestbook/index.html'){
     const form=withTag('form').find(el=>el.a.class?.includes('message-box'));
     assert(form?.a.action==='/api/messages' && form.a.method==='post' && !form.a.target &&
@@ -97,7 +115,6 @@ for (const file of files) {
       withTag('input').some(el=>el.a.id==='nickname' && el.a.required===undefined) &&
       !text.includes('/issues/new'),'Missing anonymous guestbook');
   }
-  if(file!=='404.html') assert(text.includes('id="like-total"') && text.includes('id="view-total"'), 'Missing footer counts: '+file);
   const anchors = new Set();
   for (const {tag,a} of nodes) {
     if(a.id) {
@@ -173,7 +190,7 @@ for(const file of ['atom.xml','sitemap.xml']){
     assert(urls.length===posts.size,'Feed count mismatch');
     assert(siteNames.has(doc.feed.title),'Inconsistent blog name in Atom');
   } else {
-    for(const dest of community) assert(urls.includes(asUrl(dest)),'Missing site map entry: '+dest);
+    for(const dest of [...community,atlas]) assert(urls.includes(asUrl(dest)),'Missing site map entry: '+dest);
   }
   for(const post of posts) assert(urls.includes(asUrl(post)),'Missing in '+file+': '+post);
   for(const url of urls) assert(url?.startsWith(base+'/')&&files.has(asFile(new URL(url).pathname)), 'Bad URL in '+file+': '+url);

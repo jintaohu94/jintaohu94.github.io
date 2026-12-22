@@ -1,6 +1,6 @@
 <section class="community projects-page">
   <header class="community-head">
-    <div><h1><%= page.title %></h1><p>我的计算实验和建站记录。</p></div>
+    <div><h1><%= page.title %></h1><p>我的脑科学学习工具、计算实验和建站记录。</p></div>
     <a class="text-action" href="<%= theme.github %>?tab=repositories" rel="noopener me" target="_blank">全部仓库 <%- icon('external',16) %></a>
   </header>
   <div class="project-grid">
@@ -12,7 +12,7 @@
         <p><%= item.description %></p>
         <ul><% for(const label of item.tags||[]){ %><li><%= label %></li><% } %></ul>
         <div class="actions">
-          <a class="text-action" href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%- icon('github',19) %> 查看源码</a>
+          <a class="text-action" href="<%= item.source || item.url %>" target="_blank" rel="noopener noreferrer"><%- icon('github',19) %> 查看源码</a>
           <% if(item.sample){ %><a class="text-action" href="<%= item.sample %>"<%- outside?' target="_blank" rel="noopener noreferrer"':'' %>><%= item.sample_label %><%- icon(outside?'external':'right',16) %></a><% } %>
         </div>
       </div>

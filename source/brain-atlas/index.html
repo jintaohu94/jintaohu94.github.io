@@ -1,0 +1,59 @@
+---
+title: 脑区记忆图谱
+layout: false
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脑区记忆图谱 · BrainAtlas · John的个人博客</title>
+<meta name="description" content="旋转三维大脑，从 10 个大区逐层探索 246 个 Brainnetome 脑区，搜索中英文名称、定位结构并练习盲认。">
+<meta property="og:site_name" content="John的个人博客">
+<meta property="og:title" content="脑区记忆图谱 · BrainAtlas">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jintaohu94.github.io/brain-atlas/">
+<meta property="og:image" content="https://jintaohu94.github.io/assets/ink-neurons-sm.webp">
+<link rel="canonical" href="https://jintaohu94.github.io/brain-atlas/">
+<link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">⌬</span><div><b>脑区记忆图谱</b><small>BRAIN ATLAS / STUDY LAB</small></div></div><div class="headright"><span class="badge"><i></i> Brainnetome 246</span><button id="learn" title="切换盲认模式">◇ 盲认练习</button><button id="about">图谱说明</button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">交互式图谱 <span>／</span> 01</div><h1>从全局，记到每个脑区。</h1><p>先认位置，再读名字，最后用一条功能线索把它记住。</p></div><nav class="levels" id="levels" aria-label="脑区分级"></nav></section>
+<div class="focusbar" aria-label="高亮与定位工具"><div class="focustitle"><span class="dotfocus"></span><b>定位模式</b><span id="focusName">点选脑区后，在全脑中高亮</span></div><div class="focuscontrols"><button id="acc" title="定位本工具的前扣带回亚组">定位 ACC</button><button id="high" aria-pressed="true">高亮选区</button><button id="xray" aria-pressed="true">透视全脑</button><button id="labels" aria-pressed="true">定位引线</button><button id="solid" aria-pressed="true">立体选区</button><button id="whiteLayer" aria-pressed="false" title="显示灰白质交界围成的白质外形，不是纤维束">白质层</button><button id="pull" aria-pressed="false">拉出观察</button><label for="opacity">背景不透明度 <input id="opacity" type="range" min="8" max="65" value="25"><output id="opacityValue">25%</output></label></div></div><div class="dashboard">
+<aside class="catalog card">
+<div class="cardhead"><div><span class="eyebrow">01 / INDEX</span><h2>脑区目录</h2></div><span id="count" class="chip"></span></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="中文、缩写或图谱编号" autocomplete="off" aria-label="搜索脑区"></label>
+<div class="modeRow"><button id="clearFilter" hidden>清除上级筛选 ×</button><span id="listTip">当前级别 · 输入可跨级搜索</span></div>
+<div id="list" class="list" aria-label="脑区列表"></div>
+</aside>
+<section class="viewer card">
+<div class="cardhead"><div><span class="eyebrow">02 / EXPLORE</span><h2>三维浏览</h2></div><div class="tag" id="status">正在载入图谱</div></div>
+<div class="anatomybar"><span class="integrated-tag">Colin27 精细皮层 × Brainnetome 分区</span><span id="modelHint">保留脑沟，选区可查看灰质厚度</span></div>
+<div class="controls" aria-label="视角与显示模式">
+<button data-view="oblique" aria-pressed="true">默认</button><button data-view="left">左侧</button><button data-view="right">右侧</button><button data-view="top">顶部</button><button data-view="medial">内侧</button><button data-view="base">底面</button>
+</div>
+<div id="stage" aria-label="可旋转的 3D 脑区">
+<div id="stageMessage" class="stage-message">正在重建三维视图…</div>
+<div class="orient" id="orientation">左前上视角 • MNI RAS</div>
+<svg id="leader" aria-hidden="true" hidden><path id="leaderPath" fill="none"/><circle id="leaderHalo" r="8.5"/><circle id="leaderDot" r="3.2"/></svg><div class="pointerlabel" id="pointerlabel" hidden></div><div class="stagebadge" id="anatomyBadge">Colin27 · 高分辨率皮层</div>
+<div class="zoom"><button id="zoomIn" aria-label="放大">+</button><button id="zoomOut" aria-label="缩小">−</button></div>
+</div>
+<div class="viewerfoot"><div class="controls compact"><button data-side="B" aria-pressed="true">双侧</button><button data-side="L">左半球</button><button data-side="R">右半球</button><button id="deep" aria-pressed="false">看深部</button><button id="solo" aria-pressed="false">仅看选区</button></div><span>拖动旋转 · 滚动缩放 · 点击识别</span></div>
+</section>
+<aside class="reader card"><div class="cardhead"><div><span class="eyebrow">03 / LEARN</span><h2>名称与功能</h2></div><span class="chip" id="regionCode">—</span></div>
+<div id="detail" class="detail" aria-live="polite"></div></aside>
+</div>
+<footer><span>Brainnetome Atlas · 皮层 210 + 皮层下 36 · 不含小脑与脑干</span><span>学习用标准空间图谱，不用于个体定位或临床决策。</span><a href="/projects/">返回项目页</a></footer>
+</main>
+<dialog id="info"><form method="dialog"><button class="float">关闭 ×</button></form><span class="eyebrow">ATLAS NOTES</span><h2>图谱说明</h2>
+<p><b>同一套坐标，四个记忆层级。</b> Brainnetome 246 是原始细分；其余级别为本工具将相同分区合并后的教学层级，不是官方新增图谱。粗级与中级合并左右，第三级开始区分左右。图谱包含大脑皮层和部分深部灰质，不含小脑、脑干和白质分区。</p>
+<p><b>同一个标准脑直接分色。</b> 以 <a target="_blank" rel="noopener" href="https://www.fieldtriptoolbox.org/template/anatomy/">FieldTrip 的 Colin27 标准空间皮层</a> 为几何表面，把 Brainnetome 皮层体积标签投影到表面后着色。未可靠匹配的地方保留中性色。「立体选区」显示软脑膜到灰白质交界的皮层带；侧壁沿投影边界闭合。拉出观察仅平移显示，不改变解剖坐标或厚度。深部结构不是皮层表面的一部分，通过「看深部」在同一场景内看体积分区。「白质层」显示 Colin27 的灰白质交界所围成的白质外形，不是 DWI 纤维追踪、白质束或结构连接图。</p>
+<p>深部边界由 MNI 空间 1 mm 标签体积重建。皮层着色是教学用的近似投影，不是官方皮层标签，也不用于个体定位。脑区功能是学习线索，多数来自上级区域的研究，不应理解成“一块脑区只做一件事”。坐标是本显示文件的原始 1 mm 标签质心，不是图谱峰值，也不是刺激坐标。</p>
+<h3>数据来源与使用条件</h3>
+<p>Brainnetome Atlas 由中国科学院自动化研究所脑网络组研究中心（Brainnetome Center, CASIA）提供。本页供非商业教学与研究使用。图谱标签及其衍生分区按<a target="_blank" rel="noopener" href="https://atlas.brainnetome.org/download.html">原使用条款</a>署名并以相同条件共享。商业使用须另行取得授权。参见 <a target="_blank" rel="noopener" href="https://doi.org/10.1093/cercor/bhw157">Fan 等（2016）图谱原文</a>。</p>
+<p><a target="_blank" rel="noopener" href="https://www.bic.mni.mcgill.ca/ServicesAtlases/Colin27">Colin27</a> 皮层表面来自 <a target="_blank" rel="noopener" href="https://github.com/fieldtrip/fieldtrip/tree/master/template/anatomy">FieldTrip 解剖模板</a>。<br>Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</p>
+<p><a target="_blank" rel="noopener" href="assets/LICENSE-three.txt">Three.js 许可声明</a></p></dialog>
+<script src="assets/three.min.js"></script><script src="assets/atlas-data.js"></script><script src="assets/atlas-volume.js"></script><script src="assets/detail-data.js"></script><script src="assets/surface.js"></script><script src="assets/app.js"></script>
+</body></html>

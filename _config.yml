@@ -12,6 +12,8 @@ pretty_urls:
   trailing_index: false
   trailing_html: true
 source_dir: source
+skip_render:
+  - 'brain-atlas/assets/**'
 public_dir: public
 tag_dir: tags
 archive_dir: archives
