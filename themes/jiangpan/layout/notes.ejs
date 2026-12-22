@@ -50,7 +50,9 @@ if (other.length) subjects.set('other-series',{id:'other-series',name:'其他系
   <div class="subjects">
     <% for (const section of subjects.values()) { %>
     <section class="subject-group<%= section.id==='other-series' || section.guide ? ' wide-notebooks':'' %>" id="<%= section.id %>">
-      <h2><%= section.name %><% if (section.guide) { %><a href="<%= section.guide.url %>">总目录 <%- icon('right',15) %></a><% } %></h2>
+      <h2<% if (section.guide?.id && section.guide.id !== section.id) { %> id="<%= section.guide.id %>"<% } %>>
+        <%= section.name %><% if (section.guide) { %><a href="<%= section.guide.url %>">总目录 <%- icon('right',15) %></a><% } %>
+      </h2>
       <% if (section.guide?.indexes) { %>
         <nav class="guide-indexes" aria-label="<%= section.guide.name %>配套目录">
           <% for (const item of section.guide.indexes) { %>

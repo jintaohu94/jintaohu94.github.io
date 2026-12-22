@@ -46,11 +46,6 @@ series:
     id: 统计学习方法
     icon: chart
     summary: 从曲线拟合到感知机，用 Python 把模型画出来。
-  传统数值方法:
-    subject: 计算数学
-    id: 传统数值方法
-    icon: function
-    summary: 从常微分方程出发，比较不同算法的数值解与精确解。
   常微分方程数值解 · 方法与理论:
     subject: 计算数学
     id: ode-theory

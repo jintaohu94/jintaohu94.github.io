@@ -16,8 +16,7 @@ guides:
         url: /notes/ode/
 bookmarks:
   统计学习方法: SlM_1
-  传统数值方法: ODE01
-  常微分方程数值解: ODE01
+  常微分方程数值解: ode-guide
   tex系列: TeX-skill-0
   上海随记: SH-Xinchang-Ancient-Town
 ---

@@ -41,10 +41,11 @@
   .note-page #ode-theory li a { border-bottom:0; }
   #ode-theory li + li { border-top:1px solid var(--rule); }
   .subjects, .wide-notebooks .notebooks, .subject-group:only-child .notebooks,
-  .subject-group:first-child:nth-last-child(2):has(+ .wide-notebooks) .notebooks {
+  .subject-group:first-child:has(+ .wide-notebooks) .notebooks {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  .subject-group:only-child, .subject-group:first-child:nth-last-child(2):has(+ .wide-notebooks) { grid-column:1/-1; }
+  .subject-group:only-child, .subject-group:first-child:has(+ .wide-notebooks),
+  .notebooks > .notebook:only-child { grid-column:1/-1; }
 }
 @media (max-width:600px) {
   .subjects { margin-top:25px; row-gap:26px; }
