@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" width="390" height="248" role="img">
+  <title>k 近邻法</title>
+  <rect width="390" height="248" fill="#e2ede6"/>
+  <path d="M0 12H390 M0 32H390 M0 52H390 M0 72H390 M0 92H390 M0 112H390 M0 132H390 M0 152H390 M0 172H390 M0 192H390 M0 212H390 M0 232H390 M15 0V248 M35 0V248 M55 0V248 M75 0V248 M95 0V248 M115 0V248 M135 0V248 M155 0V248 M175 0V248 M195 0V248 M215 0V248 M235 0V248 M255 0V248 M275 0V248 M295 0V248 M315 0V248 M335 0V248 M355 0V248 M375 0V248" stroke="#316f79" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+  <path d="M35 27V218H360M31 35L35 27L39 35M352 214L360 218L352 222" stroke="#254b57" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+  <circle cx="199" cy="127" r="67" fill="#fff1cf" stroke="none" stroke-width="0" opacity="0.72"/>
+  <circle cx="199" cy="127" r="67" fill="none" stroke="#254b57" stroke-width="2.1" stroke-dasharray="7 5"/>
+  <path d="M199.00 127.00 L156.00 96.00" stroke="#254b57" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <path d="M199.00 127.00 L152.00 151.00" stroke="#254b57" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <path d="M199.00 127.00 L210.00 75.00" stroke="#254b57" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <path d="M199.00 127.00 L249.00 135.00" stroke="#254b57" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <path d="M199.00 127.00 L210.00 193.00" stroke="#254b57" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.66"/>
+  <circle cx="66" cy="71" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="85" cy="144" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="116" cy="118" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="95" cy="56" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="124" cy="76" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="88" cy="100" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="128" cy="175" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="143" cy="47" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="59" cy="129" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="175" cy="42" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="156" cy="96" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="152" cy="151" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="210" cy="75" r="6.5" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="249" cy="135" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="210" cy="193" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="283" cy="78" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="255" cy="180" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="292" cy="181" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="309" cy="149" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="335" cy="125" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="314" cy="96" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="263" cy="59" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="325" cy="63" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="283" cy="131" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="294" cy="104" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="329" cy="192" r="6.5" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <path d="M199.00 112.00 L203.14 121.30 L213.27 122.36 L205.70 129.18 L207.82 139.14 L199.00 134.05 L190.18 139.14 L192.30 129.18 L184.73 122.36 L194.86 121.30Z" stroke="#254b57" stroke-width="1.9" fill="#d99e49" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+</svg>

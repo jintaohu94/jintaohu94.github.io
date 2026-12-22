@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" width="390" height="248" role="img">
+  <title>支持向量机</title>
+  <rect width="390" height="248" fill="#daebe9"/>
+  <path d="M0 12H390 M0 32H390 M0 52H390 M0 72H390 M0 92H390 M0 112H390 M0 132H390 M0 152H390 M0 172H390 M0 192H390 M0 212H390 M0 232H390 M15 0V248 M35 0V248 M55 0V248 M75 0V248 M95 0V248 M115 0V248 M135 0V248 M155 0V248 M175 0V248 M195 0V248 M215 0V248 M235 0V248 M255 0V248 M275 0V248 M295 0V248 M315 0V248 M335 0V248 M355 0V248 M375 0V248" stroke="#316f79" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+  <path d="M114.00 248.00 L278.00 0.00 L391.00 0.00 L391.00 249.00Z" stroke="none" stroke-width="0" fill="#f6e0c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.89"/>
+  <path d="M73.00 248.00 L237.00 0.00 L319.00 0.00 L155.00 248.00Z" stroke="none" stroke-width="0" fill="#fff6e5" stroke-linecap="round" stroke-linejoin="round" opacity="0.59"/>
+  <path d="M73.00 248.00 L237.00 0.00" stroke="#254b57" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1"/>
+  <path d="M155.00 248.00 L319.00 0.00" stroke="#254b57" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1"/>
+  <path d="M114.00 248.00 L278.00 0.00" stroke="#254b57" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="55" cy="95" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="60" cy="46" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="93" cy="80" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="105" cy="120" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="149" cy="38" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="190" cy="43" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="103" cy="162" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="122" cy="81" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="48" cy="130" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="86" cy="181" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="149" cy="100" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="54" cy="173" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="94" cy="52" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="148" cy="68" r="6.25" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="257" cy="166" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="299" cy="138" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="300" cy="91" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="334" cy="115" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="276" cy="180" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="276" cy="217" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="215" cy="197" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="249" cy="204" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="316" cy="72" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="338" cy="193" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="307" cy="177" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="345" cy="83" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="308" cy="210" r="6.25" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="158.31" cy="119" r="7" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="158.31" cy="119" r="11.3" fill="none" stroke="#254b57" stroke-width="1.6"/>
+  <circle cx="188.73" cy="73" r="7" fill="#316f79" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="188.73" cy="73" r="11.3" fill="none" stroke="#254b57" stroke-width="1.6"/>
+  <circle cx="219.81" cy="150" r="7" fill="#bf5e3d" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="219.81" cy="150" r="11.3" fill="none" stroke="#254b57" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" width="390" height="248" role="img">
+  <title>决策树</title>
+  <rect width="390" height="248" fill="#e6ece0"/>
+  <path d="M12 12H388 M12 29H388 M12 46H388 M12 63H388 M12 80H388 M12 97H388 M12 114H388 M12 131H388 M12 148H388 M12 165H388 M12 182H388 M12 199H388 M12 216H388 M12 233H388" stroke="#548174" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 16.9" opacity="0.26"/>
+  <path d="M195 46 V76.0 Q195 84.0 186 84.0 H121 Q113 84.0 113 93.0V122" stroke="#254b57" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M195 46 V76.0 Q195 84.0 204 84.0 H272 Q280 84.0 280 93.0V122" stroke="#254b57" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M113 122 V154.0 Q113 162.0 104 162.0 H65 Q57 162.0 57 171.0V202" stroke="#254b57" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M113 122 V154.0 Q113 162.0 122 162.0 H163 Q171 162.0 171 171.0V202" stroke="#254b57" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M158.00 46.00 L195.00 23.00 L232.00 46.00 L195.00 69.00Z" stroke="#254b57" stroke-width="2.6" fill="#316f79" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="195" cy="46" r="5.5" fill="#f6e9d1" stroke="none" stroke-width="0"/>
+  <path d="M76.00 122.00 L113.00 99.00 L150.00 122.00 L113.00 145.00Z" stroke="#254b57" stroke-width="2.6" fill="#316f79" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="113" cy="122" r="5.5" fill="#f6e9d1" stroke="none" stroke-width="0"/>
+  <rect x="26" y="185" width="62" height="34" rx="12" fill="#bf5e3d" stroke="#254b57" stroke-width="2"/>
+  <path d="M48.00 202.00 L66.00 202.00" stroke="#fff6e5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <rect x="140" y="185" width="62" height="34" rx="12" fill="#548174" stroke="#254b57" stroke-width="2"/>
+  <path d="M162.00 202.00 L180.00 202.00" stroke="#fff6e5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M171.00 193.00 L171.00 211.00" stroke="#fff6e5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <rect x="249" y="105" width="62" height="34" rx="12" fill="#548174" stroke="#254b57" stroke-width="2"/>
+  <path d="M271.00 122.00 L289.00 122.00" stroke="#fff6e5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M280.00 113.00 L280.00 131.00" stroke="#fff6e5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="260" cy="157" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="280" cy="157" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="300" cy="157" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="260" cy="176" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="280" cy="176" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+  <circle cx="300" cy="176" r="5.6" fill="#548174" stroke="#fff6e5" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 248" width="390" height="248" role="img">
+  <title>条件随机场</title>
+  <rect width="390" height="248" fill="#f3e8d6"/>
+  <path d="M0 12H390 M0 32H390 M0 52H390 M0 72H390 M0 92H390 M0 112H390 M0 132H390 M0 152H390 M0 172H390 M0 192H390 M0 212H390 M0 232H390 M15 0V248 M35 0V248 M55 0V248 M75 0V248 M95 0V248 M115 0V248 M135 0V248 M155 0V248 M175 0V248 M195 0V248 M215 0V248 M235 0V248 M255 0V248 M275 0V248 M295 0V248 M315 0V248 M335 0V248 M355 0V248 M375 0V248" stroke="#316f79" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+  <path d="M26.00 208.00 L364.00 208.00" stroke="#254b57" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <rect x="43" y="173.38140729539973" width="24" height="34.01859270460028" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <rect x="83" y="138.28671521229353" width="24" height="69.11328478770649" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <rect x="123" y="104.0" width="24" height="103.4" rx="3.2" fill="#548174" opacity="0.96"/>
+  <rect x="163" y="173.38140729539973" width="24" height="34.01859270460028" rx="3.2" fill="#bf5e3d" opacity="0.96"/>
+  <rect x="203" y="176.67580196113096" width="24" height="30.724198038869027" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <rect x="243" y="144.92081138988613" width="24" height="62.47918861011387" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <rect x="283" y="184.7944633445633" width="24" height="22.6055366554367" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <rect x="323" y="200.27554786570929" width="24" height="7.124452134290727" rx="3.2" fill="#316f79" opacity="0.96"/>
+  <path d="M83.00 52.00 L195.00 52.00" stroke="#254b57" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M195.00 52.00 L307.00 52.00" stroke="#254b57" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <path d="M83.00 52.00 L83.00 90.00" stroke="#254b57" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="83" cy="52" r="16" fill="#bf5e3d" stroke="#254b57" stroke-width="1.8"/>
+  <circle cx="83" cy="52" r="5.7" fill="#f6e9d1" stroke="none" stroke-width="0"/>
+  <rect x="75" y="78" width="16" height="16" rx="3" fill="#f6e9d1" stroke="#254b57" stroke-width="1.9"/>
+  <path d="M195.00 52.00 L195.00 90.00" stroke="#254b57" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="195" cy="52" r="16" fill="#316f79" stroke="#254b57" stroke-width="1.8"/>
+  <circle cx="195" cy="52" r="5.7" fill="#f6e9d1" stroke="none" stroke-width="0"/>
+  <rect x="187" y="78" width="16" height="16" rx="3" fill="#f6e9d1" stroke="#254b57" stroke-width="1.9"/>
+  <path d="M307.00 52.00 L307.00 90.00" stroke="#254b57" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <circle cx="307" cy="52" r="16" fill="#bf5e3d" stroke="#254b57" stroke-width="1.8"/>
+  <circle cx="307" cy="52" r="5.7" fill="#f6e9d1" stroke="none" stroke-width="0"/>
+  <rect x="299" y="78" width="16" height="16" rx="3" fill="#f6e9d1" stroke="#254b57" stroke-width="1.9"/>
+</svg>
