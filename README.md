@@ -102,3 +102,4 @@ friends:
 ```
 
 站名和问候语使用马善政手写体，标题和正文使用 Noto Serif SC 和 Noto Sans SC 的子集，许可文件在 [assets](themes/jiangpan/source/assets/) 下。公式使用 KaTeX，随站点分发相应字体和许可文件。
+
