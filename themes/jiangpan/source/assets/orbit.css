@@ -185,6 +185,7 @@
   font-size:15px; color:var(--sub); line-height:1.8; margin-bottom:9px;
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
 }
+.lead-story:has(.guide-link) .synopsis { text-wrap:balance; }
 .ink-link { display:inline-flex; align-items:center; gap:7px; color:var(--display-accent); min-height:36px; font-size:14px; }
 .ink-link .icon { transition:transform .2s; }
 .ink-link:hover .icon { transform:translateX(4px); }
