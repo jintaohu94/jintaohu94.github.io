@@ -123,6 +123,9 @@ for (const file of files) {
       withTag('textarea').some(el=>el.a.name==='body' && el.a.maxlength==='300') &&
       withTag('input').some(el=>el.a.id==='nickname' && el.a.required===undefined) &&
       !text.includes('/issues/new'),'Missing anonymous guestbook');
+    for(const id of ['letter-template','thread-template','reply-template']){
+      assert(withTag('template').some(el=>el.a.id===id),'Missing guestbook template: '+id);
+    }
   }
   const anchors = new Set();
   for (const {tag,a} of nodes) {

@@ -36,7 +36,16 @@
     if(!response.ok) throw new Error(json.error || '暂时无法操作，请稍后再试。');
     return json;
   }
-  window.journalInteractions={api,available,local,unavailable,requestId};
+  function browserId(key){
+    let id;
+    try { id=localStorage.getItem(key); } catch {}
+    if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id||'')){
+      id=requestId();
+      try { localStorage.setItem(key,id); } catch {}
+    }
+    return id;
+  }
+  window.journalInteractions={api,available,local,unavailable,requestId,browserId};
 
   const button=$('.appreciate');
   const note=$('.reaction-note');
@@ -65,15 +74,9 @@
     $('.visits').title=button.title=unavailable;
     return;
   }
-  const visitorKey='john-heart-id';
   const info=$('.counts-info'), status=$('.counts-state'), retry=$('.counts-retry');
   const hasSnapshot=!info.hidden;
-  let visitor;
-  try { visitor=localStorage.getItem(visitorKey); } catch {}
-  if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(visitor||'')){
-    visitor=requestId();
-    try { localStorage.setItem(visitorKey,visitor); } catch {}
-  }
+  const visitor=browserId('john-heart-id');
   let version=0;
   let pending=false;
   const apply=({views,likes,liked})=>{

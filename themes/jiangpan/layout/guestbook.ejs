@@ -6,15 +6,16 @@
     </div>
     <img class="ink-art" src="/assets/ink-radio.webp" alt="" width="1440" height="810">
   </header>
+  <% const marks=[['👋','挥手'],['💛','黄心'],['🌱','小苗'],['🌙','月亮'],['✨','星星']]; %>
   <form class="message-box" method="post" action="/api/messages" autocomplete="off">
     <div class="message-top">
       <label for="message"><%- icon('edit',18) %> 给 John 留言</label>
-      <span id="message-count">0 / 300</span>
+      <span class="letter-count" id="message-count">0 / 300</span>
     </div>
     <textarea name="body" id="message" placeholder="聊聊最近读的文章，或是今天遇见的风景……" rows="4" required maxlength="300" aria-describedby="posting-note" disabled></textarea>
     <div class="letter-tools only-js">
       <div role="group" aria-label="插入表情">
-        <% for (const [mark,name] of [['👋','挥手'],['💛','黄心'],['🌱','小苗'],['🌙','月亮'],['✨','星星']]) { %>
+        <% for (const [mark,name] of marks) { %>
         <button type="button" data-emoji="<%= mark %>" aria-label="插入<%= name %>" disabled><%= mark %></button>
         <% } %>
       </div>
@@ -25,7 +26,7 @@
       <p id="posting-note">留言将公开显示，请勿填写联系方式等隐私信息。</p>
       <button type="submit" class="primary-action only-js" disabled><%- icon('send',17) %> 发表留言</button>
     </div>
-    <p id="write-status" role="status"></p>
+    <p id="write-status" class="write-status" role="status"></p>
     <noscript>请启用 JavaScript 后查看和发表留言。</noscript>
   </form>
   <section class="recent-messages only-js" aria-labelledby="recent-letters">
@@ -39,4 +40,51 @@
       <button type="button" class="text-action" id="more-messages" hidden>再看一些 <%- icon('down',15) %></button>
     </div>
   </section>
+  <template id="letter-template">
+    <article class="letter-entry">
+      <div class="letter-byline">
+        <span><b class="letter-author" dir="auto"></b><span class="letter-target" hidden> 回复 <bdi></bdi></span></span>
+        <time></time>
+      </div>
+      <p class="letter-body" dir="auto"></p>
+      <div class="letter-actions">
+        <button type="button" class="letter-reply" aria-expanded="false"><%- icon('message',16) %> 回复 <span class="reply-total" hidden></span></button>
+        <button type="button" class="letter-like" aria-pressed="false"><%- icon('heart',16) %> <span>点赞</span></button>
+        <span class="letter-status" role="status"></span>
+      </div>
+      <div class="reply-slot"></div>
+    </article>
+  </template>
+  <template id="thread-template">
+    <div class="letter-thread" hidden>
+      <button type="button" class="text-action more-replies" hidden><%- icon('down',14) %> <span>查看更早的回复</span></button>
+      <div class="thread-list"></div>
+    </div>
+  </template>
+  <template id="reply-template">
+    <form class="reply-box" method="post" action="/api/messages" autocomplete="off">
+      <div class="message-top">
+        <label>回复 <bdi></bdi></label>
+        <span class="letter-count">0 / 300</span>
+      </div>
+      <textarea name="body" rows="2" maxlength="300" placeholder="写下你的回复……" required></textarea>
+      <div class="letter-tools">
+        <div role="group" aria-label="插入表情">
+          <% for (const [mark,name] of marks) { %>
+          <button type="button" data-emoji="<%= mark %>" aria-label="插入<%= name %>"><%= mark %></button>
+          <% } %>
+        </div>
+        <label>昵称 <input name="name" type="text" placeholder="留空即匿名" maxlength="20"></label>
+      </div>
+      <label class="visually-hidden" aria-hidden="true">此项请留空<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="actions">
+        <small>回复将公开显示，无需登录。</small>
+        <div class="reply-buttons">
+          <button class="cancel-reply" type="button">取消</button>
+          <button class="primary-action" type="submit"><%- icon('send',16) %> 发表回复</button>
+        </div>
+      </div>
+      <p class="write-status" role="status"></p>
+    </form>
+  </template>
 </section>

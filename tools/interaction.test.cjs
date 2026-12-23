@@ -121,14 +121,142 @@ test('Upgrade keeps guestbook entries and counters, including across restarts',a
   assert.equal((await f.request('like',{visitor,liked:true})).value.likes,1);
   const sent=await f.request('discussions',comment('公式 $x^2$'));
   assert.equal(sent.value.items[0].id,11);
+  const reply=await f.request('messages',{...post('回复旧留言'),replyTo:9,visitor});
+  assert.equal(reply.value.root,9);
+  assert.equal(reply.value.item.id,12);
+  assert.equal((await f.request('messages/like',{id:9,visitor,liked:true})).code,200);
   f.close();
   const again=fixture(t,file);
   assert.deepEqual((await again.request('status',{visitor})).value,{views:123,likes:1,liked:true});
   assert.equal((await again.request('messages')).value.total,1);
+  const [oldNote]=(await again.request('messages/list',{visitor})).value.items;
+  assert.equal(oldNote.id,9);
+  assert.equal(oldNote.liked,true);
+  assert.equal(oldNote.likes,1);
+  assert.deepEqual(oldNote.replies.items,[reply.value.item]);
   assert.deepEqual((await again.request(comments(article))).value,sent.value);
   again.close();
   fs.unlinkSync(file);
   fs.rmdirSync(folder);
+});
+
+test('Guestbook replies keep their recipient, stay under the original letter and respect moderation',async t=>{
+  const {request}=fixture(t);
+  const list=async (params={})=>(await request('messages/list',{visitor,...params})).value;
+  const hide=(id,hidden)=>request('moderate',{id,hidden},{admin:true});
+  const write=data=>request('messages',{...data,visitor},{network:crypto.randomUUID()});
+  const top=await write(post('第一条留言'));
+  assert.equal(top.value.root,null);
+  assert.equal(top.value.item.id,1);
+  const draft={...post('很高兴认识你！'),name:'小胡',replyTo:1};
+  const reply=await write(draft);
+  assert.equal(reply.code,201);
+  assert.equal(reply.value.item.replyName,'');
+  assert.deepEqual((await write(draft)).value,reply.value);
+  assert.equal((await write({...draft,request:crypto.randomUUID()})).code,409);
+  assert.equal((await write({...draft,body:'修改'})).code,409);
+  const nested=await write({...post('我也很开心。'),replyTo:2});
+  assert.equal(nested.value.root,1);
+  assert.equal(nested.value.item.replyName,'小胡');
+  assert.equal(nested.value.item.replyTo,2);
+  const data=await list();
+  assert.equal(data.total,1);
+  assert.equal(data.items[0].replies.total,2);
+  assert.deepEqual(data.items[0].replies.items,[reply.value.item,nested.value.item]);
+  assert.equal((await request('messages')).value.items.length,1);
+  await hide(2,true);
+  const thread=await list({thread:1});
+  assert.equal(thread.total,1);
+  assert.equal(thread.items[0].replyName,null);
+  assert.doesNotMatch(JSON.stringify(thread),/小胡|很高兴认识你/);
+  assert.equal((await write({...post('不可见'),replyTo:2})).code,409);
+  assert.equal((await request('messages/like',{visitor,id:2,liked:true})).code,409);
+  await hide(2,false);
+  await hide(1,true);
+  assert.equal((await list()).total,0);
+  assert.equal((await request('messages/list',{visitor,thread:1})).code,409);
+  assert.equal((await request('messages/like',{visitor,id:3,liked:true})).code,409);
+  assert.equal((await write({...post('不可见'),replyTo:3})).code,409);
+  assert.equal((await write(draft)).code,409);
+  await hide(1,false);
+  assert.deepEqual(await list(),data);
+});
+
+test('Hearts are per visitor and per letter, including replies, separate from the site counter',async t=>{
+  const {request}=fixture(t);
+  const other=crypto.randomUUID();
+  const vote=(id,liked,who=visitor)=>request('messages/like',{id,liked,visitor:who});
+  await request('messages',post('留言'));
+  await request('messages',{...post('回复'),replyTo:1});
+  for(const who of [visitor,visitor.toUpperCase(),visitor]){
+    assert.deepEqual((await vote(1,true,who)).value,{likes:1,liked:true});
+  }
+  const [a]=(await request('messages/list',{visitor:other})).value.items;
+  assert.equal(a.likes,1);
+  assert.equal(a.liked,false);
+  assert.deepEqual((await vote(1,true,other)).value,{likes:2,liked:true});
+  assert.equal((await vote(2,true)).value.likes,1);
+  assert.deepEqual((await request('status',{visitor})).value,{likes:0,liked:false,views:0});
+  for(let n=0;n<2;n++) assert.deepEqual((await vote(1,false)).value,{likes:1,liked:false});
+  const [b]=(await request('messages/list',{visitor})).value.items;
+  assert.equal(b.likes,1);
+  assert.equal(b.liked,false);
+  assert.equal(b.replies.items[0].liked,true);
+  assert.equal(b.replies.items[0].likes,1);
+  assert.ok(!JSON.stringify(b).includes(visitor));
+  assert.equal((await vote(2,false)).value.likes,0);
+});
+
+test('Each guestbook thread pages independently of older letters and other threads',async t=>{
+  const {request}=fixture(t);
+  const list=async params=>(await request('messages/list',{visitor,...params})).value;
+  for(let i=1;i<=12;i++) await request('messages',post('留言'+i),{network:String(i)});
+  for(let i=1;i<=15;i++) await request('messages',{...post('回复'+i),replyTo:12},{network:String(i)});
+  await request('messages',{...post('另一条回复'),replyTo:1});
+  const first=await list();
+  assert.equal(first.total,12);
+  assert.equal(first.items.length,10);
+  const preview=first.items[0].replies;
+  assert.equal(preview.total,15);
+  assert.deepEqual(preview.items.map(i=>i.id),[25,26,27]);
+  const earlier=await list({thread:12,before:preview.next});
+  assert.equal(earlier.items.length,10);
+  const earliest=await list({thread:12,before:earlier.next});
+  assert.equal(earliest.next,null);
+  assert.deepEqual([...earliest.items,...earlier.items,...preview.items].map(i=>i.id),Array.from({length:15},(_,i)=>13+i));
+  const next=await list({before:first.next});
+  assert.deepEqual(next.items.map(i=>i.id),[2,1]);
+  assert.equal(next.items[1].replies.items[0].id,28);
+  assert.equal(next.next,null);
+});
+
+test('Invalid IDs, cross-article interactions, foreign origins and excessive votes are rejected',async t=>{
+  const {request}=fixture(t);
+  await request('discussions',comment('文章评论'));
+  await request('messages',post('留言'));
+  await request('messages',{...post('回复'),replyTo:2});
+  const like={id:2,visitor,liked:true};
+  for(const id of [0,'2',-1,0.2,Number.MAX_SAFE_INTEGER+1]){
+    assert.equal((await request('messages/like',{...like,id})).code,400);
+    assert.equal((await request('messages/list',{visitor,before:id})).code,400);
+    assert.equal((await request('messages/list',{visitor,thread:id})).code,400);
+    assert.equal((await request('messages',{...post('无效'),replyTo:id})).code,400);
+  }
+  for(const id of [1,99]){
+    assert.equal((await request('messages',{...post('串帖'),replyTo:id})).code,409);
+    assert.equal((await request('messages/like',{...like,id})).code,409);
+    assert.equal((await request('messages/list',{visitor,thread:id})).code,409);
+  }
+  assert.equal((await request('messages/list',{visitor,thread:3})).code,409);
+  assert.equal((await request('discussions',{...comment('串帖'),replyTo:2})).code,409);
+  assert.equal((await request('messages/list',{visitor:'abc'})).code,400);
+  assert.equal((await request('messages/like',{...like,liked:1})).code,400);
+  assert.equal((await request('messages/like',{...like,visitor:''})).code,400);
+  for(const op of ['messages/list','messages/like']){
+    assert.equal((await request(op,like,{headers:{origin:'https://example.org'}})).code,403);
+  }
+  for(let i=0;i<31;i++) assert.equal((await request('messages/like',like,{network:'fast'})).code,i===30?429:200);
+  assert.equal((await request('messages/like',like,{network:'fast',now:161000})).code,200);
 });
 
 test('Markdown source, replies, moderation and retries stay in the right article',async t=>{

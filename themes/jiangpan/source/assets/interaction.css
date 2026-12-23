@@ -61,14 +61,14 @@ main.wrap > .guestbook:first-child { margin-top:clamp(28px,3.6vw,53px); }
 }
 .message-box { background:var(--nav-panel); border:1px solid var(--line); border-radius:16px; padding:24px 28px 22px; }
 .message-top label { min-height:30px; font:700 19px var(--title); color:var(--ink); }
-.message-top .icon,#write-status { color:var(--display-accent); }
-#message-count { font:13px var(--mono); color:var(--muted); }
-.message-box textarea {
+.message-top .icon,.guestbook .write-status { color:var(--display-accent); }
+.letter-count { font:13px var(--mono); color:var(--muted); }
+.guestbook textarea {
   width:100%; display:block; font:16px/2 var(--body); padding:0 0 1px;
   background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
   margin:15px 0 0; color:var(--ink); border:none; resize:vertical; min-height:128px;
 }
-.message-box :is(textarea,input)::placeholder { color:var(--muted); opacity:.9; }
+.guestbook :is(textarea,input)::placeholder { color:var(--muted); opacity:.9; }
 .letter-tools,.letter-tools div,.letter-tools label { display:flex; align-items:center; flex-wrap:wrap; }
 .letter-tools { margin:9px 0 17px; justify-content:space-between; gap:9px 14px; }
 .letter-tools div { margin-left:-7px; }
@@ -79,18 +79,55 @@ main.wrap > .guestbook:first-child { margin-top:clamp(28px,3.6vw,53px); }
   min-width:0; width:175px; background:none; border:none; padding:6px;
   color:var(--ink); border-bottom:1px solid var(--line); border-radius:0; font:16px var(--body);
 }
-.message-box .primary-action { border-radius:9px; font-weight:500; }
-.message-box button:disabled { cursor:default; opacity:.64; }
+.guestbook .primary-action { border-radius:9px; font-weight:500; }
+.guestbook button:disabled { cursor:default; opacity:.64; }
 #posting-note,.message-box noscript { font-size:13px; line-height:1.8; color:var(--sub); }
-#write-status:not(:empty) { margin-top:11px; font-size:14px; }
+.guestbook .write-status:not(:empty) { margin-top:11px; font-size:14px; }
 .recent-messages { margin-top:32px; }
 .guestbook h2::before { display:none; }
 #message-total { color:var(--muted); font:15px var(--numbers); }
 .messages { margin-top:8px; border-top:1px solid var(--line); font-size:15px; color:var(--sub); }
-.messages article { border-bottom:1px solid var(--line); padding:22px 0; }
-.messages article b { color:var(--ink); }
+#message-list > .letter-entry { border-bottom:1px solid var(--line); padding:21px 0 16px; }
+.letter-entry { scroll-margin-block:92px 24px; }
+.letter-author { color:var(--ink); }
+.letter-target { font-size:14px; color:var(--muted); }
+.letter-target bdi { color:var(--display-accent); }
 .messages time { font-size:13px; color:var(--muted); }
-.messages article p { white-space:pre-wrap; margin-top:9px; line-height:1.85; }
+.letter-body { white-space:pre-wrap; margin-top:7px; line-height:1.85; }
+.letter-actions { display:flex; align-items:center; flex-wrap:wrap; gap:0 5px; margin:5px 0 0 -9px; }
+.letter-actions button {
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:3px 9px;
+  color:var(--display-accent); font:500 14px/1.5 var(--nav-font); border-radius:9px;
+}
+.letter-actions button:is(:hover,[aria-expanded=true]) { background:var(--accent-wash); }
+.letter-actions .letter-like { color:var(--sub); }
+.letter-like[aria-pressed=false] .icon-heart { fill:none; stroke-width:1.8; }
+.letter-actions .letter-like:is(:hover,[aria-pressed=true]) { color:#bc304a; background:rgb(222 63 93 / .08); }
+[data-theme=dark] .letter-actions .letter-like:is(:hover,[aria-pressed=true]) { color:#ff9bad; }
+@media(prefers-reduced-motion:no-preference) {
+  .letter-like.pulse .icon { animation:heartbeat .42s ease-out; }
+}
+.letter-status:not(:empty) { padding-inline:9px; font-size:13px; }
+.letter-thread {
+  margin:11px 0 6px 8px; padding-left:23px;
+  border-left:2px solid color-mix(in srgb,var(--display-accent) 24%,transparent);
+}
+.more-replies { min-height:36px; margin-bottom:7px; font-size:13px; font-weight:400; }
+.more-replies .icon { transform:rotate(180deg); }
+.thread-list > .letter-entry + .letter-entry { border-top:1px solid var(--line); padding-top:13px; margin-top:10px; }
+.reply-box {
+  margin:10px 0 16px; padding:14px 18px; border-radius:13px;
+  border:1px solid var(--line); background:var(--nav-panel);
+}
+.reply-box:focus-within { border-color:color-mix(in srgb,var(--display-accent) 40%,var(--line)); }
+.reply-box .message-top label { font:500 14px/1.65 var(--nav-font); color:var(--display-accent); display:inline; min-height:0; }
+.reply-box textarea { min-height:64px; margin-top:7px; }
+.reply-box .letter-tools { margin:7px 0 11px; }
+.reply-box small { color:var(--sub); font-size:13px; }
+.reply-buttons { display:flex; align-items:center; gap:12px; margin-left:auto; }
+.reply-buttons .primary-action { font-size:14px; padding:7px 14px; min-height:40px; }
+.cancel-reply { padding:4px 8px; min-height:40px; font-size:14px; }
+.cancel-reply:hover { color:var(--display-accent); }
 #load-note:not(:empty) { text-align:center; padding:38px 0 25px; }
 #more-messages { margin:14px auto 0; display:flex; }
 #reload-messages { font-weight:400; }
@@ -101,6 +138,11 @@ main.wrap > .guestbook:first-child { margin-top:clamp(28px,3.6vw,53px); }
   .message-box .primary-action { width:100%; }
   .letter-tools label { width:100%; }
   .letter-tools input { flex:1; }
+  .letter-actions button,.more-replies { min-height:44px; }
+  .letter-thread { padding-left:14px; margin-left:4px; }
+  .reply-box { padding:13px 15px; }
+  .reply-box .actions { gap:8px; }
+  .reply-buttons button { min-height:44px; }
 }
 @media(max-width:490px) {
   main.wrap:has(.guestbook) { width:calc(100% - 34px); }
@@ -109,6 +151,8 @@ main.wrap > .guestbook:first-child { margin-top:clamp(28px,3.6vw,53px); }
   .letterhead p { grid-row:2; grid-column:1/-1; margin-top:0; }
   .letterhead img { width:100%; }
   .message-box { padding:17px; }
-  .messages article div { gap:6px; }
+  .letter-byline { gap:3px 9px; }
+  .reply-box .message-top { gap:3px 8px; }
+  .reply-box .letter-count { margin-left:auto; }
   .messages time { font-size:12px; }
 }
